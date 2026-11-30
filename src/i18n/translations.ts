@@ -565,7 +565,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Open Contact",
     neonHero: {
       tagline: ["Build", "Create", "Innovate"],
-      brandSubtitle: "Web development",
+      brandSubtitle: "Web Development",
       introLine1: "Software developer, dad, and lifelong learner.",
       introLine2: "Turning ideas into useful and beautiful products.",
       explore: "Explore my work",
@@ -598,7 +598,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projects",
         openSource: "Open Source",
-        seo: "Speed and Performance",
+        seo: "Performance",
         contact: "Contact",
       },
       projectsEyebrow: "Selected work",
@@ -629,13 +629,13 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projects",
         contact: "Contact",
-        seo: "Speed and Performance",
+        seo: "Performance",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projects",
         openSource: "Open Source",
-        seo: "Speed and Performance",
+        seo: "Performance",
         contact: "Contact",
         tech: "FAQ",
         about: "About Me",
@@ -648,7 +648,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: "About me",
       tech: "FAQ",
       contact: "Contact",
-      speed: "Speed and Performance",
+      speed: "Performance",
       offers: "Offers",
     },
     desktopIcons: {
@@ -656,7 +656,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: { label: "About Me", subtitle: "Profile" },
       tech: { label: "FAQ", subtitle: "Q&A" },
       contact: { label: "Contact", subtitle: "Start a project" },
-      speed: { label: "Speed and Performance", subtitle: "Audit lab" },
+      speed: { label: "Performance", subtitle: "Audit lab" },
       offers: { label: "Offers", subtitle: "Packages" },
     },
     projects: {
@@ -805,7 +805,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Otwórz kontakt",
     neonHero: {
       tagline: ["Buduj", "Twórz", "Innowuj"],
-      brandSubtitle: "Tworzenie stron",
+      brandSubtitle: "Web Development",
       introLine1: "Programista, tata i wieczny uczeń.",
       introLine2: "Zamieniam pomysły w użyteczne i piękne produkty.",
       explore: "Zobacz moje prace",
@@ -838,7 +838,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projekty",
         openSource: "Open Source",
-        seo: "Speed i Performance",
+        seo: "Wydajność",
         contact: "Kontakt",
       },
       projectsEyebrow: "Wybrane realizacje",
@@ -869,13 +869,13 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projekty",
         contact: "Kontakt",
-        seo: "Speed i Performance",
+        seo: "Wydajność",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projekty",
         openSource: "Open Source",
-        seo: "Speed i Performance",
+        seo: "Wydajność",
         contact: "Kontakt",
         tech: "FAQ",
         about: "O mnie",
@@ -888,7 +888,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: "O mnie",
       tech: "FAQ",
       contact: "Kontakt",
-      speed: "Speed i Performance",
+      speed: "Wydajność",
       offers: "Oferty",
     },
     desktopIcons: {
@@ -896,7 +896,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: { label: "O mnie", subtitle: "Profil" },
       tech: { label: "FAQ", subtitle: "Pytania" },
       contact: { label: "Kontakt", subtitle: "Rozpocznij projekt" },
-      speed: { label: "Speed i Performance", subtitle: "Lab audytu" },
+      speed: { label: "Wydajność", subtitle: "Lab audytu" },
       offers: { label: "Oferty", subtitle: "Pakiety" },
     },
     projects: {
@@ -1044,7 +1044,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Kontakt öffnen",
     neonHero: {
       tagline: ["Bauen", "Gestalten", "Innovieren"],
-      brandSubtitle: "Webentwicklung",
+      brandSubtitle: "Web Development",
       introLine1: "Softwareentwickler, Vater und lebenslanger Lerner.",
       introLine2: "Ich verwandle Ideen in nützliche und schöne Produkte.",
       explore: "Meine Arbeit entdecken",
@@ -1077,7 +1077,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projekte",
         openSource: "Open Source",
-        seo: "Speed und Performance",
+        seo: "Leistung",
         contact: "Kontakt",
       },
       projectsEyebrow: "Ausgewählte Arbeiten",
@@ -1108,13 +1108,13 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projekte",
         contact: "Kontakt",
-        seo: "Speed und Performance",
+        seo: "Leistung",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projekte",
         openSource: "Open Source",
-        seo: "Speed und Performance",
+        seo: "Leistung",
         contact: "Kontakt",
         tech: "FAQ",
         about: "Über mich",
@@ -1127,7 +1127,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: "Über mich",
       tech: "FAQ",
       contact: "Kontakt",
-      speed: "Speed und Performance",
+      speed: "Leistung",
       offers: "Angebote",
     },
     desktopIcons: {
@@ -1135,7 +1135,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       about: { label: "Über mich", subtitle: "Profil" },
       tech: { label: "FAQ", subtitle: "Fragen" },
       contact: { label: "Kontakt", subtitle: "Projekt starten" },
-      speed: { label: "Speed und Performance", subtitle: "Audit-Lab" },
+      speed: { label: "Leistung", subtitle: "Audit-Lab" },
       offers: { label: "Angebote", subtitle: "Pakete" },
     },
     projects: {
