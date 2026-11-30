@@ -123,16 +123,34 @@ const printStyles = `
   th, td { border: 1px solid var(--line); padding: 4px 5px; text-align: center; }
   th:first-child, td:first-child { text-align: left; }
   .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .disclaimer {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 6.5pt;
+    line-height: 1.4;
+    break-inside: avoid;
+  }
   footer {
-    margin-top: 8px;
+    margin-top: 6px;
     padding-top: 6px;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     color: var(--muted);
     font-size: 7.2pt;
   }
 `;
+
+/** Shared disclaimer markup for every offer PDF / print template. */
+export function buildOfferLegalDisclaimerHtml(copy: OfferCopy) {
+  return `<p class="disclaimer">${escapeHtml(copy.pdf.legalDisclaimer)}</p>`;
+}
 
 function buildPackageCards(locale: string, copy: OfferCopy, categoryId: OfferCategoryId) {
   return getPackagesForCategory(categoryId)
@@ -217,7 +235,7 @@ function buildWhyAndProcess(copy: OfferCopy) {
   `;
 }
 
-function buildOfferPdfHtml(input: SaveOfferPdfInput) {
+export function buildOfferPdfHtml(input: SaveOfferPdfInput) {
   const copy = input.copy ?? getOfferCopy(input.locale);
   const category = copy.categories[input.categoryId];
   const monthYear = new Intl.DateTimeFormat(input.locale, { month: "long", year: "numeric" }).format(
@@ -229,6 +247,8 @@ function buildOfferPdfHtml(input: SaveOfferPdfInput) {
   const ongoing = buildOngoingCosts(copy);
   const closing = buildWhyAndProcess(copy);
 
+  const disclaimer = buildOfferLegalDisclaimerHtml(copy);
+
   const sheet = (body: string) => `
     <div class="sheet">
       <header>
@@ -236,8 +256,8 @@ function buildOfferPdfHtml(input: SaveOfferPdfInput) {
         <div class="meta">${escapeHtml(category.label)} · ${escapeHtml(copy.pdf.netPricesNote)}<br />${escapeHtml(monthYear)}</div>
       </header>
       ${body}
+      ${disclaimer}
       <footer>
-        <div>${escapeHtml(copy.pdf.footerLeft)}</div>
         <div>${escapeHtml(copy.pdf.footerRight)}</div>
       </footer>
     </div>

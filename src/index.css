@@ -1390,9 +1390,12 @@ html.locale-boot-pending body {
 .system-status-date {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  flex: 0 0 auto;
+  width: max-content;
   min-width: 0;
-  padding: 6px 10px;
+  max-width: none;
+  padding: 4px 8px;
   border: 1px solid rgba(15, 23, 42, 0.06);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.26);
@@ -2580,6 +2583,11 @@ html.locale-boot-pending body {
 .contact-form {
   display: grid;
   gap: 12px;
+}
+
+.os-app-body .contact-form {
+  padding: 28px 32px;
+  box-sizing: border-box;
 }
 
 .contact-honeypot {
@@ -3858,6 +3866,33 @@ html.locale-boot-pending body {
   color: rgba(247, 249, 252, 0.82);
 }
 
+.os-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.os-topbar-brand-name {
+  color: #b8bfc1;
+}
+
+.os-topbar-brand-tld {
+  color: #f3e308;
+}
+
+.os-topbar-brand-icon {
+  margin-left: 0.45em;
+  color: #f3e308;
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
 .os-home-search-bar {
   grid-column: 1 / -1;
   display: inline-flex;
@@ -4738,12 +4773,21 @@ html.locale-boot-pending body {
 
 .os-contact .contact-layout {
   grid-template-columns: 1fr;
-  gap: 18px;
-  border: 1px solid var(--os-border);
+  gap: 24px;
+  border: 1px solid transparent;
   border-radius: var(--os-card-radius);
-  padding: 18px;
+  padding: 40px;
   background: var(--os-surface);
   box-shadow: var(--os-shadow);
+}
+
+.os-contact .contact-form {
+  padding: 28px 32px;
+  gap: 28px;
+}
+
+.os-contact .contact-form .primary-button {
+  margin-top: 8px;
 }
 
 .os-contact .contact-layout.contact-layout-project {
@@ -5056,9 +5100,9 @@ html.locale-boot-pending body {
   }
 
   .system-status-date {
-    flex: 1 1 auto;
-    justify-content: center;
-    max-width: 420px;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: none;
   }
 }
 

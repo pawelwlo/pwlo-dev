@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -68,6 +68,12 @@ import {
 } from "@/i18n/offersCopy";
 import { type Locale } from "@/i18n/translations";
 import { saveOfferAsPdf } from "@/lib/offerPdf";
+import {
+  loadOfferSelectionDraft,
+  saveOfferSelectionDraft,
+  type OfferTabId,
+  type SelectedPackageId,
+} from "@/lib/offerSelectionPersistence";
 
 const packageIconMap: Record<OfferPackageDefinition["icon"], LucideIcon> = {
   globe: Globe,
@@ -94,9 +100,6 @@ const moduleIconMap: Record<OfferModuleId, LucideIcon> = {
   analytics: BarChart3,
   integrations: Plug,
 };
-
-type SelectedPackageId = OfferPackageId | typeof CUSTOM_PROJECT_ID | null;
-type OfferTabId = OfferCategoryId | typeof CUSTOM_PROJECT_ID;
 
 type OfferExperienceProps = {
   locale: Locale | string;
@@ -196,18 +199,39 @@ export function OfferExperience({
   className = "",
 }: OfferExperienceProps) {
   const copy = useMemo(() => getOfferCopy(locale), [locale]);
-  const [categoryId, setCategoryId] = useState<OfferCategoryId>(initialCategoryId);
-  const [activeTab, setActiveTab] = useState<OfferTabId>(initialCategoryId);
+  const restoredSelection = useMemo(() => loadOfferSelectionDraft(), []);
+  const [categoryId, setCategoryId] = useState<OfferCategoryId>(
+    () => restoredSelection?.categoryId ?? initialCategoryId,
+  );
+  const [activeTab, setActiveTab] = useState<OfferTabId>(
+    () => restoredSelection?.activeTab ?? initialCategoryId,
+  );
   const [expandedPackages, setExpandedPackages] = useState<Record<string, boolean>>({});
   const [comparisonOpen, setComparisonOpen] = useState(false);
-  const [selectedPackageId, setSelectedPackageId] = useState<SelectedPackageId>(null);
-  const [selectedModules, setSelectedModules] = useState<Set<OfferModuleId>>(new Set());
-  const [languageQuantity, setLanguageQuantity] = useState(DEFAULT_LANGUAGE_QUANTITY);
+  const [selectedPackageId, setSelectedPackageId] = useState<SelectedPackageId>(
+    () => restoredSelection?.selectedPackageId ?? null,
+  );
+  const [selectedModules, setSelectedModules] = useState<Set<OfferModuleId>>(
+    () => new Set(restoredSelection?.selectedModules ?? []),
+  );
+  const [languageQuantity, setLanguageQuantity] = useState(
+    () => restoredSelection?.languageQuantity ?? DEFAULT_LANGUAGE_QUANTITY,
+  );
   const [includedNotice, setIncludedNotice] = useState<string | null>(null);
   const packagesSectionRef = useRef<HTMLElement>(null);
   const modulesSectionRef = useRef<HTMLElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const isCustomTab = activeTab === CUSTOM_PROJECT_ID;
+
+  useEffect(() => {
+    saveOfferSelectionDraft({
+      categoryId,
+      activeTab,
+      selectedPackageId,
+      selectedModules: Array.from(selectedModules),
+      languageQuantity,
+    });
+  }, [activeTab, categoryId, languageQuantity, selectedModules, selectedPackageId]);
 
   const category = copy.categories[categoryId];
   const packages = useMemo(() => getPackagesForCategory(categoryId), [categoryId]);
@@ -433,6 +457,10 @@ export function OfferExperience({
           </>
         ) : null}
       </header>
+
+      <aside className="offer-experience-legal" role="note">
+        <p className="offer-experience-legal-disclaimer">{copy.pdf.legalDisclaimer}</p>
+      </aside>
 
       {isCustomTab ? (
         <>

@@ -227,6 +227,8 @@ export type OfferCopy = {
     whyPageTitle: string;
     processPageTitle: string;
     contactLine: string;
+    /** Legal note for pricing/scope — required on every offer PDF/print. */
+    legalDisclaimer: string;
   };
   showcaseProjectIds: readonly ["hekomimoto", "dieta-na-codzien", "hotel-worker"];
 };
@@ -899,6 +901,8 @@ const plCopy: OfferCopy = {
     whyPageTitle: "Dlaczego warto współpracować",
     processPageTitle: "Jak wygląda współpraca",
     contactLine: "Kontakt: pwlo.dev · contact@pwlo.dev",
+    legalDisclaimer:
+      "Ceny oraz zakres usług przedstawione na stronie mają charakter orientacyjny i nie stanowią wiążącej oferty handlowej. Ostateczny zakres projektu, cena, termin realizacji oraz warunki współpracy zostaną ustalone indywidualnie z klientem i określone w umowie. Wiążące ustalenia zawarte będą w podpisanej umowie.",
   },
   showcaseProjectIds: ["hekomimoto", "dieta-na-codzien", "hotel-worker"],
 };
@@ -1227,6 +1231,8 @@ const enCopy: OfferCopy = {
     whyPageTitle: "Why collaborate",
     processPageTitle: "How we work",
     contactLine: "Contact: pwlo.dev · contact@pwlo.dev",
+    legalDisclaimer:
+      "The prices and service descriptions displayed on this website are indicative only and do not constitute a binding offer. The final project scope, price, delivery timeline and other terms will be agreed individually with the client and documented in the contract. The signed contract will be the binding agreement.",
   },
 };
 
@@ -1381,6 +1387,8 @@ const deCopy: OfferCopy = {
     ...enCopy.pdf,
     netPricesNote: "Nettopreise",
     footerRight: "pwlo.dev · Paketanfragen",
+    legalDisclaimer:
+      "Die auf dieser Website dargestellten Preise und Leistungsbeschreibungen dienen lediglich der Orientierung und stellen kein verbindliches Angebot dar. Der endgültige Leistungsumfang, Preis, Fertigstellungstermin sowie die weiteren Bedingungen werden individuell mit dem Kunden vereinbart und im Vertrag festgehalten. Verbindlich sind die Vereinbarungen im unterzeichneten Vertrag.",
   },
 };
 

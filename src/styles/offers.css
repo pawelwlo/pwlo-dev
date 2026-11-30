@@ -98,6 +98,21 @@
   line-height: 1.55;
 }
 
+.offer-experience-legal {
+  margin-top: 4px;
+}
+
+.offer-experience-legal-disclaimer {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--offer-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--offer-surface) 88%, #000);
+  color: var(--offer-text-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .offer-experience-card .offer-experience-muted {
   font-size: 0.86em;
   line-height: 1.45;

@@ -8,8 +8,8 @@ import {
   Gauge,
   Globe,
   CircleHelp,
+  Languages,
   Mail,
-  Settings,
   BadgePercent,
   ShieldCheck,
   Sparkles,
@@ -119,6 +119,7 @@ export function OsHomeLayout({
   const [selectedOpenSource, setSelectedOpenSource] = useState<any>(null);
   const transitionTimerRef = useRef<number | null>(null);
   const unlockTimerRef = useRef<number | null>(null);
+  const appStackRef = useRef<OsAppId[]>([]);
   const [lockscreenState, setLockscreenState] = useState<"locked" | "unlocking" | "booting" | "unlocked">(() => {
     if (typeof window === "undefined") {
       return "locked";
@@ -237,14 +238,13 @@ export function OsHomeLayout({
     },
     {
       id: "settings",
-      label: copy.osLayout.apps.settings,
-      icon: Settings,
+      label: copy.localeLabel,
+      icon: Languages,
       tintClass: "os-icon-tint-gray",
     },
   ];
 
   const topbarIcons: OsIconConfig[] = [
-    icons.find((item) => item.id === "openSource")!,
     icons.find((item) => item.id === "settings")!,
   ];
 
@@ -290,34 +290,63 @@ export function OsHomeLayout({
     [],
   );
 
-  const openApp = (appId: OsAppId) => {
+  const beginAppTransition = (mode: "opening" | "closing") => {
     if (transitionTimerRef.current) {
       window.clearTimeout(transitionTimerRef.current);
     }
 
+    setAppTransitionState(mode);
+    transitionTimerRef.current = window.setTimeout(() => {
+      setAppTransitionState("idle");
+    }, mode === "closing" ? 240 : 280);
+  };
+
+  /** Open from home / topbar: reset stack to a single app. */
+  const openApp = (appId: OsAppId) => {
     if (appId === "contact") {
       onOpenContactFromHome?.();
     }
 
+    appStackRef.current = [appId];
     setActiveApp(appId);
     setProjectView("grid");
-    setAppTransitionState("opening");
     scrollToTop();
+    beginAppTransition("opening");
+  };
 
-    transitionTimerRef.current = window.setTimeout(() => {
-      setAppTransitionState("idle");
-    }, 280);
+  /** In-app navigation (e.g. Offers → Contact): push onto the stack. */
+  const pushApp = (appId: OsAppId) => {
+    const nextStack = appStackRef.current.filter((id) => id !== appId);
+    nextStack.push(appId);
+    appStackRef.current = nextStack;
+    setActiveApp(appId);
+    setProjectView("grid");
+    scrollToTop();
+    beginAppTransition("opening");
   };
 
   const closeApp = () => {
+    const stack = appStackRef.current;
+    const previousId = stack.length > 1 ? stack[stack.length - 2] : null;
+
+    // One level back when nested (Offers → Contact → Back → Offers).
+    if (previousId) {
+      appStackRef.current = stack.slice(0, -1);
+      setActiveApp(previousId);
+      setProjectView("grid");
+      scrollToTop();
+      beginAppTransition("opening");
+      return;
+    }
+
     if (transitionTimerRef.current) {
       window.clearTimeout(transitionTimerRef.current);
     }
 
     scrollToTop();
     setAppTransitionState("closing");
-
     transitionTimerRef.current = window.setTimeout(() => {
+      appStackRef.current = [];
       setActiveApp("home");
       setProjectView("grid");
       setAppTransitionState("idle");
@@ -433,7 +462,13 @@ export function OsHomeLayout({
           <span className="os-topbar-time">{localTime}</span>
         </div>
         <div className="os-topbar-title">
-          <span>{navTitle}</span>
+          <span className="os-topbar-brand" aria-label="pwlo.dev">
+            <span className="os-topbar-brand-name">pwlo</span>
+            <span className="os-topbar-brand-tld">.dev</span>
+            <span className="os-topbar-brand-icon" aria-hidden="true">
+              &lt;/&gt;
+            </span>
+          </span>
         </div>
         <div className="os-topbar-right os-topbar-actions">
           {topbarIcons.map((item) => {
@@ -672,7 +707,9 @@ export function OsHomeLayout({
                     projectDraft={projectEnquiryDraft}
                     onEditConfiguration={() => {
                       onEditConfiguration();
+                      appStackRef.current = ["offers"];
                       setActiveApp("offers");
+                      beginAppTransition("opening");
                     }}
                     onSubmitProject={onSubmitProjectEnquiry}
                     defaults={contactFormDefaults ?? undefined}
@@ -702,7 +739,7 @@ export function OsHomeLayout({
                     locale={locale}
                     onEnquire={(payload) => {
                       onOfferEnquire(payload);
-                      setActiveApp("contact");
+                      pushApp("contact");
                     }}
                   />
                 </div>
