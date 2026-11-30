@@ -1,5 +1,35 @@
 import { getSupabaseFunctionUrl, isSupabaseConfigured, supabaseAnonKey } from "@/lib/supabase";
 
+export type LeadProjectConfigPayload = {
+  enquiryType: "project-configurator";
+  customerCategory: string;
+  selectedPackage: {
+    id: string;
+    name: string;
+    minPrice?: number;
+    maxPrice?: number;
+    currency?: string;
+  } | null;
+  isCustomProject: boolean;
+  additionalModules: Array<{
+    id: string;
+    name: string;
+    quantity?: number;
+    unitPrice?: number;
+    lineTotal?: number;
+    priceLabel?: string;
+  }>;
+  estimateLabel?: string;
+  estimateMin?: number;
+  estimateMax?: number;
+  existingWebsite?: { domain?: string; intent?: string };
+  preferredDeadline?: string;
+  budgetRange?: string;
+  industry?: string;
+  company?: string;
+  phone?: string;
+};
+
 export type LeadSubmissionInput = {
   name: string;
   email: string;
@@ -9,6 +39,7 @@ export type LeadSubmissionInput = {
   pageOrigin: string;
   website: string;
   submissionDurationMs: number;
+  projectConfig?: LeadProjectConfigPayload;
 };
 
 export type LeadRecord = {

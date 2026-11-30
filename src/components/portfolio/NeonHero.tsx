@@ -1,19 +1,12 @@
-import { ChevronRight, Mail } from "lucide-react";
-
-export type NeonHeroCopy = {
-  tagline: [string, string, string];
-  introLine1: string;
-  introLine2: string;
-  explore: string;
-  contact: string;
-  scrollLabel: string;
-};
+import { Children, type ReactNode } from "react";
 
 type NeonHeroProps = {
-  copy: NeonHeroCopy;
   variant?: "desktop" | "mobile";
-  onExplore: () => void;
-  onContact: () => void;
+  /** Short line under the brand (e.g. “Web development · Apps · …”). */
+  brandSubtitle?: string;
+  /** App icons in a balanced grid below the brand. */
+  apps?: ReactNode;
+  appsAriaLabel?: string;
 };
 
 const PARTICLE_POSITIONS = [
@@ -28,16 +21,17 @@ const PARTICLE_POSITIONS = [
 ] as const;
 
 export function NeonHero({
-  copy,
   variant = "desktop",
-  onExplore,
-  onContact,
+  brandSubtitle,
+  apps,
+  appsAriaLabel = "Apps",
 }: NeonHeroProps) {
   const particleCount = variant === "mobile" ? 4 : PARTICLE_POSITIONS.length;
+  const appItems = Children.toArray(apps);
 
   return (
     <section
-      className={`neon-hero neon-hero--${variant}`}
+      className={`neon-hero neon-hero--${variant}${appItems.length > 0 ? " neon-hero--with-apps" : ""}`}
       aria-label="pwlo.dev"
     >
       <div className="neon-hero__atmosphere" aria-hidden="true">
@@ -102,34 +96,27 @@ export function NeonHero({
         </div>
       </div>
 
-      <div className="neon-hero__content">
-        <div className="neon-hero__icon" aria-hidden="true">
-          <span>&lt;/&gt;</span>
+      <div className="neon-hero__stage">
+        <div className="neon-hero__content">
+          <div className="neon-hero__icon" aria-hidden="true">
+            <span>&lt;/&gt;</span>
+          </div>
+
+          <h1 className="neon-hero__brand">
+            <span className="neon-hero__brand-name">pwlo</span>
+            <span className="neon-hero__brand-tld">.dev</span>
+          </h1>
+
+          {brandSubtitle ? (
+            <p className="neon-hero__brand-subtitle">{brandSubtitle}</p>
+          ) : null}
         </div>
 
-        <h1 className="neon-hero__brand">
-          <span className="neon-hero__brand-name">pwlo</span>
-          <span className="neon-hero__brand-tld">.dev</span>
-        </h1>
-
-        <div className="neon-hero__actions">
-          <button
-            type="button"
-            className="neon-hero__btn neon-hero__btn--primary"
-            onClick={onExplore}
-          >
-            <span>{copy.explore}</span>
-            <ChevronRight size={16} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="neon-hero__btn neon-hero__btn--secondary"
-            onClick={onContact}
-          >
-            <Mail size={16} aria-hidden="true" />
-            <span>{copy.contact}</span>
-          </button>
-        </div>
+        {appItems.length > 0 ? (
+          <nav className="neon-hero__apps" aria-label={appsAriaLabel}>
+            {appItems}
+          </nav>
+        ) : null}
       </div>
     </section>
   );

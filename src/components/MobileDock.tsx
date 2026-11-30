@@ -5,7 +5,9 @@ import { MobileIconGlyph } from "@/components/MobileIcons";
 type MobileDockItem = {
   id: string;
   tintClass: string;
-  icon: ComponentType<{ size?: number | string; strokeWidth?: number; className?: string }>;
+  // Lucide icons accept string|number strokeWidth; keep this loose for shared dock usage.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  icon: ComponentType<any>;
 };
 
 type MobileDockProps = {

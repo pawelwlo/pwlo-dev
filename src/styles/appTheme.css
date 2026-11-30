@@ -1,0 +1,236 @@
+/* Shared app-window theme: match Offers dark teal + yellow across all tabs */
+
+.os-app-shell,
+:root[data-theme="dark"] .os-app-shell {
+  --offer-surface: #203f4d;
+  --offer-card: #294957;
+  --offer-card-featured: #1d3c49;
+  --offer-border: #46616d;
+  --offer-text: #f8fafc;
+  --offer-text-soft: #d5e1e5;
+  --offer-accent: #f5e000;
+
+  --os-surface: var(--offer-surface);
+  --os-surface-soft: #183541;
+  --os-border: var(--offer-border);
+  --os-accent: var(--offer-accent);
+  --os-accent-hover: #c4b706;
+  --os-accent-glow: rgba(245, 224, 0, 0.28);
+
+  --card-bg: var(--offer-card);
+  --card-border: var(--offer-border);
+  --text: var(--offer-text);
+  --text-soft: var(--offer-text-soft);
+  --text-muted: var(--offer-text-soft);
+  --accent: var(--offer-accent);
+  --color-accent: var(--offer-accent);
+  --color-text: var(--offer-text);
+  --color-text-secondary: var(--offer-text-soft);
+  --color-text-muted: var(--offer-text-soft);
+  --color-metadata: rgba(213, 225, 229, 0.72);
+
+  background: #183541;
+  border: 1px solid var(--offer-border);
+  border-top-color: color-mix(in srgb, var(--offer-accent) 28%, var(--offer-border));
+  color: var(--offer-text);
+  box-shadow:
+    0 24px 48px rgba(12, 24, 32, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+}
+
+.os-app-nav,
+:root[data-theme="dark"] .os-app-nav {
+  background: color-mix(in srgb, var(--offer-surface, #203f4d) 92%, transparent);
+  border-bottom: 1px solid var(--offer-border, #46616d);
+  color: var(--offer-text, #f8fafc);
+}
+
+.os-app-nav-title {
+  color: var(--offer-text, #f8fafc);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.os-back {
+  color: var(--offer-accent, #f5e000);
+}
+
+.os-back:hover,
+.os-back:focus-visible {
+  background: color-mix(in srgb, var(--offer-accent, #f5e000) 14%, transparent);
+}
+
+.os-app-body {
+  background: #183541;
+  color: var(--offer-text, #f8fafc);
+}
+
+/* Surface / card remaps */
+:root[data-theme="dark"] .os-app-body .os-card,
+:root[data-theme="dark"] .os-app-body .project-card,
+:root[data-theme="dark"] .os-app-body .stack-card,
+:root[data-theme="dark"] .os-app-body .case-study-panel,
+:root[data-theme="dark"] .os-app-body .about-photo-card,
+:root[data-theme="dark"] .os-app-body .about-profile-card,
+:root[data-theme="dark"] .os-app-body .os-stack-card,
+:root[data-theme="dark"] .os-app-body .os-project-card,
+:root[data-theme="dark"] .os-app-body .os-speed-score-card,
+:root[data-theme="dark"] .os-app-body .os-seo-card,
+:root[data-theme="dark"] .os-app-body .contact-form,
+:root[data-theme="dark"] .os-app-body .project-enquiry-summary-card {
+  background: var(--offer-card);
+  border: 1px solid var(--offer-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--offer-text);
+}
+
+:root[data-theme="dark"] .os-app-body .project-card:hover,
+:root[data-theme="dark"] .os-app-body .os-project-card:hover,
+:root[data-theme="dark"] .os-app-body .stack-card:hover,
+:root[data-theme="dark"] .os-app-body .os-stack-card:hover {
+  border-color: color-mix(in srgb, var(--offer-accent) 42%, var(--offer-border));
+  background: color-mix(in srgb, var(--offer-card) 88%, var(--offer-accent) 4%);
+  box-shadow:
+    0 10px 24px rgba(12, 24, 32, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+:root[data-theme="dark"] .os-app-body .eyebrow,
+:root[data-theme="dark"] .os-app-body .project-category {
+  color: var(--offer-accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .os-app-body h2,
+:root[data-theme="dark"] .os-app-body h3,
+:root[data-theme="dark"] .os-app-body .project-heading h3,
+:root[data-theme="dark"] .os-app-body .project-content h3,
+:root[data-theme="dark"] .os-app-body .stack-card h3,
+:root[data-theme="dark"] .os-app-body .about-profile-name,
+:root[data-theme="dark"] .os-app-body .os-card-heading h3,
+:root[data-theme="dark"] .os-app-body .tech-item-name {
+  color: var(--offer-text);
+}
+
+:root[data-theme="dark"] .os-app-body p,
+:root[data-theme="dark"] .os-app-body .project-description,
+:root[data-theme="dark"] .os-app-body .about-bio,
+:root[data-theme="dark"] .os-app-body .about-profile-role,
+:root[data-theme="dark"] .os-app-body .about-profile-location,
+:root[data-theme="dark"] .os-app-body .tech-item-purpose,
+:root[data-theme="dark"] .os-app-body .os-card-body p,
+:root[data-theme="dark"] .os-app-body .os-tool-heading p,
+:root[data-theme="dark"] .os-app-body .project-metadata {
+  color: var(--offer-text-soft);
+}
+
+:root[data-theme="dark"] .os-app-body .project-domain-link,
+:root[data-theme="dark"] .os-app-body .contact-email {
+  color: var(--offer-accent);
+}
+
+:root[data-theme="dark"] .os-app-body .project-domain-link:hover {
+  color: #fff366;
+}
+
+:root[data-theme="dark"] .os-app-body .tech-pill,
+:root[data-theme="dark"] .os-app-body .project-card .tech-pill,
+:root[data-theme="dark"] .os-app-body .performance-pill,
+:root[data-theme="dark"] .os-app-body .performance-pill-accent {
+  background: color-mix(in srgb, var(--offer-surface) 70%, transparent);
+  border: 1px solid var(--offer-border);
+  color: var(--offer-text-soft);
+}
+
+:root[data-theme="dark"] .os-app-body .performance-pill {
+  color: var(--offer-accent);
+  border-color: color-mix(in srgb, var(--offer-accent) 35%, var(--offer-border));
+  background: color-mix(in srgb, var(--offer-accent) 12%, var(--offer-card));
+}
+
+:root[data-theme="dark"] .os-app-body .project-shot {
+  background: color-mix(in srgb, #122830 88%, black);
+  border-color: var(--offer-border);
+}
+
+:root[data-theme="dark"] .os-app-body .project-shot-bar span {
+  background: #6c8494;
+}
+
+:root[data-theme="dark"] .os-app-body .project-shot-screen {
+  background: rgba(18, 40, 48, 0.72);
+}
+
+:root[data-theme="dark"] .os-app-body .optimization-list li,
+:root[data-theme="dark"] .os-app-body .case-stat {
+  background: var(--offer-card);
+  border: 1px solid var(--offer-border);
+  color: var(--offer-text);
+}
+
+:root[data-theme="dark"] .os-app-body .case-stat strong,
+:root[data-theme="dark"] .os-app-body .project-shot-screen strong {
+  color: var(--offer-text);
+}
+
+:root[data-theme="dark"] .os-app-body .about-avatar {
+  background: linear-gradient(145deg, #6c8494 0%, #203f4d 100%);
+  border: 2px solid color-mix(in srgb, var(--offer-border) 80%, white);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--offer-accent) 18%, transparent),
+    0 18px 40px rgba(12, 24, 32, 0.45);
+}
+
+:root[data-theme="dark"] .os-app-body .contact-form input,
+:root[data-theme="dark"] .os-app-body .contact-form textarea,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form input,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form textarea,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form select {
+  background: var(--offer-surface);
+  border: 1px solid var(--offer-border);
+  color: var(--offer-text);
+}
+
+:root[data-theme="dark"] .os-app-body .contact-form input:focus,
+:root[data-theme="dark"] .os-app-body .contact-form textarea:focus,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form input:focus,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form textarea:focus,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form select:focus {
+  border-color: color-mix(in srgb, var(--offer-accent) 55%, var(--offer-border));
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--offer-accent) 18%, transparent);
+}
+
+:root[data-theme="dark"] .os-app-body .contact-form label span,
+:root[data-theme="dark"] .os-app-body .project-enquiry-form label {
+  color: var(--offer-text-soft);
+}
+
+:root[data-theme="dark"] .os-app-body .primary-button,
+:root[data-theme="dark"] .os-app-body .offer-package-cta {
+  background: var(--offer-accent) !important;
+  color: #2c4c5c !important;
+  border: 1px solid color-mix(in srgb, var(--offer-accent) 40%, transparent);
+}
+
+:root[data-theme="dark"] .os-app-body .offer-experience-ghost,
+:root[data-theme="dark"] .os-app-body .os-inline-back {
+  color: var(--offer-text-soft);
+  border-color: var(--offer-border);
+}
+
+/* Speed / SEO helpers */
+:root[data-theme="dark"] .os-app-body .speed-score-ring,
+:root[data-theme="dark"] .os-app-body .os-speed-score {
+  color: var(--offer-accent);
+}
+
+:root[data-theme="dark"] .os-app-body .os-seo .os-card,
+:root[data-theme="dark"] .os-app-body .os-seo-badge {
+  background: var(--offer-card);
+  border-color: var(--offer-border);
+}

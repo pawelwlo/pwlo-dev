@@ -22,14 +22,14 @@ function getProjectSpecHighlight(project: Project): ReactNode {
           <span className="text-amber-400">100/100</span>
         </>
       );
-    case "coffee-bagus":
+    case "hekomimoto":
       return (
         <>
           <span className="text-amber-400">Next.js</span>
           <span className="text-slate-500"> • </span>
-          <span className="text-emerald-400">Tailwind</span>
+          <span className="text-emerald-400">Local SEO</span>
           <span className="text-slate-500"> • </span>
-          <span className="text-amber-400">Stripe</span>
+          <span className="text-amber-400">Lead form</span>
         </>
       );
     case "task-tracker":

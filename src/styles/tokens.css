@@ -146,6 +146,11 @@
   color: var(--color-text);
 }
 
+:root[data-theme="dark"] .window-body:has(.offer-experience) {
+  background: #183541;
+  color: #f8fafc;
+}
+
 /* ── Dock ── */
 :root[data-theme="dark"] .desktop-dock {
   background: var(--dock-bg);

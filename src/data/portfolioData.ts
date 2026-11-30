@@ -50,9 +50,9 @@ export type Project = {
 export const desktopIcons: DesktopIconItem[] = [
   { id: "projects", label: "Projects", subtitle: "Case studies", stat: "06" },
   { id: "about", label: "About Me", subtitle: "Profile", stat: "01" },
-  { id: "tech", label: "Tech Stack", subtitle: "Toolkit", stat: "12+" },
+  { id: "tech", label: "FAQ", subtitle: "Q&A", stat: "12+" },
   { id: "contact", label: "Contact", subtitle: "Start a project", stat: "24h" },
-  { id: "speed", label: "Speed Optimization", subtitle: "Audit lab", stat: "95+" },
+  { id: "speed", label: "Speed and Performance", subtitle: "Audit lab", stat: "95+" },
   { id: "offers", label: "Offers", subtitle: "Packages", stat: "8" },
 ];
 
@@ -81,27 +81,27 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "coffee-bagus",
-    title: "Coffee Bagus",
-    domain: "coffeebagus.com",
-    previewUrl: "https://coffeebagus.com",
-    screenshotSrc: "/coffeebagus.webp",
+    id: "hekomimoto",
+    title: "Hekomimoto",
+    domain: "hekomimoto.com",
+    previewUrl: "https://hekomimoto.com",
+    screenshotSrc: "/hekomimoto.webp",
     description:
-      "Modern sales platform for an artisan coffee brand (Farm-to-Cup). Features a minimalist, responsive design and an intuitive checkout flow.",
-    tech: ["online-store", "product-page", "rwd"],
+      "Local service brand site for a Poznań PDR dent-repair workshop. Clear offer pages, photo quote flow, and conversion-focused contact paths.",
+    tech: ["brand-site", "seo-friendly", "rwd"],
     performanceBadge: "Live preview",
     screenshotLabel: "Brand experience / Pages / Production domain",
-    screenshotDetails: ["E-commerce", "Branding", "UI/UX"],
+    screenshotDetails: ["Local business", "Services", "UI/UX"],
     caseStudy: {
       before: "Project background available on request",
       after: "Live site preview available now",
       seo: ["Live domain ready for review", "Case study notes can be extended", "Direct preview improves portfolio flow"],
       codeSnippet: `const previewLink = {
   label: "Live Preview",
-  href: "https://coffeebagus.com",
+  href: "https://hekomimoto.com",
 };`,
       deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-      testimonial: "Live preview available at coffeebagus.com.",
+      testimonial: "Live preview available at hekomimoto.com.",
     },
   },
   {
@@ -122,7 +122,7 @@ export const projects: Project[] = [
       seo: ["Live domain ready for review", "Case study notes can be extended", "Portfolio entry supports direct preview"],
       codeSnippet: `export const domains = [
   "hotelworker.app",
-  "coffeebagus.com",
+  "hekomimoto.com",
   "tasktracker.pl",
   "dietanacodzien.pl",
   "magiccolouringbook.app",

@@ -1,10 +1,17 @@
 import { ArrowRight, Github, Mail, CheckCircle2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import {
+  ProjectEnquiryForm,
+  type ProjectEnquiryFormValues,
+} from "@/components/offers/ProjectEnquiryForm";
+import type { ProjectConfigPayload } from "@/components/offers/projectConfig";
+import { getOfferCopy } from "@/i18n/offersCopy";
 import { submitLead } from "@/lib/leadsApi";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { TechIcon, type TechIconId } from "@/components/portfolio/TechIcons";
 
 import type { Locale } from "@/i18n/translations";
+import "@/styles/offers.css";
 
 type CopyProps = {
   locale: Locale;
@@ -66,11 +73,12 @@ type CopyProps = {
       submitSuccess: string;
       submitError: string;
     };
-    offers: {};
   };
 };
 
-export function AboutWindow({ copy }: CopyProps) {
+export function AboutWindow({ locale, copy }: CopyProps) {
+  const offerCopy = useMemo(() => getOfferCopy(locale), [locale]);
+
   return (
     <div className="about-layout">
       <header className="about-profile-header">
@@ -102,33 +110,88 @@ export function AboutWindow({ copy }: CopyProps) {
           </div>
         </div>
       </article>
+
+      <div className="offer-experience about-offer-sections">
+        <section className="offer-experience-section">
+          <h4>{offerCopy.whySectionTitle}</h4>
+          <div className="offer-experience-benefits-grid">
+            {offerCopy.collaborationBenefits.map((item) => (
+              <article key={item.title} className="offer-experience-benefit-card">
+                <strong>{item.title}</strong>
+                <p className="offer-experience-muted">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="offer-experience-section">
+          <h4>{offerCopy.processSectionTitle}</h4>
+          <div className="offer-experience-process">
+            {offerCopy.processSteps.map((step) => (
+              <article key={step.title} className="offer-experience-process-step">
+                <strong>{step.title}</strong>
+                <p className="offer-experience-muted">{step.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="offer-experience-muted">{offerCopy.processSupport}</p>
+        </section>
+
+        <section className="offer-experience-section offer-experience-ongoing">
+          <h4>{offerCopy.ongoingCosts.title}</h4>
+          <p className="offer-experience-muted">{offerCopy.ongoingCosts.intro}</p>
+          <div className="offer-experience-benefits-grid">
+            {offerCopy.ongoingCosts.items.map((item) => (
+              <article key={item.title} className="offer-experience-benefit-card">
+                <strong>{item.title}</strong>
+                <p className="offer-experience-muted">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
 
-export function TechStackWindow({ copy }: CopyProps) {
+export function TechStackGrid({ copy }: Pick<CopyProps, "copy">) {
+  return (
+    <div className="stack-grid">
+      {copy.techStack.columns.map((column) => (
+        <article key={column.title} className="stack-card">
+          <h3 style={{ marginBottom: "16px", fontSize: "1.1rem" }}>{column.title}</h3>
+          <ul className="bullet-list tech-list">
+            {column.items.map((item) => (
+              <li key={item.name} className="tech-item">
+                <TechIcon id={item.icon} />
+                <div className="tech-item-copy">
+                  <div className="tech-item-name">{item.name}</div>
+                  <div className="tech-item-purpose">{item.purpose}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function TechStackWindow({ locale, copy }: CopyProps) {
+  const offerCopy = useMemo(() => getOfferCopy(locale), [locale]);
+
   return (
     <div className="tech-stack-layout">
-      <div style={{ marginBottom: "24px" }}>
-        <h3>{copy.techStack.title}</h3>
-      </div>
-      <div className="stack-grid">
-        {copy.techStack.columns.map((column) => (
-          <article key={column.title} className="stack-card">
-            <h3 style={{ marginBottom: "16px", fontSize: "1.1rem" }}>{column.title}</h3>
-            <ul className="bullet-list tech-list">
-              {column.items.map((item) => (
-                <li key={item.name} className="tech-item">
-                  <TechIcon id={item.icon} />
-                  <div className="tech-item-copy">
-                    <div className="tech-item-name">{item.name}</div>
-                    <div className="tech-item-purpose">{item.purpose}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+      <div className="offer-experience tech-stack-faq">
+        <section className="offer-experience-section offer-experience-faq">
+          <h4>{offerCopy.faqSectionTitle}</h4>
+          {offerCopy.faq.map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p className="offer-experience-muted">{item.answer}</p>
+            </details>
+          ))}
+        </section>
       </div>
     </div>
   );
@@ -293,6 +356,11 @@ export function SpeedWindow({ locale, copy }: CopyProps) {
         ))}
       </ul>
 
+      <div style={{ marginBottom: "24px" }}>
+        <h3 style={{ marginBottom: "16px" }}>{copy.techStack.title}</h3>
+        <TechStackGrid copy={copy} />
+      </div>
+
       <SpeedTestForm locale={locale} copy={copy} />
     </div>
   );
@@ -300,6 +368,19 @@ export function SpeedWindow({ locale, copy }: CopyProps) {
 
 type ContactWindowProps = {
   copy: CopyProps["copy"];
+  locale?: string;
+  mode?: "standard" | "project";
+  projectConfig?: ProjectConfigPayload | null;
+  projectDraft?: Partial<ProjectEnquiryFormValues> | null;
+  onEditConfiguration?: () => void;
+  onSubmitProject?: (
+    values: ProjectEnquiryFormValues,
+    meta: { website: string; startedAt: number },
+  ) => void | Promise<void>;
+  defaults?: {
+    projectType?: string;
+    message?: string;
+  };
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   isSubmitting: boolean;
   statusMessage: string | null;
@@ -308,12 +389,36 @@ type ContactWindowProps = {
 
 export function ContactWindow({
   copy,
+  locale = "en",
+  mode = "standard",
+  projectConfig,
+  projectDraft,
+  onEditConfiguration,
+  onSubmitProject,
+  defaults,
   onSubmit,
   isSubmitting,
   statusMessage,
   statusTone,
 }: ContactWindowProps) {
   const [startedAt] = useState(() => Date.now());
+
+  if (mode === "project" && projectConfig && onSubmitProject) {
+    return (
+      <div className="contact-layout contact-layout-project project-enquiry-root">
+        <ProjectEnquiryForm
+          locale={locale}
+          config={projectConfig}
+          draft={projectDraft}
+          onEditConfiguration={onEditConfiguration}
+          onSubmit={onSubmitProject}
+          isSubmitting={isSubmitting}
+          statusMessage={statusMessage}
+          statusTone={statusTone}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="contact-layout">
@@ -348,11 +453,23 @@ export function ContactWindow({
         </label>
         <label>
           <span>{copy.contact.projectType}</span>
-          <input name="projectType" type="text" placeholder={copy.contact.projectTypePlaceholder} required />
+          <input
+            name="projectType"
+            type="text"
+            placeholder={copy.contact.projectTypePlaceholder}
+            defaultValue={defaults?.projectType}
+            required
+          />
         </label>
         <label>
           <span>{copy.contact.message}</span>
-          <textarea name="message" rows={4} placeholder={copy.contact.messagePlaceholder} required />
+          <textarea
+            name="message"
+            rows={4}
+            placeholder={copy.contact.messagePlaceholder}
+            defaultValue={defaults?.message}
+            required
+          />
         </label>
         {statusMessage ? (
           <p

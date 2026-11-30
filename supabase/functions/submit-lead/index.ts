@@ -7,6 +7,26 @@ declare const Deno: {
   serve: (handler: (request: Request) => Response | Promise<Response>) => void;
 };
 
+type LeadProjectConfig = {
+  enquiryType?: string;
+  customerCategory?: string;
+  selectedPackage?: {
+    id: string;
+    name: string;
+    minPrice?: number;
+    maxPrice?: number;
+    currency?: string;
+  } | null;
+  isCustomProject?: boolean;
+  additionalModules?: Array<{ id: string; name: string }>;
+  existingWebsite?: { domain?: string; intent?: string };
+  preferredDeadline?: string;
+  budgetRange?: string;
+  industry?: string;
+  company?: string;
+  phone?: string;
+};
+
 type LeadPayload = {
   name?: string;
   email?: string;
@@ -16,10 +36,23 @@ type LeadPayload = {
   pageOrigin?: string;
   website?: string;
   submissionDurationMs?: number;
+  projectConfig?: LeadProjectConfig;
 };
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+
+const ALLOWED_PACKAGE_IDS = new Set([
+  "moja-wizytowka",
+  "moja-marka",
+  "moj-gabinet",
+  "moja-platforma",
+  "wizytowka",
+  "profesjonalna-strona",
+  "rezerwacje-online",
+  "biznes-online",
+  "custom",
+]);
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -41,6 +74,7 @@ function normalize(payload: LeadPayload) {
     pageOrigin: String(payload.pageOrigin ?? "").trim(),
     website: String(payload.website ?? "").trim(),
     submissionDurationMs: Number(payload.submissionDurationMs ?? 0),
+    projectConfig: payload.projectConfig ?? undefined,
   };
 }
 
@@ -69,11 +103,124 @@ function getValidationError(payload: ReturnType<typeof normalize>) {
     return "Project type is too short.";
   }
 
-  if (payload.message.length < 10) {
+  const hasProjectConfig =
+    payload.projectConfig?.enquiryType === "project-configurator";
+
+  if (!hasProjectConfig && payload.message.length < 10) {
     return "Message is too short.";
   }
 
+  if (hasProjectConfig && payload.message.length < 10) {
+    return "Structured enquiry message is too short.";
+  }
+
   return null;
+}
+
+function sanitizeProjectConfig(config: LeadProjectConfig | undefined): LeadProjectConfig | undefined {
+  if (!config || config.enquiryType !== "project-configurator") {
+    return undefined;
+  }
+
+  const pkg = config.selectedPackage;
+  const safePackage =
+    pkg && ALLOWED_PACKAGE_IDS.has(pkg.id)
+      ? {
+          id: pkg.id,
+          name: String(pkg.name).slice(0, 120),
+          minPrice: typeof pkg.minPrice === "number" ? pkg.minPrice : undefined,
+          maxPrice: typeof pkg.maxPrice === "number" ? pkg.maxPrice : undefined,
+          currency: pkg.currency ? String(pkg.currency).slice(0, 8) : undefined,
+        }
+      : config.isCustomProject
+        ? { id: "custom", name: String(pkg?.name ?? "Custom project").slice(0, 120) }
+        : null;
+
+  return {
+    enquiryType: "project-configurator",
+    customerCategory: String(config.customerCategory ?? "").slice(0, 120),
+    selectedPackage: safePackage,
+    isCustomProject: Boolean(config.isCustomProject),
+    additionalModules: (config.additionalModules ?? [])
+      .slice(0, 24)
+      .map((item) => ({
+        id: String(item.id).slice(0, 64),
+        name: String(item.name).slice(0, 120),
+      })),
+    existingWebsite: config.existingWebsite
+      ? {
+          domain: config.existingWebsite.domain
+            ? String(config.existingWebsite.domain).slice(0, 200)
+            : undefined,
+          intent: config.existingWebsite.intent
+            ? String(config.existingWebsite.intent).slice(0, 120)
+            : undefined,
+        }
+      : undefined,
+    preferredDeadline: config.preferredDeadline
+      ? String(config.preferredDeadline).slice(0, 120)
+      : undefined,
+    budgetRange: config.budgetRange ? String(config.budgetRange).slice(0, 120) : undefined,
+    industry: config.industry ? String(config.industry).slice(0, 120) : undefined,
+    company: config.company ? String(config.company).slice(0, 120) : undefined,
+    phone: config.phone ? String(config.phone).slice(0, 64) : undefined,
+  };
+}
+
+function buildProjectEmailBody(
+  payload: ReturnType<typeof normalize>,
+  config: LeadProjectConfig,
+): string {
+  const lines: string[] = [];
+  const pkg = config.selectedPackage;
+
+  lines.push("=== Project configurator enquiry ===", "");
+  lines.push(`Name: ${payload.name}`);
+  lines.push(`Email: ${payload.email}`);
+  if (config.company) lines.push(`Company: ${config.company}`);
+  if (config.phone) lines.push(`Phone: ${config.phone}`);
+  if (config.industry) lines.push(`Industry: ${config.industry}`);
+  lines.push("");
+  lines.push(`Category: ${config.customerCategory ?? "—"}`);
+  lines.push(`Package: ${pkg?.name ?? (config.isCustomProject ? "Custom project" : "—")}`);
+  if (pkg?.minPrice !== undefined && pkg?.maxPrice !== undefined) {
+    lines.push(
+      `Indicative package price (client snapshot, net): ${pkg.minPrice} – ${pkg.maxPrice} ${pkg.currency ?? ""}`.trim(),
+    );
+  }
+  lines.push(`Custom project: ${config.isCustomProject ? "yes" : "no"}`);
+  if (config.additionalModules?.length) {
+    lines.push("Additional modules:");
+    for (const mod of config.additionalModules) {
+      lines.push(`  - ${mod.name} (${mod.id})`);
+    }
+  } else {
+    lines.push("Additional modules: none");
+  }
+  if (config.existingWebsite?.domain || config.existingWebsite?.intent) {
+    lines.push("");
+    lines.push("Existing website:");
+    if (config.existingWebsite.domain) {
+      lines.push(`  Domain: ${config.existingWebsite.domain}`);
+    }
+    if (config.existingWebsite.intent) {
+      lines.push(`  Intent: ${config.existingWebsite.intent}`);
+    }
+  }
+  if (config.preferredDeadline) {
+    lines.push(`Preferred deadline: ${config.preferredDeadline}`);
+  }
+  if (config.budgetRange) {
+    lines.push(`Budget range: ${config.budgetRange}`);
+  }
+  lines.push("");
+  lines.push("=== Full message (stored) ===", "");
+  lines.push(payload.message);
+  lines.push("");
+  lines.push(`Locale: ${payload.locale}`);
+  lines.push(`Page: ${payload.pageOrigin}`);
+
+  return lines.join("\n");
 }
 
 async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
@@ -85,6 +232,28 @@ async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
 
   const to = Deno.env.get("LEAD_ALERT_TO_EMAIL") ?? "hi@pwlo.dev";
   const from = Deno.env.get("LEAD_ALERT_FROM_EMAIL") ?? "onboarding@resend.dev";
+  const projectConfig = sanitizeProjectConfig(payload.projectConfig);
+  const isProject = projectConfig?.enquiryType === "project-configurator";
+  const packageName =
+    projectConfig?.selectedPackage?.name ??
+    (projectConfig?.isCustomProject ? "Indywidualny projekt" : payload.projectType);
+
+  const subject = isProject
+    ? `Nowe zapytanie projektowe — ${packageName} — ${payload.name}`
+  : `New lead: ${payload.projectType}`;
+
+  const text = isProject && projectConfig
+    ? buildProjectEmailBody(payload, projectConfig)
+    : [
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        `Project type: ${payload.projectType}`,
+        `Locale: ${payload.locale}`,
+        `Page: ${payload.pageOrigin}`,
+        "",
+        payload.message,
+      ].join("\n");
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -94,16 +263,9 @@ async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: `New lead: ${payload.projectType}`,
-      text: [
-        `Name: ${payload.name}`,
-        `Email: ${payload.email}`,
-        `Project type: ${payload.projectType}`,
-        `Locale: ${payload.locale}`,
-        `Page: ${payload.pageOrigin}`,
-        "",
-        payload.message,
-      ].join("\n"),
+      reply_to: isProject ? payload.email : undefined,
+      subject,
+      text,
     }),
   });
 
@@ -169,6 +331,7 @@ Deno.serve(async (request) => {
   }
 
   const payload = normalize(await request.json() as LeadPayload);
+  payload.projectConfig = sanitizeProjectConfig(payload.projectConfig);
   const spamReason = getSpamReason(payload);
 
   if (spamReason) {
