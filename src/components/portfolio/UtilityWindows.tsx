@@ -95,7 +95,6 @@ export function AboutWindow({ locale, copy }: CopyProps) {
         <div className="about-profile-identity">
           <h3 className="about-profile-name">{copy.about.name}</h3>
           <p className="about-profile-role">{copy.about.role}</p>
-          <p className="about-profile-location">{copy.about.location}</p>
         </div>
       </header>
 
@@ -423,12 +422,7 @@ export function ContactWindow({
   return (
     <div className="contact-layout">
       <div className="contact-intro">
-        <h3>{copy.contact.title}</h3>
         <a className="contact-email" href="mailto:contact@pwlo.dev">contact@pwlo.dev</a>
-
-        <p className="contact-availability" style={{ marginTop: "8px", fontSize: "0.95rem", color: "rgba(242, 242, 242, 0.7)" }}>
-          Germany &middot; Available for freelance
-        </p>
 
         <div className="social-row">
           <a href="https://github.com/pawelwlo" target="_blank" rel="noreferrer" aria-label="GitHub">

@@ -2418,7 +2418,7 @@ html.locale-boot-pending body {
   .about-profile-header {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: -28px;
+    margin-bottom: 16px;
     gap: 16px;
   }
 
@@ -2433,11 +2433,12 @@ html.locale-boot-pending body {
 
   .about-profile-role {
     max-width: none;
+    margin-bottom: 0;
   }
 
   .about-profile-card {
     border-radius: 22px;
-    padding: 44px 20px 22px;
+    padding: 22px 20px;
   }
 }
 
@@ -4810,6 +4811,29 @@ html.locale-boot-pending body {
 :root[data-theme="dark"] .os-contact .contact-form input,
 :root[data-theme="dark"] .os-contact .contact-form textarea {
   background: rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 640px) {
+  .os-contact .contact-layout {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .os-app-body .contact-form,
+  .os-contact .contact-form {
+    padding: 12px 10px;
+    gap: 14px;
+  }
+
+  .os-contact .contact-form .primary-button {
+    margin-top: 2px;
+  }
+
+  .os-contact .contact-form input,
+  .os-contact .contact-form textarea {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
 }
 
 .os-app-window>* {
