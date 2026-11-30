@@ -90,6 +90,37 @@
   color: var(--offer-text);
 }
 
+@media (max-width: 720px) {
+  .offer-experience-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 14px;
+  }
+
+  .offer-experience-tab {
+    min-width: 0;
+    padding: 7px 6px;
+    border-radius: 11px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    hyphens: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .offer-experience-tab {
+    padding: 6px 4px;
+    font-size: 0.64rem;
+    letter-spacing: -0.01em;
+  }
+}
+
 .offer-experience-note,
 .offer-experience-muted {
   margin: 0;
