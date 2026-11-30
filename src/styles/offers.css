@@ -1,0 +1,1131 @@
+.window-body:has(.offer-experience) {
+  background: #183541;
+  color: #f8fafc;
+}
+
+.offer-experience {
+  --offer-surface: #203f4d;
+  --offer-card: #294957;
+  --offer-card-featured: #1d3c49;
+  --offer-border: #46616d;
+  --offer-text: #f8fafc;
+  --offer-text-soft: #d5e1e5;
+  --offer-accent: #f5e000;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100%;
+  padding-right: 4px;
+  color: var(--offer-text);
+}
+
+.window-body > .offer-experience {
+  max-height: none;
+  overflow: visible;
+}
+
+.offer-experience-header {
+  display: grid;
+  gap: 12px;
+}
+
+.offer-experience-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--offer-accent);
+  font-weight: 700;
+}
+
+.offer-experience-brand-headline {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.offer-experience-intro-support {
+  margin: 0;
+  font-weight: 600;
+  color: var(--offer-text-soft);
+}
+
+.offer-experience-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.offer-experience-heading h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.offer-experience-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--offer-border);
+  border-radius: 999px;
+  background: var(--offer-surface);
+}
+
+.offer-experience-tab {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--offer-text-soft);
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.offer-experience-tab.active {
+  background: color-mix(in srgb, var(--offer-accent) 28%, var(--offer-surface));
+  color: var(--offer-text);
+}
+
+.offer-experience-note,
+.offer-experience-muted {
+  margin: 0;
+  color: var(--offer-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.offer-experience-card .offer-experience-muted {
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+
+.offer-experience-audience {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--offer-text-soft);
+}
+
+.offer-experience-grid {
+  display: grid;
+  gap: 14px;
+  container-type: inline-size;
+  container-name: offer-grid;
+}
+
+@media (min-width: 720px) {
+  .offer-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .offer-experience-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--offer-border);
+  border-radius: 22px;
+  background: var(--offer-card);
+  padding: 16px;
+  height: 100%;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.offer-experience-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.offer-experience-card.featured {
+  border-color: var(--offer-accent);
+  background: var(--offer-card-featured);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--offer-accent) 45%, transparent);
+}
+
+.offer-experience-card-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.offer-experience-card-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--offer-accent) 22%, var(--offer-surface));
+  color: var(--offer-accent);
+}
+
+.offer-experience-card-head {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.offer-experience-badge {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: normal;
+  text-wrap: balance;
+  background: var(--offer-accent);
+  color: #1a1608;
+}
+
+@container offer-grid (max-width: 900px) {
+  .offer-experience-card {
+    font-size: 0.84rem;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .offer-experience-card h4 {
+    font-size: 0.92rem;
+  }
+
+  .offer-experience-price {
+    font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+  }
+
+  .offer-experience-benefits {
+    font-size: 0.8rem;
+  }
+
+  .offer-experience-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+}
+
+@container offer-grid (max-width: 560px) {
+  .offer-experience-card {
+    font-size: 0.8rem;
+  }
+
+  .offer-experience-card h4 {
+    font-size: 0.88rem;
+  }
+
+  .offer-experience-benefits {
+    font-size: 0.76rem;
+  }
+}
+
+.offer-experience .offers-pdf-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid var(--offer-border);
+  border-radius: 999px;
+  background: var(--offer-surface);
+  color: var(--offer-text);
+  cursor: pointer;
+}
+
+.offer-experience-price {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--offer-text);
+}
+
+.offer-experience-price-caption {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--offer-text-soft);
+}
+
+.offer-experience-benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 0.86rem;
+}
+
+.offer-experience-benefits li {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.offer-experience-benefits li svg {
+  color: var(--offer-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.offer-experience-details {
+  border-top: 1px solid var(--offer-border);
+  padding-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.offer-experience-ghost {
+  border: 1px solid var(--offer-border);
+  border-radius: 999px;
+  background: var(--offer-surface);
+  color: var(--offer-text-soft);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.offer-experience-ghost:hover:not(:disabled),
+.offer-experience-ghost:focus-visible {
+  border-color: var(--offer-accent);
+  color: var(--offer-text);
+}
+
+.offer-experience-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.offer-experience-card .primary-button.offer-package-cta {
+  font-size: 0.86rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.offer-experience .primary-button.offer-package-cta {
+  margin-top: auto;
+  background: var(--offer-accent);
+  color: #1a1608 !important;
+  border: 1px solid color-mix(in srgb, var(--offer-accent) 70%, #1a1608);
+  font-weight: 700;
+}
+
+.offer-experience .primary-button.offer-package-cta:hover,
+.offer-experience .primary-button.offer-package-cta:focus-visible {
+  background: #e0cc00;
+  color: #1a1608 !important;
+}
+
+.offer-experience-section {
+  display: grid;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.offer-experience-section h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.offer-experience-modules {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .offer-experience-modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .offer-experience-modules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-module {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--offer-border);
+  border-radius: 14px;
+  text-align: left;
+  background: var(--offer-card);
+  color: inherit;
+  font: inherit;
+}
+
+.offer-module-selected {
+  border-color: var(--offer-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--offer-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--offer-accent) 12%, var(--offer-card));
+}
+
+.offer-experience-module-icon {
+  display: grid;
+  place-items: center;
+  color: var(--offer-accent);
+}
+
+.offer-experience-module-check {
+  width: 14px;
+  color: var(--offer-accent);
+}
+
+.offer-experience-module-text {
+  display: grid;
+  gap: 2px;
+}
+
+.offer-experience-module-text strong {
+  font-size: 0.88rem;
+}
+
+.offer-experience-modules-summary {
+  font-weight: 600;
+  color: var(--offer-text);
+}
+
+.offer-experience-comparison-wrap {
+  overflow: auto;
+  border: 1px solid var(--offer-border);
+  border-radius: 14px;
+  background: var(--offer-card);
+}
+
+.offer-experience-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.offer-experience-comparison th,
+.offer-experience-comparison td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--offer-border);
+  text-align: center;
+}
+
+.offer-experience-comparison th:first-child,
+.offer-experience-comparison td:first-child {
+  text-align: left;
+  min-width: 140px;
+}
+
+.offer-experience-comparison-included {
+  color: var(--offer-accent);
+}
+
+.offer-experience-benefits-grid {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .offer-experience-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .offer-experience-benefits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-benefit-card {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--offer-border);
+  background: var(--offer-card);
+}
+
+.offer-experience-process {
+  display: grid;
+  gap: 10px;
+  counter-reset: offer-step;
+}
+
+@media (min-width: 900px) {
+  .offer-experience-process {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-process-step {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--offer-border);
+  font-size: 0.86rem;
+  background: var(--offer-surface);
+}
+
+.offer-experience-process-step strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--offer-accent);
+  font-size: 0.8rem;
+}
+
+.offer-experience-roi {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--offer-border);
+  background: var(--offer-card);
+}
+
+.offer-experience-roi-fields {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .offer-experience-roi-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .offer-experience-roi-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-roi label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.offer-experience-roi input {
+  border: 1px solid var(--offer-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--offer-surface);
+  color: var(--offer-text);
+}
+
+.offer-experience-roi-results {
+  display: grid;
+  gap: 6px;
+}
+
+.offer-experience-roi-payback {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 800;
+  color: var(--offer-accent);
+  margin: 4px 0 0;
+}
+
+.offer-experience-roi-no-return {
+  font-weight: 600;
+  color: var(--offer-text-soft);
+}
+
+.offer-experience-faq details {
+  border: 1px solid var(--offer-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--offer-card);
+}
+
+.offer-experience-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.offer-experience-showcase {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .offer-experience-showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.offer-experience-showcase article {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--offer-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--offer-card);
+}
+
+.offer-experience-showcase img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.offer-experience-showcase .body {
+  padding: 10px 12px 12px;
+}
+
+.offer-experience-showcase a {
+  color: var(--offer-accent);
+}
+
+.offer-experience-closing {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--offer-accent) 40%, var(--offer-border));
+  background: color-mix(in srgb, var(--offer-accent) 10%, var(--offer-card));
+}
+
+.offer-experience-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.offer-page {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #183541;
+  color: #f8fafc;
+}
+
+.offer-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  color: var(--offer-text-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.offer-page .offer-experience {
+  min-height: 0;
+}
+
+.offer-experience .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-experience .primary-button,
+  .offer-experience-tab,
+  .offer-experience-module {
+    transition: none;
+  }
+}
+
+.offer-package-selected {
+  border-color: var(--offer-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--offer-accent) 55%, transparent);
+}
+
+.offer-selected-badge {
+  background: color-mix(in srgb, var(--offer-accent) 85%, #fff);
+  color: #1a1608;
+}
+
+.offer-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.offer-package-cta-selected {
+  background: color-mix(in srgb, var(--offer-accent) 72%, #3d4a00) !important;
+}
+
+.offer-custom-tab-panel {
+  display: grid;
+  gap: 14px;
+  max-width: 42rem;
+}
+
+.offer-custom-tab-panel .offer-experience-price {
+  margin: 0;
+}
+
+.offer-module-select {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.offer-module-select:disabled {
+  cursor: not-allowed;
+}
+
+.offer-module-included,
+.offer-module-bundled,
+.offer-module-locked {
+  opacity: 0.82;
+  border-style: dashed;
+  background: color-mix(in srgb, var(--offer-surface) 70%, var(--offer-card));
+}
+
+.offer-module-included .offer-module-state-label,
+.offer-module-bundled .offer-module-state-label {
+  color: color-mix(in srgb, var(--offer-accent) 70%, #a8c0cc);
+}
+
+.offer-module-price {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--offer-accent);
+}
+
+.offer-module-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 46px;
+}
+
+.offer-module-qty-btn {
+  min-width: 34px;
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.offer-module-qty-value {
+  font-size: 0.86rem;
+  color: var(--offer-text-soft);
+}
+
+.offer-project-estimate {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--offer-accent) 10%, var(--offer-surface));
+  border: 1px solid color-mix(in srgb, var(--offer-accent) 28%, var(--offer-border));
+}
+
+.offer-project-estimate-value {
+  margin: 6px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--offer-text);
+}
+
+.offer-module-state-label {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--offer-accent);
+  background: color-mix(in srgb, var(--offer-accent) 14%, transparent);
+}
+
+.offer-included-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--offer-accent) 14%, var(--offer-surface));
+  font-size: 0.88rem;
+}
+
+.offer-project-summary {
+  border: 1px solid var(--offer-border);
+  border-radius: 18px;
+  padding: 16px;
+  background: var(--offer-surface);
+}
+
+.offer-project-summary-dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.offer-project-summary-dl div {
+  display: grid;
+  grid-template-columns: minmax(120px, 38%) 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.offer-project-summary-dl dt {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--offer-text-soft);
+}
+
+.offer-project-summary-dl dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.offer-project-extras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.offer-project-extras li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--offer-border);
+}
+
+.offer-extra-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
+.offer-extras-disclaimer {
+  font-size: 0.82rem;
+}
+
+.offer-sticky-bar {
+  position: sticky;
+  bottom: 8px;
+  z-index: 5;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.offer-sticky-bar-inner {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--offer-border);
+  background: color-mix(in srgb, #183541 92%, #000);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.offer-sticky-cta {
+  margin-left: auto;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+.offer-sticky-package {
+  font-weight: 700;
+}
+
+.offer-sticky-sep,
+.offer-sticky-price,
+.offer-sticky-extras {
+  color: var(--offer-text-soft);
+  font-size: 0.86rem;
+}
+
+.project-enquiry-root,
+.contact-layout.contact-layout-project,
+.contact-layout-project {
+  display: block;
+  width: 100%;
+  max-width: none;
+  background: #183541;
+  border-radius: 16px;
+  padding: 8px;
+  /* Override standard contact 0.8fr/1.2fr grid that leaves empty space on desktop. */
+  grid-template-columns: 1fr;
+  container-type: inline-size;
+  container-name: project-enquiry;
+}
+
+.project-enquiry-layout {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+}
+
+.project-enquiry-summary-card {
+  border: 1px solid var(--offer-border);
+  border-radius: 16px;
+  padding: 14px;
+  background: var(--offer-surface, #203f4d);
+}
+
+.project-enquiry-dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.project-enquiry-dl dt {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--offer-text-soft, #d5e1e5);
+}
+
+.project-enquiry-dl dd {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--offer-text, #f8fafc);
+}
+
+.project-enquiry-form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.project-enquiry-form > h3 {
+  margin: 0;
+}
+
+.project-enquiry-form label,
+.project-enquiry-form fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.project-enquiry-form input,
+.project-enquiry-form select,
+.project-enquiry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--offer-border, #46616d);
+  background: #294957;
+  color: #f8fafc;
+  padding: 10px 12px;
+}
+
+.project-enquiry-fieldset {
+  border: 1px solid var(--offer-border, #46616d);
+  border-radius: 16px;
+  padding: 14px;
+  margin: 0;
+  background: color-mix(in srgb, var(--offer-surface, #203f4d) 72%, transparent);
+  gap: 12px;
+}
+
+.project-enquiry-fieldset > legend {
+  padding: 0 4px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--offer-text-soft, #d5e1e5);
+}
+
+.project-enquiry-radios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.project-enquiry-radio {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--offer-border, #46616d);
+  background: var(--offer-card, #294957);
+  color: var(--offer-text, #f8fafc);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.project-enquiry-radio:hover {
+  border-color: color-mix(in srgb, var(--offer-accent, #f5e000) 40%, var(--offer-border, #46616d));
+}
+
+.project-enquiry-radio--selected {
+  border-color: color-mix(in srgb, var(--offer-accent, #f5e000) 55%, var(--offer-border, #46616d));
+  background: color-mix(in srgb, var(--offer-accent, #f5e000) 12%, var(--offer-card, #294957));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--offer-accent, #f5e000) 25%, transparent);
+}
+
+.project-enquiry-radio input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--offer-accent, #f5e000);
+}
+
+.project-enquiry-radio-label {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.project-enquiry-fieldset > label {
+  margin-top: 4px;
+}
+
+.project-enquiry-helper {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+}
+
+@media (min-width: 640px) {
+  .project-enquiry-radios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .project-enquiry-radio {
+    min-height: 52px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-enquiry-radio {
+    transition: none;
+  }
+}
+
+.project-enquiry-edit {
+  width: 100%;
+  justify-content: center;
+}
+
+.project-enquiry-form .primary-button {
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  .project-enquiry-layout {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .project-enquiry-summary {
+    position: sticky;
+    top: 8px;
+  }
+
+  .project-enquiry-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+
+  .project-enquiry-form > h3,
+  .project-enquiry-form > .contact-honeypot,
+  .project-enquiry-form > input[type="hidden"],
+  .project-enquiry-form > .project-enquiry-fieldset,
+  .project-enquiry-form > .contact-status,
+  .project-enquiry-form > .primary-button,
+  .project-enquiry-form > label:has(textarea),
+  .project-enquiry-form > .project-enquiry-span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Prefer container width inside constrained OS / window shells. */
+@container project-enquiry (min-width: 720px) {
+  .project-enquiry-layout {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .project-enquiry-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+
+  .project-enquiry-form > h3,
+  .project-enquiry-form > .contact-honeypot,
+  .project-enquiry-form > input[type="hidden"],
+  .project-enquiry-form > .project-enquiry-fieldset,
+  .project-enquiry-form > .contact-status,
+  .project-enquiry-form > .primary-button,
+  .project-enquiry-form > label:has(textarea),
+  .project-enquiry-form > .project-enquiry-span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+@container project-enquiry (max-width: 719px) {
+  .project-enquiry-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-enquiry-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.window-body:has(.contact-layout-project) {
+  background: #183541;
+}
+
+.os-contact .contact-layout.contact-layout-project {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}

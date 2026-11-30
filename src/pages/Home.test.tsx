@@ -31,7 +31,7 @@ import { getScrollVisualState } from "@/lib/scrollProgress";
 import { useDesktopStore } from "@/store/desktopStore";
 
 const storage = new Map<string, string>();
-const desktopPrivacyConsentStorageKey = "pwlo-desktop-privacy-accepted-v1";
+const desktopPrivacyConsentStorageKey = "pwlo-desktop-privacy-consent";
 
 function revealDesktopForTests() {
   const sticky = document.querySelector(".scroll-animation-sticky") as HTMLElement | null;
@@ -69,6 +69,8 @@ async function renderDesktopHome() {
 }
 
 beforeAll(() => {
+  Element.prototype.scrollIntoView = vi.fn();
+
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: (query: string) => {
@@ -158,24 +160,32 @@ describe("Home", () => {
     await renderDesktopHome();
 
     expect(screen.getAllByText(/Welcome to pwloOS/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/pwloOS v1.0/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Status: Online/i)).toBeInTheDocument();
-    expect(screen.getAllByLabelText(/Resize Projects/i)).toHaveLength(8);
+    expect(document.querySelector(".system-status-brand")?.getAttribute("aria-label")).toBe("pwlo.dev");
+    expect(screen.getByLabelText(/macOS style menu bar/i)).toBeInTheDocument();
+    expect(document.querySelector(".portfolio-app-overlay")).toBeInTheDocument();
+    expect(document.querySelector(".os-app-nav")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Back/i })).toBeInTheDocument();
   });
 
   it("opens the contact window from the desktop icon", async () => {
     await renderDesktopHome();
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Contact: Start a project/i })[0]);
+    const contactButtons = await screen.findAllByRole("button", {
+      name: /Contact: Start a project/i,
+    });
+    fireEvent.click(contactButtons[0]);
 
     expect(await screen.findByText("contact@pwlo.dev")).toBeInTheDocument();
-    expect(await screen.findByRole("heading", { name: /Let's build something fast./i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /build something fast/i })).toBeInTheDocument();
+    expect(document.querySelector(".os-app-nav-title")?.textContent).toMatch(/Contact/i);
   });
 
-  it("renders draggable headers for floating windows", async () => {
+  it("renders the tablet-style app shell chrome on desktop", async () => {
     await renderDesktopHome();
 
-    expect(screen.getAllByLabelText(/Drag Projects/i).length).toBeGreaterThan(0);
+    expect(document.querySelector(".os-app-shell")).toBeInTheDocument();
+    expect(document.querySelector(".os-app-body")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Back/i })).toBeInTheDocument();
   });
 
   it("switches the interface to Polish", async () => {
@@ -183,45 +193,35 @@ describe("Home", () => {
     await renderDesktopHome();
 
     expect(screen.getAllByText(/Witaj w pwloOS/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Czas lokalny:/i).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(/Język/i)).toBeInTheDocument();
   });
 
-  it("minimizes a window and reopens it from the desktop icon", async () => {
+  it("closes an app with Back and reopens it from the desktop icon", async () => {
     await renderDesktopHome();
 
-    const initialProjectHeaders = screen.queryAllByLabelText(/Drag Projects/i).length;
+    expect(document.querySelector(".portfolio-app-overlay")).toBeInTheDocument();
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Minimize window/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /Back/i }));
 
-    expect(screen.queryAllByLabelText(/Drag Projects/i).length).toBeLessThan(initialProjectHeaders);
+    await waitFor(() => {
+      expect(document.querySelector(".portfolio-app-overlay")).not.toBeInTheDocument();
+    });
 
     fireEvent.click(screen.getAllByRole("button", { name: /Projects: Case studies/i })[0]);
 
-    expect(screen.getAllByLabelText(/Drag Projects/i).length).toBeGreaterThanOrEqual(initialProjectHeaders);
-  });
-
-  it("maximizes and restores a window", async () => {
-    await renderDesktopHome();
-
-    const initialResizeHandles = screen.queryAllByLabelText(/Resize Projects/i).length;
-
-    fireEvent.click(screen.getAllByRole("button", { name: /Maximize window/i })[0]);
-
-    expect(screen.getAllByRole("button", { name: /Restore window/i }).length).toBeGreaterThan(0);
-    expect(screen.queryAllByLabelText(/Resize Projects/i).length).toBeLessThan(initialResizeHandles);
-
-    fireEvent.click(screen.getAllByRole("button", { name: /Restore window/i })[0]);
-
-    expect(screen.getAllByLabelText(/Resize Projects/i).length).toBeGreaterThanOrEqual(initialResizeHandles);
+    await waitFor(() => {
+      expect(document.querySelector(".portfolio-app-overlay")).toBeInTheDocument();
+    });
   });
 
   it("switches the active case study when a project is selected", async () => {
     await renderDesktopHome();
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Magic Colouring Book/i })[0]);
+    const projectButtons = await screen.findAllByRole("button", { name: /Magic Colouring Book/i });
+    fireEvent.click(projectButtons[0]);
 
-    expect(screen.getAllByText("magiccolouringbook.app").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Live application preview available now/i).length).toBeGreaterThan(0);
+    expect(useDesktopStore.getState().selectedProjectId).toBe("magic-colouring-book");
+    expect(await screen.findByText("magiccolouringbook.app")).toBeInTheDocument();
   });
 
   it("submits the contact form to Supabase", async () => {
@@ -273,17 +273,66 @@ describe("Home", () => {
 
     fireEvent.click(screen.getAllByRole("button", { name: /Offers: Packages/i })[0]);
 
-    expect(await screen.findByText(/Four clear packages for specialists/i)).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Specialists/i })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Local business/i })).toBeInTheDocument();
-    expect(screen.getByText("Starter")).toBeInTheDocument();
-    expect(screen.getByText("Practice")).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Focus on clients\. I'll handle the technology\./i),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /For specialists/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /For local business/i })).toBeInTheDocument();
+    expect(screen.getByText("My profile site")).toBeInTheDocument();
+    expect(screen.getByText("My online practice")).toBeInTheDocument();
     expect(screen.getByText(/450 – 600 EUR/i)).toBeInTheDocument();
     expect(screen.getByText(/2,800 – 4,200 EUR/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Local business/i }));
-    expect(await screen.findByText(/restaurants, guest houses/i)).toBeInTheDocument();
-    expect(screen.getByText("Bookings")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /For local business/i }));
+    expect(await screen.findByText(/More clients\. Less daily admin\./i)).toBeInTheDocument();
+    expect(screen.getAllByText("Online bookings").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/450 – 600 EUR/i).length).toBeGreaterThan(0);
+  });
+
+  it("returns to offers when going Back from an offer enquiry contact screen", async () => {
+    await renderDesktopHome();
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Offers: Packages/i })[0]);
+    expect(await screen.findByText("My profile site")).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Choose this package/i })[0]);
+    fireEvent.click(await screen.findByRole("button", { name: /Continue to enquiry/i }));
+
+    expect(document.querySelector(".os-app-nav-title")?.textContent).toMatch(/Contact/i);
+
+    fireEvent.click(screen.getByRole("button", { name: /Back/i }));
+
+    await waitFor(() => {
+      expect(document.querySelector(".os-app-nav-title")?.textContent).toMatch(/Offers/i);
+    });
+    expect(document.querySelector(".portfolio-app-overlay")).toBeInTheDocument();
+    expect(document.querySelector(".offer-experience")).toBeInTheDocument();
+  });
+
+  it("opens a standard contact form from the home icon after an offer enquiry", async () => {
+    await renderDesktopHome();
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Offers: Packages/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Choose this package/i })[0]);
+    fireEvent.click(await screen.findByRole("button", { name: /Continue to enquiry/i }));
+
+    expect(document.querySelector(".os-app-nav-title")?.textContent).toMatch(/Contact/i);
+    expect(document.querySelector(".project-enquiry, .project-enquiry-form")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Back/i }));
+    await waitFor(() => {
+      expect(document.querySelector(".offer-experience")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Back/i }));
+    await waitFor(() => {
+      expect(document.querySelector(".portfolio-app-overlay")).not.toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Contact: Start a project/i })[0]);
+
+    expect(document.querySelector(".os-app-nav-title")?.textContent).toMatch(/Contact/i);
+    expect(document.querySelector(".contact-form")).toBeInTheDocument();
+    expect(document.querySelector(".project-enquiry, .project-enquiry-form")).toBeFalsy();
   });
 });

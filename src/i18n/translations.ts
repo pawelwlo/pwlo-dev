@@ -34,6 +34,7 @@ export type Copy = {
   contactMe: string;
   neonHero: {
     tagline: [string, string, string];
+    brandSubtitle: string;
     introLine1: string;
     introLine2: string;
     explore: string;
@@ -194,31 +195,6 @@ export type Copy = {
       message: string;
     };
   };
-  offers: {
-    eyebrow: string;
-    setupLabel: string;
-    monthlyLabel: string;
-    includesLabel: string;
-    excludesLabel: string;
-    cta: string;
-    tracks: Array<{
-      id: string;
-      label: string;
-      title: string;
-      description: string;
-      recommended: string;
-      packages: Array<{
-        id: string;
-        name: string;
-        badge?: string;
-        tagline: string;
-        setup: string;
-        monthly: string;
-        includes: string[];
-        excludes: string[];
-      }>;
-    }>;
-  };
   windowControls: {
     drag: (title: string) => string;
     minimize: string;
@@ -263,12 +239,12 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live preview available at hotelworker.app.",
       },
     },
-    "coffee-bagus": {
-      title: "Coffee Bagus",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Modern sales platform for an artisan coffee brand (Farm-to-Cup). Features a minimalist, responsive design and an intuitive checkout flow.",
+        "Local service brand site for a Poznań PDR dent-repair workshop. Clear offer pages, photo quote flow, and conversion-focused contact paths.",
       performanceBadge: "Live preview",
-      screenshotDetails: ["E-commerce", "Branding", "UI/UX"],
+      screenshotDetails: ["Local business", "Services", "UI/UX"],
       caseStudy: {
         before: "Project background available on request",
         after: "Live site preview available now",
@@ -278,7 +254,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Direct preview improves portfolio flow",
         ],
         deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at coffeebagus.com.",
+        testimonial: "Live preview available at hekomimoto.com.",
       },
     },
     "task-tracker": {
@@ -373,12 +349,12 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Podgląd na żywo jest dostępny pod adresem hotelworker.app.",
       },
     },
-    "coffee-bagus": {
-      title: "Coffee Bagus",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Nowoczesna platforma sprzedażowa dla rzemieślniczej marki kawy (model Farm-to-Cup). Wyróżnia się minimalistycznym, responsywnym designem i intuicyjnym procesem zakupowym.",
+        "Strona lokalnej marki usługowej warsztatu PDR w Poznaniu. Przejrzysta oferta, wycena ze zdjęć oraz ścieżki kontaktu nastawione na konwersję.",
       performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["E-commerce", "Branding", "UI/UX"],
+      screenshotDetails: ["Lokalny biznes", "Usługi", "UI/UX"],
       caseStudy: {
         before: "Tło projektu dostępne na życzenie",
         after: "Podgląd strony jest już dostępny",
@@ -388,7 +364,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Bezpośredni podgląd poprawia przepływ portfolio",
         ],
         deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem coffeebagus.com.",
+        testimonial: "Podgląd na żywo jest dostępny pod adresem hekomimoto.com.",
       },
     },
     "task-tracker": {
@@ -483,12 +459,12 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live-Vorschau verfügbar unter hotelworker.app.",
       },
     },
-    "coffee-bagus": {
-      title: "Coffee Bagus",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Moderne Verkaufsplattform für eine handwerkliche Kaffeemarke (Farm-to-Cup). Mit minimalistischem, responsivem Design und intuitivem Kaufprozess.",
+        "Lokale Service-Website für eine PDR-Dellenwerkstatt in Poznań. Klare Angebotsseiten, Foto-Angebotsflow und konversionsstarke Kontaktwege.",
       performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["E-commerce", "Branding", "UI/UX"],
+      screenshotDetails: ["Lokales Business", "Services", "UI/UX"],
       caseStudy: {
         before: "Projektkontext auf Anfrage verfügbar",
         after: "Die Seitenvorschau ist jetzt verfügbar",
@@ -498,7 +474,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Direkte Vorschau verbessert den Portfolio-Flow",
         ],
         deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter coffeebagus.com.",
+        testimonial: "Live-Vorschau verfügbar unter hekomimoto.com.",
       },
     },
     "task-tracker": {
@@ -589,6 +565,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Open Contact",
     neonHero: {
       tagline: ["Build", "Create", "Innovate"],
+      brandSubtitle: "Web development",
       introLine1: "Software developer, dad, and lifelong learner.",
       introLine2: "Turning ideas into useful and beautiful products.",
       explore: "Explore my work",
@@ -621,7 +598,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projects",
         openSource: "Open Source",
-        seo: "SEO & Speed",
+        seo: "Speed and Performance",
         contact: "Contact",
       },
       projectsEyebrow: "Selected work",
@@ -652,15 +629,15 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projects",
         contact: "Contact",
-        seo: "SEO & Speed",
+        seo: "Speed and Performance",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projects",
         openSource: "Open Source",
-        seo: "SEO & Speed",
+        seo: "Speed and Performance",
         contact: "Contact",
-        tech: "Tech Stack",
+        tech: "FAQ",
         about: "About Me",
         offers: "Offers",
         settings: "Settings",
@@ -669,17 +646,17 @@ export const copyByLocale: Record<Locale, Copy> = {
     windowTitles: {
       projects: "Projects",
       about: "About me",
-      tech: "Tech Stack",
+      tech: "FAQ",
       contact: "Contact",
-      speed: "SEO & Speed",
+      speed: "Speed and Performance",
       offers: "Offers",
     },
     desktopIcons: {
       projects: { label: "Projects", subtitle: "Case studies" },
       about: { label: "About Me", subtitle: "Profile" },
-      tech: { label: "Tech Stack", subtitle: "Toolkit" },
+      tech: { label: "FAQ", subtitle: "Q&A" },
       contact: { label: "Contact", subtitle: "Start a project" },
-      speed: { label: "SEO & Speed", subtitle: "Audit lab" },
+      speed: { label: "Speed and Performance", subtitle: "Audit lab" },
       offers: { label: "Offers", subtitle: "Packages" },
     },
     projects: {
@@ -799,170 +776,6 @@ export const copyByLocale: Record<Locale, Copy> = {
         message: "Message",
       },
     },
-    offers: {
-      eyebrow: "COLLABORATION OFFER",
-      setupLabel: "Setup (net)",
-      monthlyLabel: "Care / month",
-      includesLabel: "Included",
-      excludesLabel: "Not included",
-      cta: "Ask about this package",
-      tracks: [
-        {
-          id: "specialists",
-          label: "Specialists",
-          title: "Four clear packages for specialists",
-          description:
-            "Built on a live product (e.g. dietanacodzien.pl). Pick the scope that matches your practice — simple presence, shop, bookings, or full client care.",
-          recommended:
-            "Default recommendation: Practice. Starter for a simple landing. Presence if you sell digital products. Care if you need in-app chat and calls.",
-          packages: [
-            {
-              id: "starter",
-              name: "Starter",
-              tagline: "Landing page + offer + contact",
-              setup: "450 – 600 EUR",
-              monthly: "20 – 30 EUR",
-              includes: [
-                "One-page / multi-section landing",
-                "Products / services presentation",
-                "About, FAQ, and contact form",
-                "Responsive design (mobile + desktop)",
-                "Basic SEO setup",
-                "Cookie banner & privacy basics",
-              ],
-              excludes: ["Online shop & payments", "User accounts", "Blog / CMS", "Booking calendar"],
-            },
-            {
-              id: "presence",
-              name: "Presence",
-              tagline: "Brand site + digital product sales",
-              setup: "1,300 – 2,000 EUR",
-              monthly: "40 – 65 EUR",
-              includes: [
-                "Everything in Starter",
-                "Blog",
-                "User accounts",
-                "Catalog & shop",
-                "Przelewy24 payments",
-                "Digital file delivery",
-                "Admin: products + posts",
-                "PL legal pack (terms, GDPR, cookies)",
-              ],
-              excludes: ["Calendar & booking", "Chat and video calls", "Refunds / complaints panel"],
-            },
-            {
-              id: "practice",
-              name: "Practice",
-              badge: "Most popular",
-              tagline: "Book visits and get paid",
-              setup: "2,800 – 4,200 EUR",
-              monthly: "80 – 130 EUR",
-              includes: [
-                "Everything in Presence",
-                "Slot booking & cancellation rules",
-                "Google Calendar integration",
-                "Client visits panel",
-                "Transactional emails & reminders",
-                "Consultation consents at checkout",
-              ],
-              excludes: ["Encrypted chat", "Audio / video calls", "Full refunds workflow"],
-            },
-            {
-              id: "care",
-              name: "Care",
-              tagline: "Full client relationship in the app",
-              setup: "5,100 – 7,500 EUR",
-              monthly: "150 – 220 EUR",
-              includes: [
-                "Everything in Practice",
-                "Patient–specialist chat (E2EE)",
-                "Audio / video calls",
-                "Multi-session care packages",
-                "Full admin (clients, notifications, stats)",
-                "Refunds, withdrawals & complaints",
-              ],
-              excludes: ["White-label / multi-practice (add-on)", "Native iOS / Android apps"],
-            },
-          ],
-        },
-        {
-          id: "local-business",
-          label: "Local business",
-          title: "Four packages for restaurants, guest houses & local services",
-          description:
-            "For places like restaurants, guest houses, workshops, and local brands (e.g. hekomimoto.com). Clear website presence that turns visitors into calls and bookings.",
-          recommended:
-            "Default recommendation: Bookings. Starter for a simple card site. Local if you need gallery + SEO. Growth when you want orders, payments, and multi-language.",
-          packages: [
-            {
-              id: "biz-starter",
-              name: "Starter",
-              tagline: "Business card site that converts",
-              setup: "450 – 600 EUR",
-              monthly: "20 – 30 EUR",
-              includes: [
-                "Landing with services / menu overview",
-                "About, hours, and contact form",
-                "Phone / WhatsApp click-to-call",
-                "Google Maps embed & address",
-                "Responsive mobile-first design",
-                "Basic local SEO + cookies",
-              ],
-              excludes: ["Photo gallery CMS", "Online booking", "Online ordering / payments", "Multi-language"],
-            },
-            {
-              id: "biz-local",
-              name: "Local",
-              tagline: "Brand site for walk-ins and discovery",
-              setup: "1,050 – 1,500 EUR",
-              monthly: "35 – 60 EUR",
-              includes: [
-                "Everything in Starter",
-                "Multi-page site (menu / rooms / services)",
-                "Photo gallery & highlights",
-                "Google reviews / social embeds",
-                "Local SEO pages (city + offer)",
-                "Easy content updates admin",
-              ],
-              excludes: ["Reservation calendar", "Online payments", "Table / room inventory", "Multi-language"],
-            },
-            {
-              id: "biz-bookings",
-              name: "Bookings",
-              badge: "Most popular",
-              tagline: "Tables, rooms, and appointments online",
-              setup: "2,000 – 2,900 EUR",
-              monthly: "70 – 105 EUR",
-              includes: [
-                "Everything in Local",
-                "Online reservation / booking form",
-                "Availability calendar & rules",
-                "Email / SMS confirmations",
-                "Admin panel for requests",
-                "Google Calendar sync (optional)",
-              ],
-              excludes: ["Online menu ordering with cart", "Deposit / card payments", "Channel manager / OTAs"],
-            },
-            {
-              id: "biz-growth",
-              name: "Growth",
-              tagline: "Orders, payments, and multi-language reach",
-              setup: "3,500 – 5,100 EUR",
-              monthly: "115 – 175 EUR",
-              includes: [
-                "Everything in Bookings",
-                "Online ordering or deposit payments",
-                "Przelewy24 / Stripe checkout",
-                "PL + EN (or DE) language versions",
-                "Newsletter / promo pages",
-                "Analytics & conversion tracking",
-              ],
-              excludes: ["Native mobile apps", "Full PMS / POS integration", "Marketplace / multi-location SaaS"],
-            },
-          ],
-        },
-      ],
-    },
     windowControls: {
       drag: (title) => `Drag ${title}`,
       minimize: "Minimize window",
@@ -992,6 +805,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Otwórz kontakt",
     neonHero: {
       tagline: ["Buduj", "Twórz", "Innowuj"],
+      brandSubtitle: "Tworzenie stron",
       introLine1: "Programista, tata i wieczny uczeń.",
       introLine2: "Zamieniam pomysły w użyteczne i piękne produkty.",
       explore: "Zobacz moje prace",
@@ -1024,7 +838,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projekty",
         openSource: "Open Source",
-        seo: "SEO i szybkość",
+        seo: "Speed i Performance",
         contact: "Kontakt",
       },
       projectsEyebrow: "Wybrane realizacje",
@@ -1055,15 +869,15 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projekty",
         contact: "Kontakt",
-        seo: "SEO i szybkość",
+        seo: "Speed i Performance",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projekty",
         openSource: "Open Source",
-        seo: "SEO i szybkość",
+        seo: "Speed i Performance",
         contact: "Kontakt",
-        tech: "Tech stack",
+        tech: "FAQ",
         about: "O mnie",
         offers: "Oferty",
         settings: "Ustawienia",
@@ -1072,17 +886,17 @@ export const copyByLocale: Record<Locale, Copy> = {
     windowTitles: {
       projects: "Projekty",
       about: "O mnie",
-      tech: "Stack technologiczny",
+      tech: "FAQ",
       contact: "Kontakt",
-      speed: "SEO i szybkość",
+      speed: "Speed i Performance",
       offers: "Oferty",
     },
     desktopIcons: {
       projects: { label: "Projekty", subtitle: "Case studies" },
       about: { label: "O mnie", subtitle: "Profil" },
-      tech: { label: "Tech stack", subtitle: "Narzędzia" },
+      tech: { label: "FAQ", subtitle: "Pytania" },
       contact: { label: "Kontakt", subtitle: "Rozpocznij projekt" },
-      speed: { label: "SEO i szybkość", subtitle: "Lab audytu" },
+      speed: { label: "Speed i Performance", subtitle: "Lab audytu" },
       offers: { label: "Oferty", subtitle: "Pakiety" },
     },
     projects: {
@@ -1201,170 +1015,6 @@ export const copyByLocale: Record<Locale, Copy> = {
         message: "Wiadomość",
       },
     },
-    offers: {
-      eyebrow: "OFERTA WSPÓŁPRACY",
-      setupLabel: "Wdrożenie (netto)",
-      monthlyLabel: "Utrzymanie / mies.",
-      includesLabel: "W pakiecie",
-      excludesLabel: "Poza pakietem",
-      cta: "Zapytaj o ten pakiet",
-      tracks: [
-        {
-          id: "specialists",
-          label: "Specjaliści",
-          title: "Cztery jasne pakiety dla specjalistów",
-          description:
-            "Na bazie działającego produktu (m.in. dietanacodzien.pl). Wybierasz zakres: prostą wizytówkę, sklep, rezerwacje albo pełną opiekę klienta w aplikacji.",
-          recommended:
-            "Rekomendacja: Gabinet jako standard. Start — prosta landing. Obecność — sprzedaż produktów cyfrowych. Opieka — czat i rozmowy w aplikacji.",
-          packages: [
-            {
-              id: "starter",
-              name: "Start",
-              tagline: "Landing + prezentacja oferty + kontakt",
-              setup: "2 000 – 2 500 zł",
-              monthly: "80 – 120 zł",
-              includes: [
-                "Landing one-page / wielosekcyjny",
-                "Prezentacja produktów / usług",
-                "O mnie, FAQ i formularz kontaktowy",
-                "Responsywny design (mobile + desktop)",
-                "Podstawowe SEO",
-                "Baner cookies i podstawy RODO",
-              ],
-              excludes: ["Sklep online i płatności", "Konta użytkowników", "Blog / CMS", "Kalendarz rezerwacji"],
-            },
-            {
-              id: "presence",
-              name: "Obecność",
-              tagline: "Strona + sprzedaż produktów cyfrowych",
-              setup: "5 500 – 8 500 zł",
-              monthly: "180 – 280 zł",
-              includes: [
-                "Wszystko z pakietu Start",
-                "Blog",
-                "Konta użytkowników",
-                "Katalog produktów i sklep",
-                "Płatności Przelewy24",
-                "Dostawa plików cyfrowych",
-                "Panel admina: produkty + wpisy",
-                "Pakiet prawny PL (regulamin, RODO, cookies)",
-              ],
-              excludes: ["Kalendarz i rezerwacje", "Czat i wideorozmowy", "Zwroty / reklamacje w panelu"],
-            },
-            {
-              id: "practice",
-              name: "Gabinet",
-              badge: "Najczęstszy wybór",
-              tagline: "Umów wizytę i przyjmij płatność",
-              setup: "12 000 – 18 000 zł",
-              monthly: "350 – 550 zł",
-              includes: [
-                "Wszystko z pakietu Obecność",
-                "Rezerwacja terminów i reguły odwołań",
-                "Integracja Google Calendar",
-                "Panel wizyt pacjenta",
-                "E-maile transakcyjne i przypomnienia",
-                "Zgody konsultacyjne przy zakupie",
-              ],
-              excludes: ["Szyfrowany czat", "Połączenia audio / wideo", "Pełny workflow zwrotów"],
-            },
-            {
-              id: "care",
-              name: "Opieka",
-              tagline: "Pełna relacja z klientem w aplikacji",
-              setup: "22 000 – 32 000 zł",
-              monthly: "650 – 950 zł",
-              includes: [
-                "Wszystko z pakietu Gabinet",
-                "Czat pacjent–specjalista (E2EE)",
-                "Rozmowy audio / wideo",
-                "Pakiety wielosesyjne",
-                "Rozbudowany panel admina",
-                "Zwroty, odstąpienia i reklamacje",
-              ],
-              excludes: ["White-label / multi-praktyka (dodatek)", "Aplikacja natywna iOS / Android"],
-            },
-          ],
-        },
-        {
-          id: "local-business",
-          label: "Lokalny biznes",
-          title: "Cztery pakiety dla restauracji, pensjonatów i lokalnych usług",
-          description:
-            "Dla miejsc takich jak restauracje, pensjonaty, warsztaty i lokalne marki (np. hekomimoto.com). Strona, która zamienia odwiedzających w telefony i rezerwacje.",
-          recommended:
-            "Rekomendacja: Rezerwacje. Start — prosta wizytówka. Lokal — galeria i SEO. Rozwój — zamówienia, płatności i wersje językowe.",
-          packages: [
-            {
-              id: "biz-starter",
-              name: "Start",
-              tagline: "Wizytówka, która konwertuje",
-              setup: "2 000 – 2 500 zł",
-              monthly: "80 – 120 zł",
-              includes: [
-                "Landing z usługami / menu",
-                "O firmie, godziny i formularz kontaktowy",
-                "Kliknij, aby zadzwonić / WhatsApp",
-                "Mapa Google i adres",
-                "Responsywny design mobile-first",
-                "Podstawowe SEO lokalne + cookies",
-              ],
-              excludes: ["Galeria ze zarządzaniem zdjęciami", "Rezerwacje online", "Zamówienia / płatności", "Wersje językowe"],
-            },
-            {
-              id: "biz-local",
-              name: "Lokal",
-              tagline: "Strona wizerunkowa pod discovery i wizyty",
-              setup: "4 500 – 6 500 zł",
-              monthly: "150 – 250 zł",
-              includes: [
-                "Wszystko z pakietu Start",
-                "Wiele podstron (menu / pokoje / usługi)",
-                "Galeria zdjęć i wyróżniki",
-                "Opinie Google / social embeds",
-                "SEO lokalne (miasto + oferta)",
-                "Prosty panel do edycji treści",
-              ],
-              excludes: ["Kalendarz rezerwacji", "Płatności online", "Zarządzanie stolikami / pokojami", "Wersje językowe"],
-            },
-            {
-              id: "biz-bookings",
-              name: "Rezerwacje",
-              badge: "Najczęstszy wybór",
-              tagline: "Stoliki, pokoje i terminy online",
-              setup: "8 500 – 12 500 zł",
-              monthly: "290 – 450 zł",
-              includes: [
-                "Wszystko z pakietu Lokal",
-                "Formularz rezerwacji online",
-                "Kalendarz dostępności i reguły",
-                "Potwierdzenia e-mail / SMS",
-                "Panel admina do zapytań",
-                "Sync Google Calendar (opcjonalnie)",
-              ],
-              excludes: ["Zamówienia z koszykiem", "Zaliczki / płatności kartą", "Channel manager / OTA"],
-            },
-            {
-              id: "biz-growth",
-              name: "Rozwój",
-              tagline: "Zamówienia, płatności i zasięg wielojęzyczny",
-              setup: "15 000 – 22 000 zł",
-              monthly: "490 – 750 zł",
-              includes: [
-                "Wszystko z pakietu Rezerwacje",
-                "Zamówienia online lub zaliczki",
-                "Checkout Przelewy24 / Stripe",
-                "Wersje PL + EN (lub DE)",
-                "Newsletter / strony promo",
-                "Analityka i śledzenie konwersji",
-              ],
-              excludes: ["Aplikacje natywne", "Pełna integracja PMS / POS", "Marketplace / multi-lokalizacja SaaS"],
-            },
-          ],
-        },
-      ],
-    },
     windowControls: {
       drag: (title) => `Przesun ${title}`,
       minimize: "Minimalizuj okno",
@@ -1394,6 +1044,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     contactMe: "Kontakt öffnen",
     neonHero: {
       tagline: ["Bauen", "Gestalten", "Innovieren"],
+      brandSubtitle: "Webentwicklung",
       introLine1: "Softwareentwickler, Vater und lebenslanger Lerner.",
       introLine2: "Ich verwandle Ideen in nützliche und schöne Produkte.",
       explore: "Meine Arbeit entdecken",
@@ -1426,7 +1077,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       sections: {
         projects: "Projekte",
         openSource: "Open Source",
-        seo: "SEO und Speed",
+        seo: "Speed und Performance",
         contact: "Kontakt",
       },
       projectsEyebrow: "Ausgewählte Arbeiten",
@@ -1457,15 +1108,15 @@ export const copyByLocale: Record<Locale, Copy> = {
       dock: {
         projects: "Projekte",
         contact: "Kontakt",
-        seo: "SEO und Speed",
+        seo: "Speed und Performance",
         openSource: "Open Source",
       },
       apps: {
         projects: "Projekte",
         openSource: "Open Source",
-        seo: "SEO und Speed",
+        seo: "Speed und Performance",
         contact: "Kontakt",
-        tech: "Tech Stack",
+        tech: "FAQ",
         about: "Über mich",
         offers: "Angebote",
         settings: "Einstellungen",
@@ -1474,17 +1125,17 @@ export const copyByLocale: Record<Locale, Copy> = {
     windowTitles: {
       projects: "Projekte",
       about: "Über mich",
-      tech: "Tech Stack",
+      tech: "FAQ",
       contact: "Kontakt",
-      speed: "SEO & Speed",
+      speed: "Speed und Performance",
       offers: "Angebote",
     },
     desktopIcons: {
       projects: { label: "Projekte", subtitle: "Case Studies" },
       about: { label: "Über mich", subtitle: "Profil" },
-      tech: { label: "Tech Stack", subtitle: "Toolkit" },
+      tech: { label: "FAQ", subtitle: "Fragen" },
       contact: { label: "Kontakt", subtitle: "Projekt starten" },
-      speed: { label: "SEO & Speed", subtitle: "Audit-Lab" },
+      speed: { label: "Speed und Performance", subtitle: "Audit-Lab" },
       offers: { label: "Angebote", subtitle: "Pakete" },
     },
     projects: {
@@ -1603,170 +1254,6 @@ export const copyByLocale: Record<Locale, Copy> = {
         email: "E-Mail",
         message: "Nachricht",
       },
-    },
-    offers: {
-      eyebrow: "KOOPERATIONANGEBOT",
-      setupLabel: "Umsetzung (netto)",
-      monthlyLabel: "Betreuung / Monat",
-      includesLabel: "Enthalten",
-      excludesLabel: "Nicht enthalten",
-      cta: "Zu diesem Paket anfragen",
-      tracks: [
-        {
-          id: "specialists",
-          label: "Spezialisten",
-          title: "Vier klare Pakete für Spezialisten",
-          description:
-            "Auf Basis eines laufenden Produkts (z. B. dietanacodzien.pl). Wählen Sie einfache Präsenz, Shop, Terminbuchung oder volle Kundenbetreuung in der App.",
-          recommended:
-            "Empfehlung: Praxis als Standard. Start für eine einfache Landingpage. Presence für digitale Produkte. Care mit Chat und Calls.",
-          packages: [
-            {
-              id: "starter",
-              name: "Start",
-              tagline: "Landingpage + Angebot + Kontakt",
-              setup: "450 – 600 EUR",
-              monthly: "20 – 30 EUR",
-              includes: [
-                "One-Page / mehrteilige Landingpage",
-                "Produkte- / Leistungspräsentation",
-                "Über mich, FAQ und Kontaktformular",
-                "Responsives Design (Mobile + Desktop)",
-                "Basis-SEO",
-                "Cookie-Banner & Datenschutz-Basics",
-              ],
-              excludes: ["Online-Shop & Zahlungen", "Benutzerkonten", "Blog / CMS", "Buchungskalender"],
-            },
-            {
-              id: "presence",
-              name: "Presence",
-              tagline: "Website + Verkauf digitaler Produkte",
-              setup: "1.300 – 2.000 EUR",
-              monthly: "40 – 65 EUR",
-              includes: [
-                "Alles aus Start",
-                "Blog",
-                "Benutzerkonten",
-                "Katalog & Shop",
-                "Przelewy24-Zahlungen",
-                "Digitale Dateiauslieferung",
-                "Admin: Produkte + Beiträge",
-                "PL-Rechtspaket (AGB, DSGVO, Cookies)",
-              ],
-              excludes: ["Kalender & Buchung", "Chat und Videoanrufe", "Rückerstattungs-/Reklamationspanel"],
-            },
-            {
-              id: "practice",
-              name: "Praxis",
-              badge: "Beliebteste Wahl",
-              tagline: "Termine buchen und bezahlt werden",
-              setup: "2.800 – 4.200 EUR",
-              monthly: "80 – 130 EUR",
-              includes: [
-                "Alles aus Presence",
-                "Terminbuchung & Stornoregeln",
-                "Google-Calendar-Integration",
-                "Patienten-Terminpanel",
-                "Transaktions-E-Mails & Erinnerungen",
-                "Einwilligungen beim Checkout",
-              ],
-              excludes: ["Verschlüsselter Chat", "Audio-/Videoanrufe", "Voller Rückerstattungsprozess"],
-            },
-            {
-              id: "care",
-              name: "Care",
-              tagline: "Volle Kundenbeziehung in der App",
-              setup: "5.100 – 7.500 EUR",
-              monthly: "150 – 220 EUR",
-              includes: [
-                "Alles aus Praxis",
-                "Chat Patient–Spezialist (E2EE)",
-                "Audio-/Videoanrufe",
-                "Mehrsitzungs-Pakete",
-                "Voller Admin (Kunden, Benachrichtigungen, Stats)",
-                "Rückerstattungen, Widerrufe & Reklamationen",
-              ],
-              excludes: ["White-Label / Multi-Praxis (Add-on)", "Native iOS-/Android-Apps"],
-            },
-          ],
-        },
-        {
-          id: "local-business",
-          label: "Lokales Business",
-          title: "Vier Pakete für Restaurants, Pensionen & lokale Services",
-          description:
-            "Für Orte wie Restaurants, Gästehäuser, Werkstätten und lokale Marken (z. B. hekomimoto.com). Eine Website, die Besucher in Anrufe und Buchungen verwandelt.",
-          recommended:
-            "Empfehlung: Buchungen. Start für eine einfache Visitenkarte. Lokal für Galerie + SEO. Wachstum für Bestellungen, Zahlungen und Mehrsprachigkeit.",
-          packages: [
-            {
-              id: "biz-starter",
-              name: "Start",
-              tagline: "Visitenkarte, die konvertiert",
-              setup: "450 – 600 EUR",
-              monthly: "20 – 30 EUR",
-              includes: [
-                "Landing mit Leistungen / Speisekarte",
-                "Über uns, Öffnungszeiten und Kontaktformular",
-                "Klick-zum-Anrufen / WhatsApp",
-                "Google Maps & Adresse",
-                "Responsives Mobile-first Design",
-                "Basis Local SEO + Cookies",
-              ],
-              excludes: ["Fotogalerie-CMS", "Online-Buchung", "Bestellungen / Zahlungen", "Mehrsprachigkeit"],
-            },
-            {
-              id: "biz-local",
-              name: "Lokal",
-              tagline: "Markenwebsite für Discovery und Laufkundschaft",
-              setup: "1.050 – 1.500 EUR",
-              monthly: "35 – 60 EUR",
-              includes: [
-                "Alles aus Start",
-                "Mehrseitige Website (Menü / Zimmer / Services)",
-                "Fotogalerie & Highlights",
-                "Google-Bewertungen / Social Embeds",
-                "Lokale SEO-Seiten (Stadt + Angebot)",
-                "Einfaches Content-Admin",
-              ],
-              excludes: ["Buchungskalender", "Online-Zahlungen", "Tisch- / Zimmerverwaltung", "Mehrsprachigkeit"],
-            },
-            {
-              id: "biz-bookings",
-              name: "Buchungen",
-              badge: "Beliebteste Wahl",
-              tagline: "Tische, Zimmer und Termine online",
-              setup: "2.000 – 2.900 EUR",
-              monthly: "70 – 105 EUR",
-              includes: [
-                "Alles aus Lokal",
-                "Online-Reservierungsformular",
-                "Verfügbarkeitskalender & Regeln",
-                "E-Mail- / SMS-Bestätigungen",
-                "Admin-Panel für Anfragen",
-                "Google-Calendar-Sync (optional)",
-              ],
-              excludes: ["Bestellungen mit Warenkorb", "Anzahlungen / Kartenzahlungen", "Channel-Manager / OTAs"],
-            },
-            {
-              id: "biz-growth",
-              name: "Wachstum",
-              tagline: "Bestellungen, Zahlungen und mehrsprachige Reichweite",
-              setup: "3.500 – 5.100 EUR",
-              monthly: "115 – 175 EUR",
-              includes: [
-                "Alles aus Buchungen",
-                "Online-Bestellungen oder Anzahlungen",
-                "Przelewy24- / Stripe-Checkout",
-                "Sprachversionen PL + EN (oder DE)",
-                "Newsletter / Promo-Seiten",
-                "Analytics & Conversion-Tracking",
-              ],
-              excludes: ["Native Apps", "Volle PMS- / POS-Integration", "Marketplace / Multi-Standort-SaaS"],
-            },
-          ],
-        },
-      ],
     },
     windowControls: {
       drag: (title) => `${title} bewegen`,

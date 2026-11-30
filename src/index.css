@@ -149,12 +149,44 @@ button {
 .portfolio-shell-booting .windows-layer,
 .portfolio-shell-boot-exit .windows-layer,
 .portfolio-shell-locked .windows-layer,
+.portfolio-shell-booting .portfolio-app-overlay,
+.portfolio-shell-boot-exit .portfolio-app-overlay,
+.portfolio-shell-locked .portfolio-app-overlay,
 .os-shell-booting .os-app-overlay,
 .os-shell-boot-exit .os-app-overlay {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
   animation: none !important;
+}
+
+/* Desktop portfolio uses the same app overlay chrome as tablet/mobile */
+.portfolio-shell .portfolio-app-overlay {
+  z-index: 24;
+  padding:
+    calc(98px + env(safe-area-inset-top, 0px))
+    var(--shell-edge-x)
+    calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.portfolio-shell .portfolio-app-overlay .os-app-shell {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  max-height: calc(100dvh - 110px - env(safe-area-inset-bottom, 0px));
+}
+
+.portfolio-shell .portfolio-app-overlay .os-app-body {
+  padding: clamp(18px, 1.8vw, 32px) clamp(18px, 2vw, 36px);
+}
+
+.portfolio-shell .portfolio-app-overlay .offer-experience-brand-headline {
+  font-size: clamp(1.25rem, 1.6vw, 1.7rem);
+  max-width: 48rem;
+}
+
+.portfolio-shell .portfolio-app-overlay .offer-experience-grid {
+  gap: clamp(14px, 1.5vw, 22px);
 }
 
 .portfolio-shell-booting .os-boot-screen {
@@ -1310,6 +1342,31 @@ html.locale-boot-pending body {
   border-top-color: var(--border);
 }
 
+.system-status-item.system-status-brand {
+  gap: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.system-status-brand-name {
+  color: #b8bfc1;
+}
+
+.system-status-brand-tld {
+  color: #f3e308;
+}
+
+.system-status-brand-icon {
+  margin-left: 0.45em;
+  color: #f3e308;
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
 .system-status-item {
   display: inline-flex;
   align-items: center;
@@ -1578,19 +1635,6 @@ html.locale-boot-pending body {
 .desktop-transition-shell--bare .desktop-workspace {
   padding-top: calc(72px + env(safe-area-inset-top));
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
-}
-
-.desktop-dock--viewport {
-  position: fixed;
-  left: 50%;
-  right: auto;
-  bottom: calc(12px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  margin: 0;
-  z-index: 25;
-  pointer-events: auto;
-  opacity: 1;
-  visibility: visible;
 }
 
 .portfolio-shell:not(.portfolio-shell-locked) {
@@ -2318,6 +2362,12 @@ html.locale-boot-pending body {
   gap: 22px;
 }
 
+.about-layout .about-offer-sections {
+  margin-top: 20px;
+  padding: 4px 4px 12px;
+  min-height: 0;
+}
+
 .about-bio-group {
   display: grid;
   gap: 12px;
@@ -2418,6 +2468,10 @@ html.locale-boot-pending body {
   color: var(--color-text, #f4f7f8);
 }
 
+.tech-stack-layout .tech-stack-faq {
+  margin-top: 28px;
+}
+
 .tech-list {
   margin: 0;
   padding: 0;
@@ -2494,6 +2548,12 @@ html.locale-boot-pending body {
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.contact-layout.contact-layout-project {
+  display: block;
+  grid-template-columns: none;
+  width: 100%;
 }
 
 .contact-intro {
@@ -2629,9 +2689,34 @@ html.locale-boot-pending body {
   color: var(--text);
 }
 
+.offers-intro-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
 .offers-intro h3 {
   margin: 0;
   color: var(--text);
+}
+
+.offers-pdf-button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--text);
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.offers-pdf-button:hover {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .offers-intro p,
@@ -2658,10 +2743,14 @@ html.locale-boot-pending body {
   }
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 1100px) {
   .offers-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.portfolio-shell .portfolio-app-overlay .offers-grid {
+  gap: clamp(14px, 1.4vw, 20px);
 }
 
 .offer-card {
@@ -3358,7 +3447,7 @@ html.locale-boot-pending body {
 }
 
 .os-shell[data-os-mode="home"] {
-  padding-bottom: calc(var(--os-dock-height) + 28px + env(safe-area-inset-bottom));
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
 }
 
 :root[data-theme="dark"] .os-shell {
@@ -3848,7 +3937,7 @@ html.locale-boot-pending body {
   content: "";
   position: fixed;
   left: 50%;
-  bottom: calc(var(--os-dock-height) + 30px + env(safe-area-inset-bottom));
+  bottom: calc(48px + env(safe-area-inset-bottom));
   width: min(36vw, 180px);
   aspect-ratio: 1;
   transform: translateX(-50%);
@@ -3919,11 +4008,16 @@ html.locale-boot-pending body {
   gap: 20px;
 }
 
+.os-home-layout--hero {
+  gap: 28px;
+}
+
 .os-home-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 16px;
-  padding-bottom: 18px;
+  padding: 4px 4px 24px;
+  justify-items: center;
 }
 
 .os-home-widgets {
@@ -4650,6 +4744,15 @@ html.locale-boot-pending body {
   padding: 18px;
   background: var(--os-surface);
   box-shadow: var(--os-shadow);
+}
+
+.os-contact .contact-layout.contact-layout-project {
+  display: block;
+  grid-template-columns: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
 }
 
 .os-contact .contact-form input,
@@ -5383,7 +5486,7 @@ html.locale-boot-pending body {
 
   .os-home-surface::before {
     width: min(24vw, 220px);
-    bottom: calc(var(--os-dock-height) + 34px + env(safe-area-inset-bottom));
+    bottom: calc(48px + env(safe-area-inset-bottom));
   }
 
   .os-app-overlay {

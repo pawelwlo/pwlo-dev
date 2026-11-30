@@ -5,32 +5,35 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
 } from "react";
-import { createPortal } from "react-dom";
 import {
+  ArrowLeft,
   CalendarDays,
   FolderKanban,
   Gauge,
+  CircleHelp,
   Languages,
-  Layers3,
   Mail,
-  Search,
   BadgePercent,
   UserRound,
-  Wifi,
   type LucideIcon,
 } from "lucide-react";
 
 import { BootSequence } from "@/components/BootSequence";
 import { DesktopIcon } from "@/components/os/DesktopIcon";
-import { WindowFrame, type ResizeDirection } from "@/components/os/WindowFrame";
 import { Desktop } from "@/components/Desktop";
 import { Hero } from "@/components/Hero";
 import { ScrollAnimation, type ScrollAnimationHandle } from "@/components/ScrollAnimation";
 import { NeonHero } from "@/components/portfolio/NeonHero";
-import { OffersWindow } from "@/components/portfolio/OffersWindow";
+import { OffersWindow, type OfferEnquirePayload } from "@/components/portfolio/OffersWindow";
+import type { ProjectConfigPayload } from "@/components/offers/projectConfig";
+import type { ProjectEnquiryFormValues } from "@/components/offers/ProjectEnquiryForm";
+import { getOfferCopy } from "@/i18n/offersCopy";
+import {
+  buildProjectEnquiryMessage,
+  buildProjectEnquiryProjectType,
+  configSnapshotFromPayload,
+} from "@/lib/projectConfigurator";
 import { OsHomeLayout } from "@/components/portfolio/OsHomeLayout";
 import { ProjectsWindow } from "@/components/portfolio/ProjectsWindow";
 import {
@@ -49,50 +52,16 @@ import {
   localeBootMessageStorageKey,
   markLocaleBootPending,
 } from "@/lib/localeBoot";
-import { cn } from "@/lib/utils";
 import { submitLead } from "@/lib/leadsApi";
 import { useDesktopStore } from "@/store/desktopStore";
 
 const iconMap: Record<WindowId, LucideIcon> = {
   projects: FolderKanban,
   about: UserRound,
-  tech: Layers3,
+  tech: CircleHelp,
   contact: Mail,
   speed: Gauge,
   offers: BadgePercent,
-};
-
-type WindowRect = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  minWidth: number;
-  minHeight: number;
-};
-
-const initialWindowRects: Record<WindowId, WindowRect> = {
-  projects: { x: 100, y: 40, width: 840, height: 600, minWidth: 640, minHeight: 480 },
-  about: { x: 600, y: 80, width: 480, height: 420, minWidth: 400, minHeight: 360 },
-  tech: { x: 160, y: 120, width: 520, height: 440, minWidth: 420, minHeight: 380 },
-  contact: { x: 220, y: 160, width: 560, height: 540, minWidth: 460, minHeight: 480 },
-  speed: { x: 640, y: 200, width: 580, height: 460, minWidth: 460, minHeight: 380 },
-  offers: { x: 160, y: 100, width: 1100, height: 640, minWidth: 720, minHeight: 520 },
-};
-
-type WindowState = {
-  minimized: boolean;
-  maximized: boolean;
-  previousRect: WindowRect | null;
-};
-
-const initialWindowStates: Record<WindowId, WindowState> = {
-  projects: { minimized: false, maximized: false, previousRect: null },
-  about: { minimized: false, maximized: false, previousRect: null },
-  tech: { minimized: false, maximized: false, previousRect: null },
-  contact: { minimized: false, maximized: false, previousRect: null },
-  speed: { minimized: false, maximized: false, previousRect: null },
-  offers: { minimized: false, maximized: false, previousRect: null },
 };
 
 const compactLayoutBreakpoint = 1280;
@@ -108,78 +77,15 @@ function getIsCompactLayout() {
 
   return window.innerWidth <= compactLayoutBreakpoint;
 }
-const autoMaximizeWindowIds = new Set<WindowId>(["projects"]);
 const isSupabaseConfigured = Boolean(
   import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY,
 );
 const desktopPrivacyConsentStorageKey = "pwlo-desktop-privacy-consent";
 
-type WindowDragState = {
-  id: WindowId;
-  startX: number;
-  startY: number;
-  originX: number;
-  originY: number;
-  width: number;
-  height: number;
-};
-
-type ResizeState = {
-  id: WindowId;
-  direction: ResizeDirection;
-  startX: number;
-  startY: number;
-  originRect: WindowRect;
-};
-
 type ContactStatus = {
   tone: "success" | "error";
   message: string;
 } | null;
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), max);
-}
-
-function getResizedRect(
-  originRect: WindowRect,
-  direction: ResizeDirection,
-  deltaX: number,
-  deltaY: number,
-  boundsWidth: number,
-  boundsHeight: number,
-) {
-  const nextRect = { ...originRect };
-  const rightEdge = originRect.x + originRect.width;
-  const bottomEdge = originRect.y + originRect.height;
-
-  if (direction.includes("e")) {
-    nextRect.width = clamp(originRect.width + deltaX, originRect.minWidth, boundsWidth - originRect.x);
-  }
-
-  if (direction.includes("s")) {
-    nextRect.height = clamp(originRect.height + deltaY, originRect.minHeight, boundsHeight - originRect.y);
-  }
-
-  if (direction.includes("w")) {
-    const nextX = clamp(originRect.x + deltaX, 0, rightEdge - originRect.minWidth);
-    nextRect.x = nextX;
-    nextRect.width = clamp(rightEdge - nextX, originRect.minWidth, boundsWidth - nextX);
-  }
-
-  if (direction.includes("n")) {
-    const nextY = clamp(originRect.y + deltaY, 0, bottomEdge - originRect.minHeight);
-    nextRect.y = nextY;
-    nextRect.height = clamp(bottomEdge - nextY, originRect.minHeight, boundsHeight - nextY);
-  }
-
-  nextRect.x = clamp(nextRect.x, 0, Math.max(0, boundsWidth - nextRect.minWidth));
-  nextRect.y = clamp(nextRect.y, 0, Math.max(0, boundsHeight - nextRect.minHeight));
-  nextRect.width = clamp(nextRect.width, nextRect.minWidth, boundsWidth - nextRect.x);
-  nextRect.height = clamp(nextRect.height, nextRect.minHeight, boundsHeight - nextRect.y);
-
-  return nextRect;
-}
 
 export default function Home() {
   const {
@@ -191,14 +97,21 @@ export default function Home() {
     selectedProjectId,
     openWindow,
     closeWindow,
-    focusWindow,
     selectProject,
   } = useDesktopStore();
   const copy = copyByLocale[locale];
-  const [windowRects, setWindowRects] = useState(initialWindowRects);
-  const [windowStates, setWindowStates] = useState(initialWindowStates);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
   const [contactStatus, setContactStatus] = useState<ContactStatus>(null);
+  const [contactFormDefaults, setContactFormDefaults] = useState<{
+    projectType?: string;
+    message?: string;
+  } | null>(null);
+  const [contactFormKey, setContactFormKey] = useState(0);
+  const [contactMode, setContactMode] = useState<"standard" | "project">("standard");
+  const [projectConfig, setProjectConfig] = useState<ProjectConfigPayload | null>(null);
+  const [projectEnquiryDraft, setProjectEnquiryDraft] = useState<Partial<ProjectEnquiryFormValues> | null>(
+    null,
+  );
   const [localTime, setLocalTime] = useState(() =>
     new Intl.DateTimeFormat("en", {
       hour: "2-digit",
@@ -234,19 +147,14 @@ export default function Home() {
   const [isBootExiting, setIsBootExiting] = useState(false);
   const [isDesktopPrivacyInfoExpanded, setIsDesktopPrivacyInfoExpanded] = useState(false);
   const [isLocaleMenuOpen, setIsLocaleMenuOpen] = useState(false);
-  const [desktopSearch, setDesktopSearch] = useState("");
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [searchHighlightIndex, setSearchHighlightIndex] = useState(0);
   const portfolioShellRef = useRef<HTMLElement | null>(null);
   const scrollAnimationRef = useRef<ScrollAnimationHandle | null>(null);
   const localeMenuRef = useRef<HTMLDivElement | null>(null);
-  const searchContainerRef = useRef<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const desktopSurfaceRef = useRef<HTMLDivElement | null>(null);
-  const windowDragStateRef = useRef<WindowDragState | null>(null);
-  const resizeStateRef = useRef<ResizeState | null>(null);
-  const autoMaximizedRef = useRef<Set<WindowId>>(new Set());
   const desktopUnlockTimerRef = useRef<number | null>(null);
+  const appTransitionTimerRef = useRef<number | null>(null);
+  const appStackRef = useRef<WindowId[]>([]);
+  const [appTransitionState, setAppTransitionState] = useState<"idle" | "opening" | "closing">("idle");
 
   const handleLocaleChange = useCallback(
     (nextLocale: Locale) => {
@@ -278,13 +186,8 @@ export default function Home() {
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
-      if (!isLocaleMenuOpen && !isSearchFocused) {
+      if (!isLocaleMenuOpen) {
         return;
-      }
-
-      if (isSearchFocused && searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
-        setIsSearchFocused(false);
-        setDesktopSearch("");
       }
 
       if (event.target instanceof Node && localeMenuRef.current && !localeMenuRef.current.contains(event.target)) {
@@ -295,9 +198,6 @@ export default function Home() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsLocaleMenuOpen(false);
-        setIsSearchFocused(false);
-        setDesktopSearch("");
-        searchInputRef.current?.blur();
       }
     };
 
@@ -308,7 +208,7 @@ export default function Home() {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isLocaleMenuOpen, isSearchFocused]);
+  }, [isLocaleMenuOpen]);
 
   useEffect(() => {
     setTheme("dark");
@@ -386,239 +286,52 @@ export default function Home() {
     return () => mediaQuery.removeListener(updateLayoutMode);
   }, []);
 
-  useEffect(() => {
-    const handlePointerMove = (event: PointerEvent) => {
-      const resizeState = resizeStateRef.current;
+  const beginAppTransition = useCallback((mode: "opening" | "closing" = "opening") => {
+    if (appTransitionTimerRef.current) {
+      window.clearTimeout(appTransitionTimerRef.current);
+    }
 
-      if (resizeState && desktopSurfaceRef.current) {
-        const bounds = desktopSurfaceRef.current.getBoundingClientRect();
-        const nextRect = getResizedRect(
-          resizeState.originRect,
-          resizeState.direction,
-          event.clientX - resizeState.startX,
-          event.clientY - resizeState.startY,
-          bounds.width,
-          bounds.height,
-        );
-
-        setWindowRects((current) => ({
-          ...current,
-          [resizeState.id]: nextRect,
-        }));
-
-        return;
-      }
-
-      const windowDragState = windowDragStateRef.current;
-
-      if (windowDragState && desktopSurfaceRef.current) {
-        const bounds = desktopSurfaceRef.current.getBoundingClientRect();
-        const nextX = clamp(
-          windowDragState.originX + event.clientX - windowDragState.startX,
-          0,
-          Math.max(0, bounds.width - windowDragState.width),
-        );
-        const nextY = clamp(
-          windowDragState.originY + event.clientY - windowDragState.startY,
-          0,
-          Math.max(0, bounds.height - windowDragState.height),
-        );
-
-        setWindowRects((current) => ({
-          ...current,
-          [windowDragState.id]: {
-            ...current[windowDragState.id],
-            x: nextX,
-            y: nextY,
-          },
-        }));
-
-        return;
-      }
-
-    };
-
-    const handlePointerUp = () => {
-      resizeStateRef.current = null;
-      windowDragStateRef.current = null;
-    };
-
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerup", handlePointerUp);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerup", handlePointerUp);
-    };
+    setAppTransitionState(mode);
+    appTransitionTimerRef.current = window.setTimeout(() => {
+      setAppTransitionState("idle");
+    }, mode === "closing" ? 240 : 280);
   }, []);
 
+  const resetStandardContact = useCallback(() => {
+    setContactMode("standard");
+    setProjectConfig(null);
+    setProjectEnquiryDraft(null);
+    setContactFormDefaults(null);
+    setContactStatus(null);
+    setContactFormKey((value) => value + 1);
+  }, []);
+
+  /** Open from home icons: reset stack to a single app. */
   const openFromIcon = useCallback((windowId: WindowId) => {
-    setWindowStates((current) => ({
-      ...current,
-      [windowId]: {
-        ...current[windowId],
-        minimized: false,
-      },
-    }));
+    if (windowId === "contact") {
+      resetStandardContact();
+    }
 
-    setWindowRects((current) => {
-      const rect = current[windowId];
-      if (!rect) return current;
+    appStackRef.current = [windowId];
 
-      const maxW = window.innerWidth;
-      const maxH = window.innerHeight;
-      const padding = 20;
-      const topBarHeight = 26;
-      const dockHeight = 70;
-
-      let { x, y, width, height } = rect;
-
-      if (width > maxW - padding * 2) width = Math.max(rect.minWidth, maxW - padding * 2);
-      if (height > maxH - topBarHeight - dockHeight - padding * 2) {
-        height = Math.max(rect.minHeight, maxH - topBarHeight - dockHeight - padding * 2);
+    openWindows.forEach((openId) => {
+      if (openId !== windowId) {
+        closeWindow(openId);
       }
-
-      if (x + width > maxW - padding) x = maxW - width - padding;
-      if (x < padding) x = padding;
-
-      if (y + height > maxH - dockHeight - padding) y = maxH - height - dockHeight - padding;
-      if (y < topBarHeight + padding) y = topBarHeight + padding;
-
-      if (x === rect.x && y === rect.y && width === rect.width && height === rect.height) {
-        return current;
-      }
-
-      return {
-        ...current,
-        [windowId]: { ...rect, x, y, width, height },
-      };
     });
 
     openWindow(windowId);
-  }, [openWindow]);
+    beginAppTransition("opening");
+  }, [beginAppTransition, closeWindow, openWindow, openWindows, resetStandardContact]);
 
-  const searchWindowMatches = useMemo(() => {
-    if (!desktopSearch.trim()) return [];
-    const q = desktopSearch.toLowerCase();
-    return desktopIcons.filter(
-      (icon) =>
-        icon.label.toLowerCase().includes(q) ||
-        icon.subtitle.toLowerCase().includes(q),
-    );
-  }, [desktopSearch]);
-
-  const handleSearchOpenWindow = useCallback(
-    (windowId: WindowId) => {
-      openFromIcon(windowId);
-      setDesktopSearch("");
-      setIsSearchFocused(false);
-      searchInputRef.current?.blur();
-    },
-    [openFromIcon],
-  );
-
-  const handleSearchSubmit = useCallback(() => {
-    const highlighted = searchWindowMatches[searchHighlightIndex];
-    if (highlighted) {
-      handleSearchOpenWindow(highlighted.id);
-      return;
-    }
-    if (desktopSearch.trim()) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).find(desktopSearch, false, false, true, false, false, false);
-    }
-  }, [searchWindowMatches, searchHighlightIndex, desktopSearch, handleSearchOpenWindow]);
-
-  const handleSearchKeyDown = useCallback(
-    (event: ReactKeyboardEvent<HTMLInputElement>) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        handleSearchSubmit();
-      } else if (event.key === "ArrowDown") {
-        event.preventDefault();
-        setSearchHighlightIndex((i) =>
-          Math.min(i + 1, searchWindowMatches.length - 1),
-        );
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        setSearchHighlightIndex((i) => Math.max(i - 1, 0));
-      }
-    },
-    [handleSearchSubmit, searchWindowMatches.length],
-  );
-
-
-  const maybeAutoMaximizeWindow = useCallback(
-    (windowId: WindowId) => {
-      if (isCompactLayout || !desktopSurfaceRef.current) {
-        return false;
-      }
-
-      const bounds = desktopSurfaceRef.current.getBoundingClientRect();
-
-      if (bounds.width < 1200 || bounds.height < 720) {
-        return false;
-      }
-
-      const previousRect = windowRects[windowId];
-
-      if (previousRect.width >= bounds.width * 0.92 && previousRect.height >= bounds.height * 0.92) {
-        return false;
-      }
-
-      setWindowRects((currentRects) => ({
-        ...currentRects,
-        [windowId]: {
-          ...currentRects[windowId],
-          x: 0,
-          y: 0,
-          width: bounds.width,
-          height: bounds.height,
-        },
-      }));
-
-      setWindowStates((current) => {
-        const state = current[windowId];
-
-        if (state.maximized) {
-          return current;
-        }
-
-        return {
-          ...current,
-          [windowId]: {
-            ...state,
-            minimized: false,
-            maximized: true,
-            previousRect,
-          },
-        };
-      });
-
-      focusWindow(windowId);
-      return true;
-    },
-    [focusWindow, isCompactLayout, windowRects],
-  );
-
-  const openFromIconWithAutoMaximize = useCallback(
-    (windowId: WindowId) => {
-      openFromIcon(windowId);
-
-      if (!autoMaximizeWindowIds.has(windowId)) {
-        return;
-      }
-
-      if (autoMaximizedRef.current.has(windowId)) {
-        return;
-      }
-
-      if (maybeAutoMaximizeWindow(windowId)) {
-        autoMaximizedRef.current.add(windowId);
-      }
-    },
-    [maybeAutoMaximizeWindow, openFromIcon],
-  );
+  /** In-app navigation (e.g. Offers → Contact): push onto the stack. */
+  const pushDesktopApp = useCallback((windowId: WindowId) => {
+    const nextStack = appStackRef.current.filter((id) => id !== windowId);
+    nextStack.push(windowId);
+    appStackRef.current = nextStack;
+    openWindow(windowId);
+    beginAppTransition("opening");
+  }, [beginAppTransition, openWindow]);
 
   const handleContactSubmit = useCallback(async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -671,140 +384,189 @@ export default function Home() {
     setIsSubmittingInquiry(false);
   }, [copy.contact.missingConfig, copy.contact.submitError, copy.contact.submitSuccess, isSubmittingInquiry, locale]);
 
-  const startResize = (
-    windowId: WindowId,
-    direction: ResizeDirection,
-    event: ReactPointerEvent<HTMLButtonElement>,
-  ) => {
-    if (isCompactLayout) {
+  const handleOfferEnquire = useCallback(
+    (payload: OfferEnquirePayload) => {
+      setProjectConfig(payload);
+      setContactMode("project");
+      setContactFormDefaults(null);
+      setContactStatus(null);
+      pushDesktopApp("contact");
+    },
+    [pushDesktopApp],
+  );
+
+  const handleEditConfiguration = useCallback(() => {
+    closeWindow("contact");
+    appStackRef.current = appStackRef.current.filter((id) => id !== "contact");
+    if (appStackRef.current[appStackRef.current.length - 1] !== "offers") {
+      pushDesktopApp("offers");
       return;
     }
+    openWindow("offers");
+    beginAppTransition("opening");
+  }, [beginAppTransition, closeWindow, openWindow, pushDesktopApp]);
 
-    if (windowStates[windowId].maximized) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopPropagation();
-    focusWindow(windowId);
-    resizeStateRef.current = {
-      id: windowId,
-      direction,
-      startX: event.clientX,
-      startY: event.clientY,
-      originRect: windowRects[windowId],
-    };
-  };
-
-  const startWindowDrag = (
-    windowId: WindowId,
-    event: ReactPointerEvent<HTMLElement>,
-  ) => {
-    if (isCompactLayout) {
-      return;
-    }
-
-    if (windowStates[windowId].maximized) {
-      return;
-    }
-
-    event.preventDefault();
-    focusWindow(windowId);
-    windowDragStateRef.current = {
-      id: windowId,
-      startX: event.clientX,
-      startY: event.clientY,
-      originX: windowRects[windowId].x,
-      originY: windowRects[windowId].y,
-      width: windowRects[windowId].width,
-      height: windowRects[windowId].height,
-    };
-  };
-
-  const minimizeWindow = (windowId: WindowId) => {
-    setWindowStates((current) => ({
-      ...current,
-      [windowId]: {
-        ...current[windowId],
-        minimized: true,
-      },
-    }));
-  };
-
-  const toggleMaximizeWindow = (windowId: WindowId) => {
-    if (!desktopSurfaceRef.current || isCompactLayout) {
-      return;
-    }
-
-    const bounds = desktopSurfaceRef.current.getBoundingClientRect();
-
-    setWindowStates((current) => {
-      const state = current[windowId];
-
-      if (state.maximized && state.previousRect) {
-        setWindowRects((currentRects) => ({
-          ...currentRects,
-          [windowId]: state.previousRect as WindowRect,
-        }));
-
-        return {
-          ...current,
-          [windowId]: {
-            ...state,
-            maximized: false,
-            previousRect: null,
-          },
-        };
+  const handleProjectEnquirySubmit = useCallback(
+    async (values: ProjectEnquiryFormValues, meta: { website: string; startedAt: number }) => {
+      if (!isSupabaseConfigured || !projectConfig) {
+        setContactStatus({
+          tone: "error",
+          message: copy.contact.missingConfig,
+        });
+        return;
       }
 
-      setWindowRects((currentRects) => ({
-        ...currentRects,
-        [windowId]: {
-          ...currentRects[windowId],
-          x: 0,
-          y: 0,
-          width: bounds.width,
-          height: bounds.height,
-        },
-      }));
+      if (isSubmittingInquiry) {
+        return;
+      }
 
-      return {
-        ...current,
-        [windowId]: {
-          ...state,
-          minimized: false,
-          maximized: true,
-          previousRect: windowRects[windowId],
-        },
-      };
-    });
+      setProjectEnquiryDraft(values);
+      setIsSubmittingInquiry(true);
+      setContactStatus(null);
 
-    focusWindow(windowId);
-  };
+      const offerCopy = getOfferCopy(locale);
+      const snapshot = configSnapshotFromPayload(
+        projectConfig,
+        offerCopy.categories[projectConfig.categoryId].label,
+        locale,
+      );
+      const projectType = buildProjectEnquiryProjectType(snapshot, locale);
+      const message = buildProjectEnquiryMessage(values, snapshot, locale);
+      const submissionDurationMs = Math.max(0, Date.now() - meta.startedAt);
 
-  const closeWindowWithState = useCallback((windowId: WindowId) => {
-    autoMaximizedRef.current.delete(windowId);
-    setWindowStates((current) => ({
-      ...current,
-      [windowId]: {
-        ...current[windowId],
-        minimized: false,
-        maximized: false,
-        previousRect: null,
-      },
-    }));
-    closeWindow(windowId);
-  }, [closeWindow]);
+      try {
+        await submitLead({
+          name: values.fullName,
+          email: values.email,
+          projectType,
+          message,
+          locale,
+          pageOrigin: window.location.href,
+          website: meta.website,
+          submissionDurationMs,
+          projectConfig: {
+            enquiryType: "project-configurator",
+            customerCategory: offerCopy.categories[projectConfig.categoryId].label,
+            selectedPackage: projectConfig.isCustomProject
+              ? { id: "custom", name: projectConfig.packageName }
+              : projectConfig.packageId
+                ? {
+                    id: projectConfig.packageId,
+                    name: projectConfig.packageName,
+                    minPrice: projectConfig.minPrice,
+                    maxPrice: projectConfig.maxPrice,
+                    currency: projectConfig.currency,
+                  }
+                : null,
+            isCustomProject: projectConfig.isCustomProject,
+            additionalModules:
+              projectConfig.billableExtras?.map((extra) => ({
+                id: extra.id,
+                name: extra.name,
+                quantity: extra.quantity,
+                unitPrice: extra.unitPrice,
+                lineTotal: extra.lineTotal,
+                priceLabel: extra.priceLabel,
+              })) ??
+              projectConfig.moduleIds.map((id, index) => ({
+                id,
+                name: projectConfig.moduleNames[index] ?? id,
+              })),
+            estimateLabel: projectConfig.estimateLabel,
+            estimateMin: projectConfig.estimateMin,
+            estimateMax: projectConfig.estimateMax,
+            existingWebsite:
+              values.domainStatus === "existing"
+                ? {
+                    domain: values.existingDomain,
+                    intent: values.projectIntent,
+                  }
+                : undefined,
+            preferredDeadline: values.preferredDeadline || undefined,
+            budgetRange: values.budgetRange || undefined,
+            industry: values.industry || undefined,
+            company: values.company || undefined,
+            phone: values.phone || undefined,
+          },
+        });
+      } catch (error) {
+        console.error("Failed to submit project enquiry", error);
+        setContactStatus({
+          tone: "error",
+          message: error instanceof Error ? error.message : offerCopy.enquiry.errorBody,
+        });
+        setIsSubmittingInquiry(false);
+        return;
+      }
+
+      setContactStatus({
+        tone: "success",
+        message: offerCopy.enquiry.successBody,
+      });
+      setProjectEnquiryDraft(null);
+      setProjectConfig(null);
+      setContactMode("standard");
+      setContactFormKey((value) => value + 1);
+      setIsSubmittingInquiry(false);
+    },
+    [
+      copy.contact.missingConfig,
+      isSubmittingInquiry,
+      locale,
+      projectConfig,
+    ],
+  );
+
+  const closeDesktopApp = useCallback(() => {
+    if (!activeWindow) {
+      return;
+    }
+
+    const stack = appStackRef.current;
+    const previousId = stack.length > 1 ? stack[stack.length - 2] : null;
+
+    // One level back when nested (Offers → Contact → Back → Offers).
+    if (previousId) {
+      const closingId = activeWindow;
+      appStackRef.current = stack.slice(0, -1);
+      closeWindow(closingId);
+      openWindow(previousId);
+      beginAppTransition("opening");
+      return;
+    }
+
+    if (appTransitionTimerRef.current) {
+      window.clearTimeout(appTransitionTimerRef.current);
+    }
+
+    const closingId = activeWindow;
+    setAppTransitionState("closing");
+    appTransitionTimerRef.current = window.setTimeout(() => {
+      appStackRef.current = [];
+      closeWindow(closingId);
+      useDesktopStore.getState().openWindows.forEach((id) => closeWindow(id));
+      setAppTransitionState("idle");
+    }, 240);
+  }, [activeWindow, beginAppTransition, closeWindow, openWindow]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && activeWindow) {
-        closeWindowWithState(activeWindow);
+        closeDesktopApp();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeWindow, closeWindowWithState]);
+  }, [activeWindow, closeDesktopApp]);
+
+  useEffect(
+    () => () => {
+      if (appTransitionTimerRef.current) {
+        window.clearTimeout(appTransitionTimerRef.current);
+      }
+    },
+    [],
+  );
 
   const windowContent = useMemo<Record<WindowId, JSX.Element>>(
     () => ({
@@ -814,7 +576,7 @@ export default function Home() {
           copy={copy.projects}
           onSelectProject={(projectId) => {
             selectProject(projectId);
-            openFromIconWithAutoMaximize("projects");
+            openFromIcon("projects");
           }}
         />
       ),
@@ -822,7 +584,15 @@ export default function Home() {
       tech: <TechStackWindow locale={locale} copy={copy} />,
       contact: (
         <ContactWindow
+          key={contactFormKey}
           copy={copy}
+          locale={locale}
+          mode={contactMode}
+          projectConfig={projectConfig}
+          projectDraft={projectEnquiryDraft}
+          onEditConfiguration={handleEditConfiguration}
+          onSubmitProject={handleProjectEnquirySubmit}
+          defaults={contactFormDefaults ?? undefined}
           onSubmit={handleContactSubmit}
           isSubmitting={isSubmittingInquiry}
           statusMessage={contactStatus?.message ?? null}
@@ -831,13 +601,28 @@ export default function Home() {
       ),
       speed: <SpeedWindow locale={locale} copy={copy} />,
       offers: (
-        <OffersWindow
-          copy={copy.offers}
-          onContactCta={() => openFromIconWithAutoMaximize("contact")}
-        />
+        <OffersWindow locale={locale} onEnquire={handleOfferEnquire} />
       ),
     }),
-    [contactStatus?.message, contactStatus?.tone, copy, handleContactSubmit, isSubmittingInquiry, locale, openFromIconWithAutoMaximize, selectProject, selectedProjectId],
+  [
+    contactFormDefaults,
+    contactFormKey,
+    contactStatus?.message,
+    contactStatus?.tone,
+    copy,
+    handleContactSubmit,
+    contactMode,
+    handleEditConfiguration,
+    handleOfferEnquire,
+    handleProjectEnquirySubmit,
+    isSubmittingInquiry,
+    locale,
+    projectConfig,
+    projectEnquiryDraft,
+    openFromIcon,
+    selectProject,
+    selectedProjectId,
+  ],
   );
 
   const acceptDesktopPrivacyNotice = () => {
@@ -890,6 +675,15 @@ export default function Home() {
         contactStatusMessage={contactStatus?.message ?? null}
         contactStatusTone={contactStatus?.tone ?? null}
         onChangeLocale={handleLocaleChange}
+        onOfferEnquire={handleOfferEnquire}
+        onOpenContactFromHome={resetStandardContact}
+        contactFormDefaults={contactFormDefaults}
+        contactFormKey={contactFormKey}
+        contactMode={contactMode}
+        projectConfig={projectConfig}
+        projectEnquiryDraft={projectEnquiryDraft}
+        onEditConfiguration={handleEditConfiguration}
+        onSubmitProjectEnquiry={handleProjectEnquirySubmit}
       />
     );
   }
@@ -984,85 +778,12 @@ export default function Home() {
 
       <div className="system-menu-bar" aria-label="macOS style menu bar">
         <div className="system-menu-bar-section system-menu-bar-left">
-          <span className="system-status-item system-status-app">{copy.statusBar.os}</span>
+          <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
+            <span className="system-status-brand-name">pwlo</span><span className="system-status-brand-tld">.dev</span>
+            <span className="system-status-brand-icon" aria-hidden="true">&lt;/&gt;</span>
+          </span>
         </div>
-        <div className="system-menu-bar-section system-menu-bar-center">
-          <div
-            ref={searchContainerRef}
-            className={`system-menu-bar-search-wrap${isSearchFocused ? " system-menu-bar-search-wrap-open" : ""}`}
-          >
-            <div className={`system-menu-bar-search${isSearchFocused ? " system-menu-bar-search-focused" : ""}`}>
-              <Search className="system-menu-bar-search-icon" size={12} aria-hidden="true" />
-              <input
-                ref={searchInputRef}
-                id="desktop-search-input"
-                className="system-menu-bar-search-input"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-                autoComplete="off"
-                value={desktopSearch}
-                onChange={(e) => {
-                  setDesktopSearch(e.target.value);
-                  setSearchHighlightIndex(0);
-                }}
-                onFocus={() => setIsSearchFocused(true)}
-                onKeyDown={handleSearchKeyDown}
-              />
-            </div>
-            {isSearchFocused && desktopSearch.trim() && (
-              <div className="search-results-dropdown" role="listbox" aria-label="Search results">
-                {searchWindowMatches.length > 0 ? (
-                  <>
-                    <div className="search-results-section-label">Open window</div>
-                    {searchWindowMatches.map((match, index) => {
-                      const Icon = iconMap[match.id];
-                      return (
-                        <button
-                          key={match.id}
-                          className={`search-result-item${index === searchHighlightIndex ? " search-result-item-active" : ""}`}
-                          type="button"
-                          role="option"
-                          aria-selected={index === searchHighlightIndex}
-                          onPointerDown={(e) => {
-                            e.preventDefault();
-                            handleSearchOpenWindow(match.id);
-                          }}
-                        >
-                          <span className="search-result-icon">
-                            <Icon size={14} aria-hidden="true" />
-                          </span>
-                          <span className="search-result-label">{match.label}</span>
-                          <span className="search-result-sub">{match.subtitle}</span>
-                        </button>
-                      );
-                    })}
-                    <div className="search-results-hint">↵ to open · ↑↓ to navigate</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="search-results-section-label">Find on page</div>
-                    <button
-                      className="search-result-item search-result-item-active"
-                      type="button"
-                      onPointerDown={(e) => {
-                        e.preventDefault();
-                        handleSearchSubmit();
-                      }}
-                    >
-                      <span className="search-result-icon">
-                        <Search size={14} aria-hidden="true" />
-                      </span>
-                      <span className="search-result-label">"{desktopSearch}"</span>
-                      <span className="search-result-sub">Find on page</span>
-                    </button>
-                    <div className="search-results-hint">↵ to find</div>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+        <div className="system-menu-bar-section system-menu-bar-center" aria-hidden="true" />
 
         <div className="system-menu-bar-section system-menu-bar-right">
           <div className="system-menu-bar-controls">
@@ -1116,14 +837,6 @@ export default function Home() {
               <span>{desktopDateLabel}</span>
             </span>
           </div>
-          <span
-            className="system-status-item system-status-wifi"
-            aria-label={copy.statusBar.online}
-            title={copy.statusBar.online}
-          >
-            <Wifi size={16} aria-hidden="true" />
-          </span>
-          <span className="system-status-item system-status-time">{copy.statusBar.localTime}: {localTime}</span>
         </div>
       </div>
 
@@ -1136,82 +849,62 @@ export default function Home() {
             {desktopLockscreenState === "unlocked" ? (
               <NeonHero
                 variant="desktop"
-                copy={copy.neonHero}
-                onExplore={() => openFromIconWithAutoMaximize("projects")}
-                onContact={() => openFromIconWithAutoMaximize("contact")}
+                brandSubtitle={copy.neonHero.brandSubtitle}
+                appsAriaLabel={copy.osLayout.tabletTitle}
+                apps={desktopIcons.map((item) => {
+                  const Icon = iconMap[item.id];
+                  const iconCopy = copy.desktopIcons[item.id];
+                  return (
+                    <DesktopIcon
+                      key={item.id}
+                      variant="home"
+                      icon={Icon}
+                      label={iconCopy.label}
+                      subtitle={iconCopy.subtitle}
+                      stat={item.stat}
+                      isActive={activeWindow === item.id}
+                      onOpen={() => openFromIcon(item.id)}
+                    />
+                  );
+                })}
               />
             ) : null}
-            <div className="windows-layer">
-              {desktopLockscreenState === "unlocked"
-                ? openWindows
-                    .filter((windowId) => !windowStates[windowId].minimized)
-                    .map((windowId, index) => (
-                      <WindowFrame
-                        key={windowId}
-                        title={copy.windowTitles[windowId]}
-                        locale={locale}
-                        controlsCopy={copy.windowControls}
-                        className={cn(
-                          "floating-window",
-                          windowDragStateRef.current?.id === windowId && "window-dragging"
-                        )}
-                        isActive={activeWindow === windowId}
-                        isMaximized={windowStates[windowId].maximized}
-                        onFocus={() => focusWindow(windowId)}
-                        onDragStart={(event) => startWindowDrag(windowId, event)}
-                        onMinimize={() => minimizeWindow(windowId)}
-                        onToggleMaximize={() => toggleMaximizeWindow(windowId)}
-                        onClose={() => closeWindowWithState(windowId)}
-                        onResizeStart={(direction, event) => startResize(windowId, direction, event)}
-                        style={{
-                          zIndex: index + 10,
-                          ...(isCompactLayout
-                            ? {}
-                            : {
-                              left: `${windowRects[windowId].x}px`,
-                              top: `${windowRects[windowId].y}px`,
-                              width: `${windowRects[windowId].width}px`,
-                              height: `${windowRects[windowId].height}px`,
-                            }),
-                        }}
-                      >
-                        {windowContent[windowId]}
-                      </WindowFrame>
-                    ))
-                : null}
-            </div>
           </Desktop>
         }
       />
 
-      {desktopLockscreenState === "unlocked" && typeof document !== "undefined"
-        ? createPortal(
-            <div
-              className="desktop-dock desktop-dock--viewport"
-              aria-label="macOS style dock"
-              tabIndex={-1}
-            >
-              {desktopIcons.map((item) => {
-                const Icon = iconMap[item.id];
-                const iconCopy = copy.desktopIcons[item.id];
-
-                return (
-                  <DesktopIcon
-                    key={item.id}
-                    variant="dock"
-                    icon={Icon}
-                    label={iconCopy.label}
-                    subtitle={iconCopy.subtitle}
-                    stat={item.stat}
-                    isActive={activeWindow === item.id}
-                    onOpen={() => openFromIconWithAutoMaximize(item.id)}
-                  />
-                );
-              })}
-            </div>,
-            document.body,
-          )
-        : null}
+      {desktopLockscreenState === "unlocked" && activeWindow ? (
+        <div
+          className={`os-app-overlay portfolio-app-overlay${
+            appTransitionState === "opening"
+              ? " os-app-overlay-opening"
+              : appTransitionState === "closing"
+                ? " os-app-overlay-closing"
+                : ""
+          }`}
+          aria-label={copy.windowTitles[activeWindow]}
+        >
+          <section
+            className={`os-app-shell${
+              appTransitionState === "opening"
+                ? " os-app-shell-opening"
+                : appTransitionState === "closing"
+                  ? " os-app-shell-closing"
+                  : ""
+            }`}
+          >
+            <header className="os-app-nav">
+              <button className="os-back" type="button" onClick={closeDesktopApp}>
+                <ArrowLeft size={18} />
+                <span>{copy.osLayout.back}</span>
+              </button>
+              <div className="os-app-nav-title">{copy.windowTitles[activeWindow]}</div>
+              <span className="os-app-nav-spacer" aria-hidden="true" />
+            </header>
+            <div className="os-app-body">{windowContent[activeWindow]}</div>
+          </section>
+        </div>
+      ) : null}
 
       <footer className="site-footer">
         <span>© 2026 Pawel Wlodarczyk</span>

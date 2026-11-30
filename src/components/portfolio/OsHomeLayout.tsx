@@ -7,7 +7,7 @@ import {
   FolderKanban,
   Gauge,
   Globe,
-  Layers3,
+  CircleHelp,
   Mail,
   Settings,
   BadgePercent,
@@ -19,12 +19,20 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, 
 
 import { BootSequence } from "@/components/BootSequence";
 import { NeonHero } from "@/components/portfolio/NeonHero";
-import { OffersWindow } from "@/components/portfolio/OffersWindow";
+import { OffersWindow, type OfferEnquirePayload } from "@/components/portfolio/OffersWindow";
+import type { ProjectConfigPayload } from "@/components/offers/projectConfig";
+import type { ProjectEnquiryFormValues } from "@/components/offers/ProjectEnquiryForm";
 import { ProjectsWindow } from "@/components/portfolio/ProjectsWindow";
-import { AboutWindow, ContactWindow, SpeedTestForm, TechStackWindow } from "@/components/portfolio/UtilityWindows";
+import {
+  AboutWindow,
+  ContactWindow,
+  SpeedTestForm,
+  TechStackGrid,
+  TechStackWindow,
+} from "@/components/portfolio/UtilityWindows";
 import { TechIcon } from "@/components/portfolio/TechIcons";
 import { MobileBackground } from "@/components/MobileBackground";
-import { MobileDock } from "@/components/MobileDock";
+import { MobileAppIcon } from "@/components/MobileIcons";
 import { projects } from "@/data/portfolioData";
 import { getProjectTranslation, localeOptions, type Copy, type Locale } from "@/i18n/translations";
 import {
@@ -55,6 +63,19 @@ type OsHomeLayoutProps = {
   contactStatusMessage: string | null;
   contactStatusTone: "success" | "error" | null;
   onChangeLocale: (locale: Locale) => void;
+  onOfferEnquire: (payload: OfferEnquirePayload) => void;
+  /** Reset to standard contact when opened from the home grid (not from offers). */
+  onOpenContactFromHome?: () => void;
+  contactFormDefaults: { projectType?: string; message?: string } | null;
+  contactFormKey: number;
+  contactMode: "standard" | "project";
+  projectConfig: ProjectConfigPayload | null;
+  projectEnquiryDraft: Partial<ProjectEnquiryFormValues> | null;
+  onEditConfiguration: () => void;
+  onSubmitProjectEnquiry: (
+    values: ProjectEnquiryFormValues,
+    meta: { website: string; startedAt: number },
+  ) => void | Promise<void>;
 };
 
 type OsIconConfig = {
@@ -81,6 +102,15 @@ export function OsHomeLayout({
   contactStatusMessage,
   contactStatusTone,
   onChangeLocale,
+  onOfferEnquire,
+  onOpenContactFromHome,
+  contactFormDefaults,
+  contactFormKey,
+  contactMode,
+  projectConfig,
+  projectEnquiryDraft,
+  onEditConfiguration,
+  onSubmitProjectEnquiry,
 }: OsHomeLayoutProps) {
   const [activeApp, setActiveApp] = useState<OsAppId>("home");
   const [appTransitionState, setAppTransitionState] = useState<"idle" | "opening" | "closing">("idle");
@@ -190,7 +220,7 @@ export function OsHomeLayout({
     {
       id: "tech",
       label: copy.osLayout.apps.tech,
-      icon: Layers3,
+      icon: CircleHelp,
       tintClass: "os-icon-tint-violet",
     },
     {
@@ -218,22 +248,14 @@ export function OsHomeLayout({
     icons.find((item) => item.id === "settings")!,
   ];
 
-  const dockIcons: OsIconConfig[] = isTablet
-    ? [
-      icons.find((item) => item.id === "projects")!,
-      icons.find((item) => item.id === "about")!,
-      icons.find((item) => item.id === "tech")!,
-      icons.find((item) => item.id === "contact")!,
-      icons.find((item) => item.id === "seo")!,
-      icons.find((item) => item.id === "offers")!,
-    ]
-    : [
-      icons.find((item) => item.id === "projects")!,
-      icons.find((item) => item.id === "about")!,
-      icons.find((item) => item.id === "contact")!,
-      icons.find((item) => item.id === "offers")!,
-      icons.find((item) => item.id === "seo")!,
-    ];
+  const homeDesktopIcons: OsIconConfig[] = [
+    icons.find((item) => item.id === "projects")!,
+    icons.find((item) => item.id === "about")!,
+    icons.find((item) => item.id === "tech")!,
+    icons.find((item) => item.id === "contact")!,
+    icons.find((item) => item.id === "seo")!,
+    icons.find((item) => item.id === "offers")!,
+  ];
 
   const openSourceCards = useMemo(
     () =>
@@ -271,6 +293,10 @@ export function OsHomeLayout({
   const openApp = (appId: OsAppId) => {
     if (transitionTimerRef.current) {
       window.clearTimeout(transitionTimerRef.current);
+    }
+
+    if (appId === "contact") {
+      onOpenContactFromHome?.();
     }
 
     setActiveApp(appId);
@@ -329,10 +355,6 @@ export function OsHomeLayout({
       : appTransitionState === "opening"
         ? "os-app-overlay os-app-overlay-opening"
         : "os-app-overlay";
-
-  const getDockLabel = (itemId: OsIconConfig["id"]) => {
-    return copy.osLayout.apps[itemId] ?? copy.osLayout.dock.openSource;
-  };
 
   const navTitle = activeApp === "home" ? homeTitle : copy.osLayout.apps[activeApp as Exclude<OsAppId, "home">];
   const isHomeActive = activeApp === "home";
@@ -441,23 +463,22 @@ export function OsHomeLayout({
             <div className="os-home-brand-slot">
               <NeonHero
                 variant="mobile"
-                copy={copy.neonHero}
-                onExplore={() => openApp("projects")}
-                onContact={() => openApp("contact")}
+                brandSubtitle={copy.neonHero.brandSubtitle}
+                appsAriaLabel={homeTitle}
+                apps={homeDesktopIcons.map((item) => (
+                  <MobileAppIcon
+                    key={item.id}
+                    label={item.label}
+                    tintClass={item.tintClass}
+                    icon={item.icon}
+                    onClick={() => openApp(item.id)}
+                  />
+                ))}
               />
             </div>
           ) : null}
         </div>
       </div>
-
-      {isHomeActive ? (
-        <MobileDock
-          items={dockIcons}
-          activeAppId={activeApp}
-          onItemClick={(id) => openApp(id as Exclude<OsAppId, "home">)}
-          getLabel={getDockLabel}
-        />
-      ) : null}
 
       {!isHomeActive && lockscreenState === "unlocked" ? (
         <div className={overlayClassName} aria-label={navTitle} aria-hidden={isLockscreenVisible}>
@@ -631,6 +652,10 @@ export function OsHomeLayout({
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                    <div style={{ marginBottom: "16px" }}>
+                      <h3 style={{ marginBottom: "12px" }}>{copy.techStack.title}</h3>
+                      <TechStackGrid copy={copy} />
+                    </div>
                     <SpeedTestForm locale={locale} copy={copy} />
                   </article>
                 </div>
@@ -639,7 +664,18 @@ export function OsHomeLayout({
               {activeApp === "contact" ? (
                 <div className="os-contact">
                   <ContactWindow
+                    key={contactFormKey}
                     copy={copy}
+                    locale={locale}
+                    mode={contactMode}
+                    projectConfig={projectConfig}
+                    projectDraft={projectEnquiryDraft}
+                    onEditConfiguration={() => {
+                      onEditConfiguration();
+                      setActiveApp("offers");
+                    }}
+                    onSubmitProject={onSubmitProjectEnquiry}
+                    defaults={contactFormDefaults ?? undefined}
                     onSubmit={onSubmitContact}
                     isSubmitting={isSubmittingInquiry}
                     statusMessage={contactStatusMessage}
@@ -663,8 +699,11 @@ export function OsHomeLayout({
               {activeApp === "offers" ? (
                 <div className="os-app-window">
                   <OffersWindow
-                    copy={copy.offers}
-                    onContactCta={() => setActiveApp("contact")}
+                    locale={locale}
+                    onEnquire={(payload) => {
+                      onOfferEnquire(payload);
+                      setActiveApp("contact");
+                    }}
                   />
                 </div>
               ) : null}
