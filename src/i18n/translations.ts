@@ -680,7 +680,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       location: "Garmisch-Partenkirchen, DE · Poznań, PL",
       photoPlaceholder: "Photo placeholder",
       bio: [
-        "I'm Paweł — a freelancer specializing in fast, modern, and secure web apps.",
+        "A freelancer specializing in fast, modern, and secure web apps.",
         "I help businesses grow online with scalable solutions.",
       ],
       clientsHeading: "Trusted by clients from:",
@@ -1159,7 +1159,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       location: "Garmisch-Partenkirchen, DE · Poznań, PL",
       photoPlaceholder: "Platzhalter für Foto",
       bio: [
-        "Ich bin Paweł — Freelancer mit Fokus auf schnelle, moderne und sichere Webanwendungen.",
+        "Freelancer mit Fokus auf schnelle, moderne und sichere Webanwendungen.",
         "Ich helfe Unternehmen, online mit skalierbaren Lösungen zu wachsen.",
       ],
       clientsHeading: "Vertrauen von Kunden aus:",

@@ -221,7 +221,6 @@ export function CompactPortfolioLayout({
             <div className="about-profile-identity">
               <h3 className="about-profile-name">{copy.about.name}</h3>
               <p className="about-profile-role">{copy.about.role}</p>
-              <p className="about-profile-location">{copy.about.location}</p>
             </div>
           </header>
           <article className="about-profile-card">
