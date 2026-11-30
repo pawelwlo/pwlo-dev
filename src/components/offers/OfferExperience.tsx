@@ -453,7 +453,6 @@ export function OfferExperience({
             </div>
             <p className="offer-experience-muted">{category.description}</p>
             <p className="offer-experience-audience">{category.recommendation}</p>
-            <p className="offer-experience-note">{copy.pricingNote}</p>
           </>
         ) : null}
       </header>
