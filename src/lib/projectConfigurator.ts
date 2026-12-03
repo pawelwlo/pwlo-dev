@@ -48,7 +48,11 @@ export type ProjectConfigSnapshot = {
     name: string;
     quantity: number;
     unitPrice: number;
+    unitMin?: number;
+    unitMax?: number;
     lineTotal: number;
+    lineMin?: number;
+    lineMax?: number;
     priceLabel: string;
   }>;
   languageQuantity?: number;
@@ -83,12 +87,12 @@ export function buildProjectEnquiryProjectType(
 ): string {
   if (config.isCustomProject) {
     if (locale === "pl") {
-      return "Indywidualny projekt";
+      return "Projekt na miarę";
     }
     if (locale === "de") {
-      return "Individuelles Projekt";
+      return "Projekt nach Maß";
     }
-    return "Custom project";
+    return "Tailored project";
   }
   return config.packageName;
 }

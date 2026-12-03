@@ -97,12 +97,18 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-:root[data-theme="dark"] .os-app-body .eyebrow,
-:root[data-theme="dark"] .os-app-body .project-category {
+:root[data-theme="dark"] .os-app-body .eyebrow {
   color: var(--offer-accent);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .os-app-body .project-category {
+  color: var(--offer-accent);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 :root[data-theme="dark"] .os-app-body h2,

@@ -31,11 +31,15 @@ describe("projectConfigurator", () => {
             name: "Sklep internetowy",
             quantity: 1,
             unitPrice: 3500,
+            unitMin: 3500,
+            unitMax: 5000,
             lineTotal: 3500,
-            priceLabel: "od 3 500 zł",
+            lineMin: 3500,
+            lineMax: 5000,
+            priceLabel: "3 500 – 5 000 zł",
           },
         ],
-        estimateLabel: "5 500 – 6 000 zł netto",
+        estimateLabel: "5 500 – 7 500 zł netto",
       },
       "pl",
     );
@@ -44,8 +48,8 @@ describe("projectConfigurator", () => {
     expect(message).toContain("Moja wizytówka");
     expect(message).toContain("Jan Kowalski");
     expect(message).toContain("Sklep internetowy");
-    expect(message).toContain("od 3 500 zł");
-    expect(message).toContain("5 500 – 6 000 zł netto");
+    expect(message).toContain("3 500 – 5 000 zł");
+    expect(message).toContain("5 500 – 7 500 zł netto");
     expect(message).toContain("mojafirma.pl");
   });
 });

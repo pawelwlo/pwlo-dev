@@ -4,7 +4,7 @@ import type {
   OfferModuleId,
   OfferPackageId,
 } from "@/data/offers";
-import { CUSTOM_PROJECT_ID } from "@/data/offers";
+import { CUSTOM_PROJECT_ID, formatAddonCountPl } from "@/data/offers";
 import type { Locale } from "@/i18n/translations";
 
 export type OfferPackageCopy = {
@@ -29,6 +29,12 @@ export type OfferCategoryCopy = {
 export type OfferModuleCopy = {
   label: string;
   description: string;
+  /** Shown when shop is already in scope — payments are for services/consultations. */
+  shopContextNote?: string;
+  /** Shown when orders/deposits are already in the package — shop is catalog-only. */
+  ordersIncludedNote?: string;
+  /** Shown when the orders add-on is already selected — shop is catalog-only. */
+  ordersAlreadyAddedNote?: string;
 };
 
 
@@ -115,14 +121,28 @@ export type OfferCopy = {
     priceLabel: string;
     cta: string;
     selectedCta: string;
+    /** Intro above the add-on grid in the blank configurator. */
+    configuratorIntro: string;
+    landingName: string;
+    landingPriceCaption: string;
+    landingIncludes: string[];
+    landingExcludes: string[];
+    landingLockedLabel: string;
+    cheaperPackageBanner: (input: {
+      packageName: string;
+      packagePathLabel: string;
+      savingLabel: string;
+    }) => string;
   };
   moduleState: {
     available: string;
     selected: string;
     included: string;
     bundled: string;
+    blocked: string;
   };
   moduleBundledBy: (sourceLabel: string) => string;
+  moduleRequiresBookings: string;
   moduleFromPriceLabel: (priceLabel: string) => string;
   moduleLanguageQtyLabel: (count: number) => string;
   moduleLanguageDecrease: string;
@@ -146,8 +166,10 @@ export type OfferCopy = {
     noPackage: string;
   };
   stickyBar: {
+    totalLabel: string;
     enquireCta: string;
     extras: (count: number) => string;
+    noExtras: string;
   };
   enquiry: OfferEnquiryCopy;
   comparisonTitle: string;
@@ -156,8 +178,8 @@ export type OfferCopy = {
   comparisonFeatureLabels: Record<ComparisonFeatureKey, string>;
   comparisonValueLabels: {
     included: string;
-    optional: string;
-    custom: string;
+    excluded: string;
+    addon: string;
   };
   categorySwitcherAria: string;
   categories: Record<OfferCategoryId, OfferCategoryCopy>;
@@ -234,45 +256,59 @@ export type OfferCopy = {
 };
 
 const comparisonFeatureLabelsPl: Record<ComparisonFeatureKey, string> = {
-  website: "Profesjonalna strona internetowa",
+  website: "Strona internetowa",
   expandedOffer: "Rozbudowana prezentacja oferty",
   cms: "Samodzielna edycja treści",
-  shop: "Sklep internetowy",
-  payments: "Płatności online",
   bookings: "Rezerwacje online",
+  bookingConfirmation: "Potwierdzenia e-mail rezerwacji",
+  notifications: "Przypomnienia e-mail",
+  orders: "Zamówienia i zaliczki",
+  payments: "Płatności online (usługi i zaliczki)",
+  newsletter: "Newsletter",
+  analytics: "Statystyki",
+  languages: "Dodatkowy język",
+  shop: "Sklep internetowy (katalog)",
   accounts: "Konta klientów",
-  notifications: "Automatyczne powiadomienia",
-  languages: "Dodatkowe wersje językowe",
-  app: "Indywidualna aplikacja",
+  customFeatures: "Funkcje na zamówienie",
 };
 
 const comparisonFeatureLabelsEn: Record<ComparisonFeatureKey, string> = {
-  website: "Professional business website",
+  website: "Website",
   expandedOffer: "Expanded service presentation",
   cms: "Self-service content editing",
-  shop: "Online shop",
-  payments: "Online payments",
   bookings: "Online bookings",
+  bookingConfirmation: "Booking email confirmations",
+  notifications: "Email reminders",
+  orders: "Orders & deposits",
+  payments: "Online payments (services & deposits)",
+  newsletter: "Newsletter",
+  analytics: "Stats",
+  languages: "Extra language",
+  shop: "Online shop (catalog)",
   accounts: "Client accounts",
-  notifications: "Automated notifications",
-  languages: "Additional language versions",
-  app: "Custom web application",
+  customFeatures: "Custom features",
 };
 
 const comparisonFeatureLabelsDe: Record<ComparisonFeatureKey, string> = {
-  website: "Professionelle Website",
+  website: "Website",
   expandedOffer: "Erweiterte Angebotsdarstellung",
   cms: "Inhalte selbst bearbeiten",
-  shop: "Onlineshop",
-  payments: "Online-Zahlungen",
   bookings: "Online-Buchungen",
+  bookingConfirmation: "E-Mail-Buchungsbestätigungen",
+  notifications: "E-Mail-Erinnerungen",
+  orders: "Bestellungen & Anzahlungen",
+  payments: "Online-Zahlungen (Leistungen & Anzahlungen)",
+  newsletter: "Newsletter",
+  analytics: "Statistiken",
+  languages: "Zusätzliche Sprache",
+  shop: "Onlineshop (Katalog)",
   accounts: "Kundenkonten",
-  notifications: "Automatische Benachrichtigungen",
-  languages: "Weitere Sprachversionen",
-  app: "Individuelle Webanwendung",
+  customFeatures: "Individuelle Funktionen",
 };
 
-const sharedPriceCaptionPl = "Jednorazowy koszt realizacji · netto";
+const sharedPriceCaptionPl = "Pakiet · netto";
+const sharedPriceCaptionEn = "Package · net";
+const sharedPriceCaptionDe = "Paket · netto";
 
 const plCopy: OfferCopy = {
   eyebrow: "Oferta współpracy",
@@ -298,7 +334,7 @@ const plCopy: OfferCopy = {
   modulesSubtitle:
     "Każda firma działa inaczej. Nie musisz płacić za funkcje, których nie potrzebujesz. Możemy dopasować wybrany pakiet lub stworzyć indywidualne rozwiązanie.",
   modulesAddonsNote:
-    "Ceny dodatków to ceny startowe netto („od”). Dokładny zakres i wycenę ustalamy przed startem projektu.",
+    "Ceny dodatków to pełne zakresy netto (min–max). Szacunek projektu dodaje cały zakres każdego wybranego dodatku — nie tylko kwotę minimalną.",
   modulesSelectedSummary: (labels) =>
     labels.length > 0
       ? `Wybrane funkcje dodatkowe: ${labels.join(", ")}`
@@ -309,20 +345,47 @@ const plCopy: OfferCopy = {
   selectedPackageCta: "Wybrany pakiet",
   selectedPackageBadge: "Wybrany",
   customProject: {
-    title: "Indywidualny projekt",
+    title: "Projekt na miarę",
     description:
-      "Potrzebujesz czegoś spoza gotowych pakietów? Opiszemy zakres wspólnie i przygotujemy dedykowaną wycenę.",
-    priceLabel: "Indywidualna wycena",
-    cta: "Wybieram projekt indywidualny",
-    selectedCta: "Wybrany projekt indywidualny",
+      "Składasz zakres od zera. Cena to suma bazy i dodatków, bez zniżki pakietowej.",
+    priceLabel: "1 200 – 1 800 zł",
+    cta: "Wybieram projekt na miarę",
+    selectedCta: "Wybrany projekt na miarę",
+    configuratorIntro:
+      "Składasz zakres od zera. Cena to suma bazy i dodatków, bez zniżki pakietowej.",
+    landingName: "Landing page",
+    landingPriceCaption: "Baza · netto",
+    landingIncludes: [
+      "Jeden ekran",
+      "Jedna oferta",
+      "Jeden formularz kontaktowy",
+      "Działa na telefonie",
+      "Podstawowa widoczność w Google",
+    ],
+    landingExcludes: [
+      "Mapa",
+      "Godziny otwarcia",
+      "FAQ",
+      "Podstrony",
+      "Galeria",
+      "Samodzielna edycja treści",
+    ],
+    landingLockedLabel: "Baza projektu",
+    cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
+      `Ten zakres wychodzi taniej jako ${packageName}: ${packagePathLabel}. Oszczędność ${savingLabel}. Pakiet zawiera też pełniejszą stronę niż landing.`,
   },
   moduleState: {
     available: "Dodaj do projektu",
     selected: "Wybrano",
     included: "W pakiecie",
     bundled: "W pakiecie",
+    blocked: "Niedostępne",
   },
-  moduleBundledBy: (sourceLabel) => `W ramach: ${sourceLabel}`,
+  moduleBundledBy: (sourceLabel) =>
+    sourceLabel.toLowerCase().includes("sklep")
+      ? "W zestawie ze sklepem"
+      : `W zestawie z: ${sourceLabel}`,
+  moduleRequiresBookings: "Dostępne razem z rezerwacjami online.",
   moduleFromPriceLabel: (priceLabel) => priceLabel,
   moduleLanguageQtyLabel: (count) =>
     count === 1 ? "1 język" : count < 5 ? `${count} języki` : `${count} języków`,
@@ -340,12 +403,12 @@ const plCopy: OfferCopy = {
     customPriceLabel: "Indywidualna wycena",
     extrasLabel: "Wybrane dodatkowe funkcje",
     extrasDisclaimer:
-      "Ceny dodatków to ceny startowe. Ostateczna wycena zależy od zakresu projektu.",
+      "Ceny dodatków to pełne zakresy netto. Ostateczna wycena zależy od zakresu projektu.",
     estimateLabel: "Szacunkowy koszt projektu",
     estimateCustomNote:
-      "Dla projektu indywidualnego przygotuję osobną wycenę. Poniższe dodatki to orientacyjne ceny startowe.",
+      "Dla projektu indywidualnego przygotuję osobną wycenę. Poniższe dodatki to orientacyjne zakresy netto.",
     estimateHint:
-      "Szacunek = zakres ceny pakietu + ceny startowe wybranych dodatków (netto).",
+      "Szacunek = zakres ceny pakietu + pełne zakresy wybranych dodatków (netto).",
     removeExtra: "Usuń",
     primaryCta: "Stwórzmy rozwiązanie dla Twojej firmy",
     changePackageCta: "Zmień pakiet",
@@ -353,8 +416,10 @@ const plCopy: OfferCopy = {
     noPackage: "Nie wybrano pakietu",
   },
   stickyBar: {
+    totalLabel: "Razem z dodatkami",
     enquireCta: "Przejdź do zapytania",
-    extras: (count) => (count === 1 ? "1 dodatek" : `${count} dodatków`),
+    extras: (count) => formatAddonCountPl(count),
+    noExtras: "bez dodatków",
   },
   enquiry: {
     title: "Zapytanie o projekt",
@@ -395,7 +460,7 @@ const plCopy: OfferCopy = {
     configPackage: "Pakiet",
     configExtras: "Dodatki",
     configNoExtras: "Brak dodatków",
-    customProjectLabel: "Indywidualny projekt",
+    customProjectLabel: "Projekt na miarę",
     indicativePriceNote: "Orientacyjnie (netto)",
   },
   comparisonTitle: "Porównaj pakiety",
@@ -403,9 +468,9 @@ const plCopy: OfferCopy = {
   comparisonToggleHide: "Zwiń tabelę porównania",
   comparisonFeatureLabels: comparisonFeatureLabelsPl,
   comparisonValueLabels: {
-    included: "W standardowym zakresie",
-    optional: "Opcjonalnie",
-    custom: "Wymaga indywidualnej wyceny",
+    included: "W pakiecie",
+    excluded: "Niedostępne w pakiecie",
+    addon: "dodatek",
   },
   categorySwitcherAria: "Kategorie oferty",
   categories: {
@@ -437,7 +502,7 @@ const plCopy: OfferCopy = {
         "Przejrzysta oferta usług.",
         "Informacje o doświadczeniu i kwalifikacjach.",
         "Formularz kontaktowy i najczęściej zadawane pytania.",
-        "Strona dopasowana do telefonów i komputerów.",
+        "Mapa, godziny otwarcia oraz szybki kontakt telefoniczny lub WhatsApp.",
         "Podstawowa optymalizacja widoczności w Google.",
       ],
       includes: [
@@ -445,8 +510,8 @@ const plCopy: OfferCopy = {
         "Prezentacja usług i sposobu współpracy",
         "Sekcje: o mnie, oferta, kontakt, FAQ",
         "Formularz kontaktowy",
-        "Wygodne korzystanie na telefonie i komputerze",
-        "Baner zgody na cookies i podstawy prywatności",
+        "Mapa, godziny otwarcia, telefon / WhatsApp",
+        "Podstawowa optymalizacja widoczności w Google",
       ],
       excludes: ["Sklep internetowy", "Płatności online", "Rezerwacje wizyt", "Samodzielna edycja treści (blog)"],
       cta: "Chcę własną stronę",
@@ -457,22 +522,22 @@ const plCopy: OfferCopy = {
       priceCaption: sharedPriceCaptionPl,
       idealFor: "Specjaliści sprzedający e-booki, plany, materiały edukacyjne i produkty cyfrowe.",
       cardBenefits: [
-        "Profesjonalna strona i własny blog.",
-        "Sprzedaż e-booków i materiałów cyfrowych.",
-        "Wygodne płatności online.",
+        "Wszystko z pakietu Moja wizytówka.",
+        "Osobna ścieżka: sprzedaż materiałów, bez rezerwacji wizyt.",
+        "Własny blog i katalog produktów cyfrowych.",
         "Automatyczne dostarczanie zakupionych materiałów.",
-        "Konta klientów.",
-        "Samodzielne zarządzanie sklepem i treściami.",
+        "Płatności za produkty cyfrowe (w ramach sklepu).",
+        "Konta klientów i samodzielne zarządzanie treściami.",
       ],
       includes: [
-        "Profesjonalna strona i blog z artykułami",
-        "Katalog produktów cyfrowych",
-        "Płatności online (np. Przelewy24)",
-        "Automatyczne wysyłanie plików po zakupie",
+        "Zakres pakietu Moja wizytówka",
+        "Blog z artykułami",
+        "Sklep z katalogiem i dostawą cyfrową",
+        "Płatności za produkty cyfrowe w sklepie",
         "Konta klientów",
-        "Samodzielne zarządzanie stroną",
+        "Samodzielne zarządzanie stroną i sklepem",
       ],
-      excludes: ["Kalendarz rezerwacji wizyt", "Czat z klientami w panelu", "Konsultacje wideo", "Pełna obsługa zwrotów"],
+      excludes: ["Rezerwacje wizyt", "Płatności za usługi i konsultacje", "Powiadomienia o wizytach", "Konsultacje wideo"],
       cta: "Chcę sprzedawać online",
     },
     "moj-gabinet": {
@@ -482,22 +547,22 @@ const plCopy: OfferCopy = {
       priceCaption: sharedPriceCaptionPl,
       idealFor: "Psychologowie, terapeuci, dietetycy, trenerzy i konsultanci.",
       cardBenefits: [
-        "Samodzielna rezerwacja wizyt przez klientów.",
-        "Kalendarz spotkań i dostępnych terminów.",
-        "Automatyczne potwierdzenia i przypomnienia.",
-        "Płatności za konsultacje online.",
-        "Indywidualne konto klienta z informacjami o wizytach.",
-        "Zarządzanie odwoływaniem i zmianą terminów.",
+        "Wszystko z pakietu Moja wizytówka.",
+        "Samodzielna rezerwacja wizyt 24/7 oraz kalendarz terminów.",
+        "Kalendarz Google, potwierdzenie e-mail, odwołanie i zmiana terminu.",
+        "Przypomnienia e-mail o wizytach.",
+        "Płatności za konsultacje oraz konta klientów.",
+        "Bez sklepu i bloga — można je dodać jako dodatki.",
       ],
       includes: [
+        "Zakres pakietu Moja wizytówka",
         "Rezerwacje online i reguły anulowania",
-        "Kalendarz terminów",
-        "Połączenie z Kalendarzem Google (opcjonalnie)",
-        "Automatyczne potwierdzenia i przypomnienia",
-        "Płatności online",
-        "Panel klienta z historią wizyt",
+        "Kalendarz terminów i Kalendarz Google",
+        "Potwierdzenia e-mail oraz przypomnienia",
+        "Płatności za konsultacje",
+        "Konta klientów z historią wizyt",
       ],
-      excludes: ["Prywatny czat w aplikacji", "Konsultacje wideo w panelu", "Natywna aplikacja mobilna"],
+      excludes: ["Sklep internetowy", "Blog", "Prywatny czat w aplikacji", "Konsultacje wideo w panelu"],
       cta: "Chcę gabinet online",
     },
     "moja-platforma": {
@@ -506,20 +571,20 @@ const plCopy: OfferCopy = {
       priceCaption: sharedPriceCaptionPl,
       idealFor: "Specjaliści potrzebujący kompleksowego rozwiązania dopasowanego do własnego modelu działalności.",
       cardBenefits: [
+        "Wszystko z pakietu Mój gabinet online.",
         "Prywatna komunikacja z klientami.",
         "Konsultacje wideo i audio.",
         "Sprzedaż pakietów konsultacji.",
-        "Zarządzanie klientami i usługami.",
-        "Obsługa płatności, zwrotów i reklamacji.",
+        "Obsługa płatności, zwrotów i reklamacji dla pakietów.",
         "Indywidualnie dopasowane funkcje aplikacji.",
       ],
       includes: [
+        "Zakres pakietu Mój gabinet online",
         "Panel klienta z komunikacją",
-        "Konsultacje wideo/audio (integracja zewnętrzna)",
+        "Konsultacje wideo i audio (integracja zewnętrzna)",
         "Pakiety wielokrotnych wizyt",
-        "Rezerwacje, płatności i konta klientów",
-        "Rozbudowane samodzielne zarządzanie",
         "Obsługa zwrotów i reklamacji (wg uzgodnionego zakresu)",
+        "Funkcje na zamówienie",
       ],
       excludes: ["Wielopersonowa platforma white-label", "Natywne aplikacje iOS / Android"],
       cta: "Chcę własną platformę",
@@ -552,22 +617,22 @@ const plCopy: OfferCopy = {
       name: "Profesjonalna strona",
       benefit: "Wyróżnij się na tle konkurencji.",
       priceCaption: sharedPriceCaptionPl,
-      idealFor: "Restauracje, pensjonaty, salony i rozwijające się firmy.",
+      idealFor: "Firmy, które potrzebują pełnej prezentacji i jeszcze nie potrzebują rezerwacji online.",
       cardBenefits: [
+        "Wszystko z pakietu Wizytówka.",
         "Osobne podstrony dla usług, menu lub pokoi.",
         "Profesjonalna galeria zdjęć.",
         "Opinie klientów i prezentacja atutów firmy.",
         "Optymalizacja lokalnej widoczności w Google.",
         "Samodzielna edycja treści.",
-        "Kompletna prezentacja firmy w internecie.",
       ],
       includes: [
+        "Zakres pakietu Wizytówka",
         "Wielostronicowa strona (menu, pokoje, usługi)",
         "Galeria zdjęć",
         "Opinie klientów i media społecznościowe",
         "Lokalna widoczność w Google",
         "Samodzielne zarządzanie treściami",
-        "Formularz kontaktowy i mapa",
       ],
       excludes: ["Rezerwacje online z kalendarzem", "Płatności online", "Zarządzanie stolikami/pokojami w czasie rzeczywistym"],
       cta: "Chcę wyróżnić firmę",
@@ -579,46 +644,46 @@ const plCopy: OfferCopy = {
       priceCaption: sharedPriceCaptionPl,
       idealFor: "Restauracje, pensjonaty, salony i firmy przyjmujące rezerwacje.",
       cardBenefits: [
+        "Wszystko z pakietu Profesjonalna strona.",
         "Rezerwacje online dostępne przez całą dobę.",
         "Kalendarz dostępnych terminów.",
-        "Automatyczne potwierdzenia rezerwacji.",
-        "Wygodne zarządzanie rezerwacjami.",
-        "Możliwość połączenia z Kalendarzem Google.",
-        "Profesjonalna strona internetowa.",
+        "Automatyczne potwierdzenia e-mail.",
+        "Odwoływanie i zmiana terminów.",
+        "Połączenie z Kalendarzem Google.",
       ],
       includes: [
-        "Formularz lub system rezerwacji (wg uzgodnionego zakresu)",
+        "Zakres pakietu Profesjonalna strona",
+        "System rezerwacji 24/7",
         "Kalendarz dostępności",
-        "Automatyczne potwierdzenia e-mail / SMS",
-        "Panel do obsługi zapytań",
-        "Połączenie z Kalendarzem Google (opcjonalnie)",
-        "Profesjonalna strona z ofertą firmy",
+        "Potwierdzenia e-mail",
+        "Odwołanie i zmiana terminu",
+        "Kalendarz Google",
       ],
-      excludes: ["Sklep z koszykiem", "Płatności zaliczkowe online", "Integracja z portalami rezerwacji (OTA)"],
+      excludes: ["Płatności online", "Konta klientów", "Przypomnienia e-mail", "Newsletter i statystyki"],
       cta: "Chcę rezerwacje online",
     },
     "biznes-online": {
       name: "Biznes online",
       benefit: "Sprzedawaj online i docieraj do nowych klientów.",
       priceCaption: sharedPriceCaptionPl,
-      idealFor: "Rozwijające się firmy potrzebujące sprzedaży online, płatności lub zaawansowanej automatyzacji.",
+      idealFor: "Rozwijające się firmy potrzebujące płatności, zamówień lub zaliczek oraz dodatkowej automatyzacji.",
       cardBenefits: [
+        "Wszystko z pakietu Rezerwacje online.",
         "Zamówienia online lub pobieranie zaliczek.",
         "Wygodne płatności internetowe.",
         "Strona dostępna w dwóch językach.",
         "Newsletter i strony promocyjne.",
         "Statystyki odwiedzin i sprzedaży.",
-        "Funkcje dopasowane do potrzeb Twojej firmy.",
       ],
       includes: [
+        "Zakres pakietu Rezerwacje online",
         "Zamówienia online lub płatności zaliczkowe",
         "Płatności internetowe",
-        "Wersje językowe strony",
+        "Jeden dodatkowy język",
         "Newsletter i promocje",
         "Statystyki działań klientów",
-        "Rezerwacje i profesjonalna strona (wg zakresu)",
       ],
-      excludes: ["Natywne aplikacje mobilne", "Pełna integracja z systemem hotelowym / kasowym"],
+      excludes: ["Pełny katalog sklepu (można dodać)", "Natywne aplikacje mobilne", "Pełna integracja z systemem hotelowym / kasowym"],
       cta: "Chcę rozwijać biznes",
     },
   },
@@ -626,27 +691,35 @@ const plCopy: OfferCopy = {
     bookings: {
       label: "Rezerwacje online",
       description:
-        "Klienci rezerwują terminy sami, bez telefonów i wiadomości. W zakresie: kalendarz, formularz, zarządzanie rezerwacjami i podstawowe potwierdzenie e-mail.",
+        "Kalendarz, samodzielne rezerwacje 24/7, potwierdzenie e-mail, odwołanie i zmiana terminu oraz Kalendarz Google.",
     },
     payments: {
       label: "Płatności online",
       description:
-        "Wygodne opłacanie usług i zamówień przez internet. Opłaty transakcyjne operatora płatności są poza zakresem.",
+        "Płatności za usługi, konsultacje i zaliczki. Opłaty transakcyjne operatora są poza zakresem.",
+      shopContextNote:
+        "Checkout produktów jest już w sklepie. Ten dodatek obejmuje płatności za usługi i konsultacje.",
     },
     shop: {
       label: "Sklep internetowy",
       description:
-        "Sprzedawaj produkty lub usługi bez ręcznej obsługi każdego zamówienia. Podstawowe płatności online są w ramach sklepu.",
+        "Katalog, dostawa cyfrowa, samodzielna sprzedaż produktów i checkout produktów.",
+      ordersIncludedNote: "Część zamówień i zaliczek jest już w projekcie.",
+      ordersAlreadyAddedNote: "Część zamówień i zaliczek jest już w projekcie.",
+    },
+    orders: {
+      label: "Zamówienia i zaliczki",
+      description: "Zamówienia lub zaliczki bez katalogu produktów.",
     },
     languages: {
       label: "Dodatkowe języki",
       description:
-        "Dotarcie do klientów mówiących innym językiem. Tłumaczenia dostarczasz Ty, chyba że ustalimy inaczej. Cena za każdy dodatkowy język.",
+        "Język podstawowy jest w pakiecie prezentacji. Cena za każdy dodatkowy język poza zakresem pakietu. Tłumaczenia dostarczasz Ty, chyba że ustalimy inaczej.",
     },
     video: {
-      label: "Konsultacje wideo",
+      label: "Konsultacje wideo i audio",
       description:
-        "Spotkania online w ramach Twojej strony lub aplikacji. Integracja z zewnętrznym dostawcą wideo — bez własnej infrastruktury.",
+        "Konsultacje wideo i audio w ramach Twojej strony lub aplikacji. Integracja z zewnętrznym dostawcą — bez własnej infrastruktury i bez osobnej ceny za audio.",
     },
     chat: {
       label: "Czat z klientami",
@@ -670,7 +743,7 @@ const plCopy: OfferCopy = {
     notifications: {
       label: "Automatyczne powiadomienia",
       description:
-        "Potwierdzenia i przypomnienia e-mail / SMS dla wybranych działań. Podstawowe potwierdzenie rezerwacji e-mail jest już w module rezerwacji — ten dodatek obejmuje szersze scenariusze. Koszty SMS osobno.",
+        "Przypomnienia e-mail i dodatkowe wiadomości (zmiana, anulowanie). Opłaty operatora SMS są poza zakresem.",
     },
     analytics: {
       label: "Statystyki i raporty",
@@ -679,7 +752,16 @@ const plCopy: OfferCopy = {
     integrations: {
       label: "Indywidualne integracje",
       description:
-        "Połączenie z kalendarzem, CRM lub innymi narzędziami. Prostsze integracje od tej ceny — bardziej złożone wyceniam indywidualnie.",
+        "CRM, operatorzy płatności lub kalendarze inne niż Kalendarz Google. Kalendarz Google należy wyłącznie do rezerwacji.",
+    },
+    visitPackages: {
+      label: "Pakiety wizyt",
+      description:
+        "Sprzedaż pakietów sesji, w tym obsługa zwrotów i reklamacji dla tych zakupów.",
+    },
+    customFeatures: {
+      label: "Funkcje na zamówienie",
+      description: "Dedykowane funkcje dopasowane do Twojego modelu pracy — wyceniane indywidualnie w podanym zakresie.",
     },
   },
   collaborationBenefits: [
@@ -733,23 +815,23 @@ const plCopy: OfferCopy = {
   },
   processSteps: [
     {
-      title: "01 — Rozmawiamy o Twoim biznesie",
+      title: "Rozmawiamy o Twoim biznesie",
       body: "Poznaję Twoje potrzeby, cele i sposób działania. Wspólnie ustalamy, jakie rozwiązanie będzie odpowiednie.",
     },
     {
-      title: "02 — Ustalamy zakres i cenę",
+      title: "Ustalamy zakres i cenę",
       body: "Otrzymujesz szczegółowy zakres projektu, konkretną cenę oraz przewidywany termin realizacji.",
     },
     {
-      title: "03 — Projektuję i tworzę",
+      title: "Projektuję i tworzę",
       body: "Projektuję i tworzę Twoją stronę lub aplikację, konsultując z Tobą najważniejsze decyzje.",
     },
     {
-      title: "04 — Sprawdzasz i akceptujesz",
+      title: "Sprawdzasz i akceptujesz",
       body: "Przeglądasz gotowe rozwiązanie, zgłaszasz uwagi i zatwierdzasz przed uruchomieniem.",
     },
     {
-      title: "05 — Uruchamiamy",
+      title: "Uruchamiamy",
       body: "Publikuję projekt, pokazuję jak z niego korzystać i przekazuję niezbędne materiały.",
     },
   ],
@@ -907,9 +989,6 @@ const plCopy: OfferCopy = {
   showcaseProjectIds: ["hekomimoto", "dieta-na-codzien", "hotel-worker"],
 };
 
-const sharedPriceCaptionEn = "One-time project cost · net";
-const sharedPriceCaptionDe = "Einmalige Projektkosten · netto";
-
 const enCopy: OfferCopy = {
   ...plCopy,
   eyebrow: "Collaboration offer",
@@ -933,7 +1012,7 @@ const enCopy: OfferCopy = {
   modulesSubtitle:
     "Every business works differently. You don't have to pay for features you don't need. We can adapt a package or build something custom.",
   modulesAddonsNote:
-    "Add-on prices are starting net prices (“from”). Final scope and quote are agreed before we start.",
+    "Add-on prices are full net ranges (min–max). The project estimate adds the full range of each selected add-on — not only the minimum.",
   modulesSelectedSummary: (labels) =>
     labels.length > 0
       ? `Selected extra features: ${labels.join(", ")}`
@@ -944,20 +1023,47 @@ const enCopy: OfferCopy = {
   selectedPackageCta: "Selected package",
   selectedPackageBadge: "Selected",
   customProject: {
-    title: "Custom project",
+    title: "Tailored project",
     description:
-      "Need something beyond the ready-made packages? We'll scope it together and prepare a dedicated quote.",
-    priceLabel: "Custom quote",
-    cta: "Choose custom project",
-    selectedCta: "Custom project selected",
+      "You build the scope from scratch. The price is the landing base plus add-ons, with no package discount.",
+    priceLabel: "1 200 – 1 800 zł",
+    cta: "Choose tailored project",
+    selectedCta: "Tailored project selected",
+    configuratorIntro:
+      "You build the scope from scratch. The price is the landing base plus add-ons, with no package discount.",
+    landingName: "Landing page",
+    landingPriceCaption: "Base · net",
+    landingIncludes: [
+      "One screen",
+      "One offer",
+      "One contact form",
+      "Works on mobile",
+      "Basic Google visibility",
+    ],
+    landingExcludes: [
+      "Map",
+      "Opening hours",
+      "FAQ",
+      "Subpages",
+      "Gallery",
+      "Self-serve content editing",
+    ],
+    landingLockedLabel: "Project base",
+    cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
+      `This scope is cheaper as ${packageName}: ${packagePathLabel}. You save ${savingLabel}. The package also includes a fuller site than a landing.`,
   },
   moduleState: {
     available: "Add to project",
     selected: "Selected",
     included: "In package",
     bundled: "Included",
+    blocked: "Unavailable",
   },
-  moduleBundledBy: (sourceLabel) => `Included with: ${sourceLabel}`,
+  moduleBundledBy: (sourceLabel) =>
+    sourceLabel.toLowerCase().includes("shop")
+      ? "Included with the shop"
+      : `Included with: ${sourceLabel}`,
+  moduleRequiresBookings: "Available together with online bookings.",
   moduleFromPriceLabel: (priceLabel) => priceLabel,
   moduleLanguageQtyLabel: (count) => (count === 1 ? "1 language" : `${count} languages`),
   moduleLanguageDecrease: "Decrease languages",
@@ -973,11 +1079,11 @@ const enCopy: OfferCopy = {
     basePriceLabel: "Package price (net)",
     customPriceLabel: "Custom quote",
     extrasLabel: "Selected extra features",
-    extrasDisclaimer: "Add-on prices are starting prices. Final quote depends on scope.",
+    extrasDisclaimer: "Add-on prices are full net ranges. Final quote depends on scope.",
     estimateLabel: "Estimated project cost",
     estimateCustomNote:
-      "For a custom project I’ll prepare a dedicated quote. Add-ons below are starting prices only.",
-    estimateHint: "Estimate = package price range + starting prices of selected extras (net).",
+      "For a custom project I’ll prepare a dedicated quote. Add-ons below are indicative net ranges.",
+    estimateHint: "Estimate = package price range + full ranges of selected extras (net).",
     removeExtra: "Remove",
     primaryCta: "Let's design your solution",
     changePackageCta: "Change package",
@@ -985,8 +1091,10 @@ const enCopy: OfferCopy = {
     noPackage: "No package selected",
   },
   stickyBar: {
+    totalLabel: "Total with add-ons",
     enquireCta: "Continue to enquiry",
     extras: (count) => (count === 1 ? "1 extra" : `${count} extras`),
+    noExtras: "no add-ons",
   },
   enquiry: {
     title: "Project enquiry",
@@ -1027,7 +1135,7 @@ const enCopy: OfferCopy = {
     configPackage: "Package",
     configExtras: "Add-ons",
     configNoExtras: "No add-ons",
-    customProjectLabel: "Custom project",
+    customProjectLabel: "Tailored project",
     indicativePriceNote: "Indicative (net)",
   },
   comparisonTitle: "Compare packages",
@@ -1035,9 +1143,9 @@ const enCopy: OfferCopy = {
   comparisonToggleHide: "Collapse comparison table",
   comparisonFeatureLabels: comparisonFeatureLabelsEn,
   comparisonValueLabels: {
-    included: "In standard scope",
-    optional: "Optional",
-    custom: "Custom quote",
+    included: "Included",
+    excluded: "Not in package",
+    addon: "add-on",
   },
   categorySwitcherAria: "Offer categories",
   categories: {
@@ -1122,18 +1230,75 @@ const enCopy: OfferCopy = {
     },
   },
   modules: {
-    bookings: { label: "Online bookings", description: "Clients book slots themselves — fewer calls and messages." },
-    payments: { label: "Online payments", description: "Easy payment for services and orders on the web." },
-    shop: { label: "Online shop", description: "Sell products without handling every order manually." },
-    languages: { label: "Extra languages", description: "Reach customers in another language." },
-    video: { label: "Video consultations", description: "Online meetings within your site or app." },
-    chat: { label: "Client chat", description: "Direct messaging in the client area." },
-    newsletter: { label: "Newsletter", description: "Stay in touch and promote offers." },
-    blog: { label: "Blog & articles", description: "Build trust with helpful content." },
-    accounts: { label: "Client accounts", description: "History of visits and purchases in one place." },
-    notifications: { label: "Automated notifications", description: "Confirmations and reminders by email / SMS." },
-    analytics: { label: "Stats & reports", description: "See what brings clients and what works." },
-    integrations: { label: "Custom integrations", description: "Connect calendar, CRM, or other tools." },
+    bookings: {
+      label: "Online bookings",
+      description:
+        "Calendar, 24/7 self-booking, email confirmation, cancel/reschedule, and Google Calendar.",
+    },
+    payments: {
+      label: "Online payments",
+      description: "Payments for services, consultations, and deposits. Provider fees are outside the price.",
+      shopContextNote:
+        "Product checkout is already in the shop. This add-on is for services and consultations.",
+    },
+    shop: {
+      label: "Online shop",
+      description: "Catalog, digital delivery, self-serve products, and product checkout.",
+      ordersIncludedNote: "The order/deposit part is already in the project.",
+      ordersAlreadyAddedNote: "The order/deposit part is already in the project.",
+    },
+    orders: {
+      label: "Orders & deposits",
+      description: "Orders or deposits without a product catalog.",
+    },
+    languages: {
+      label: "Extra languages",
+      description:
+        "The base language is included in the presentation tier. Price is per extra language beyond the package. You provide translations unless we agree otherwise.",
+    },
+    video: {
+      label: "Video and audio consultations",
+      description:
+        "Video and audio consultations within your site or app via an external provider — no separate audio price.",
+    },
+    chat: {
+      label: "Client chat",
+      description: "Direct messaging in the client area.",
+    },
+    newsletter: {
+      label: "Newsletter",
+      description: "Stay in touch and promote offers.",
+    },
+    blog: {
+      label: "Blog & articles",
+      description: "Build trust with helpful content.",
+    },
+    accounts: {
+      label: "Client accounts",
+      description: "History of visits and purchases in one place.",
+    },
+    notifications: {
+      label: "Automated notifications",
+      description:
+        "Email reminders and extra messages (change, cancellation). SMS operator fees are outside the price.",
+    },
+    analytics: {
+      label: "Stats & reports",
+      description: "See what brings clients and what works.",
+    },
+    integrations: {
+      label: "Custom integrations",
+      description:
+        "CRM, payment providers, or calendars other than Google Calendar. Google Calendar belongs to bookings only.",
+    },
+    visitPackages: {
+      label: "Visit packages",
+      description: "Selling bundles of sessions, including refunds and complaints for those purchases.",
+    },
+    customFeatures: {
+      label: "Custom features",
+      description: "Bespoke features for your workflow — quoted within the listed range.",
+    },
   },
   collaborationBenefits: [
     { title: "Custom project", body: "Shaped around your brand, business, and clients." },
@@ -1144,11 +1309,11 @@ const enCopy: OfferCopy = {
     { title: "Room to grow", body: "Your site can evolve with your business." },
   ],
   processSteps: [
-    { title: "01 — We talk about your business", body: "I learn your goals and how you work. We pick the right solution together." },
-    { title: "02 — We agree scope and price", body: "You get a clear scope, fixed quote, and expected timeline." },
-    { title: "03 — I design and build", body: "I create your site or app and consult you on key decisions." },
-    { title: "04 — You review and approve", body: "You check the result, share feedback, and approve before go-live." },
-    { title: "05 — We launch", body: "I publish the project and show you how to use it." },
+    { title: "We talk about your business", body: "I learn your goals and how you work. We pick the right solution together." },
+    { title: "We agree scope and price", body: "You get a clear scope, fixed quote, and expected timeline." },
+    { title: "I design and build", body: "I create your site or app and consult you on key decisions." },
+    { title: "You review and approve", body: "You check the result, share feedback, and approve before go-live." },
+    { title: "We launch", body: "I publish the project and show you how to use it." },
   ],
   processSupport: "You don't need a spec or tech knowledge — just tell me about your business and needs.",
   roi: {
@@ -1242,24 +1407,53 @@ const deCopy: OfferCopy = {
   selectedPackageCta: "Gewähltes Paket",
   selectedPackageBadge: "Gewählt",
   customProject: {
-    title: "Individuelles Projekt",
+    title: "Projekt nach Maß",
     description:
-      "Benötigen Sie mehr als die Standardpakete? Wir klären den Umfang gemeinsam und erstellen ein Angebot.",
-    priceLabel: "Individuelle Anfrage",
-    cta: "Individuelles Projekt wählen",
-    selectedCta: "Individuelles Projekt gewählt",
+      "Sie stellen den Umfang von Grund auf zusammen. Der Preis ist Basis plus Zusätze — ohne Paketrabatt.",
+    priceLabel: "1 200 – 1 800 zł",
+    cta: "Projekt nach Maß wählen",
+    selectedCta: "Projekt nach Maß gewählt",
+    configuratorIntro:
+      "Sie stellen den Umfang von Grund auf zusammen. Der Preis ist Basis plus Zusätze — ohne Paketrabatt.",
+    landingName: "Landingpage",
+    landingPriceCaption: "Basis · netto",
+    landingIncludes: [
+      "Ein Screen",
+      "Ein Angebot",
+      "Ein Kontaktformular",
+      "Mobilfähig",
+      "Grundsichtbarkeit in Google",
+    ],
+    landingExcludes: [
+      "Karte",
+      "Öffnungszeiten",
+      "FAQ",
+      "Unterseiten",
+      "Galerie",
+      "Inhalte selbst bearbeiten",
+    ],
+    landingLockedLabel: "Projektbasis",
+    cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
+      `Dieser Umfang ist günstiger als ${packageName}: ${packagePathLabel}. Ersparnis ${savingLabel}. Das Paket enthält auch eine vollständigere Website als eine Landingpage.`,
   },
   moduleState: {
     available: "Zum Projekt hinzufügen",
     selected: "Ausgewählt",
     included: "Im Paket",
     bundled: "Enthalten",
+    blocked: "Nicht verfügbar",
   },
-  moduleBundledBy: (sourceLabel) => `Im Rahmen von: ${sourceLabel}`,
+  moduleBundledBy: (sourceLabel) =>
+    sourceLabel.toLowerCase().includes("shop") || sourceLabel.toLowerCase().includes("onlineshop")
+      ? "Im Shop enthalten"
+      : `Im Rahmen von: ${sourceLabel}`,
+  moduleRequiresBookings: "Verfügbar zusammen mit Online-Buchungen.",
   moduleFromPriceLabel: (priceLabel) => priceLabel,
   moduleLanguageQtyLabel: (count) => (count === 1 ? "1 Sprache" : `${count} Sprachen`),
   moduleLanguageDecrease: "Sprachen verringern",
   moduleLanguageIncrease: "Sprachen erhöhen",
+  modulesAddonsNote:
+    "Zusatzpreise sind volle Netto-Spannen (min–max). Die Projektschätzung addiert die volle Spanne jedes Zusatzes — nicht nur das Minimum.",
   modulesSelectedSummary: (labels) =>
     labels.length > 0
       ? `Gewählte Zusatzfunktionen: ${labels.join(", ")}`
@@ -1275,11 +1469,11 @@ const deCopy: OfferCopy = {
     basePriceLabel: "Paketpreis (netto)",
     customPriceLabel: "Individuelle Anfrage",
     extrasLabel: "Gewählte Zusatzfunktionen",
-    extrasDisclaimer: "Zusatzpreise sind Startpreise. Das Endangebot hängt vom Umfang ab.",
+    extrasDisclaimer: "Zusatzpreise sind volle Netto-Spannen. Das Endangebot hängt vom Umfang ab.",
     estimateLabel: "Geschätzte Projektkosten",
     estimateCustomNote:
-      "Für ein individuelles Projekt erstelle ich ein separates Angebot. Zusatzmodule unten sind Startpreise.",
-    estimateHint: "Schätzung = Paketpreis-Spanne + Startpreise der gewählten Zusätze (netto).",
+      "Für ein individuelles Projekt erstelle ich ein separates Angebot. Zusatzmodule unten sind Netto-Spannen.",
+    estimateHint: "Schätzung = Paketpreis-Spanne + volle Spannen der gewählten Zusätze (netto).",
     removeExtra: "Entfernen",
     primaryCta: "Lösung für Ihr Unternehmen gestalten",
     changePackageCta: "Paket ändern",
@@ -1287,8 +1481,10 @@ const deCopy: OfferCopy = {
     noPackage: "Kein Paket gewählt",
   },
   stickyBar: {
+    totalLabel: "Gesamt mit Zusätzen",
     enquireCta: "Zur Anfrage",
     extras: (count) => (count === 1 ? "1 Zusatz" : `${count} Zusätze`),
+    noExtras: "ohne Zusätze",
   },
   enquiry: {
     ...enCopy.enquiry,
@@ -1330,7 +1526,7 @@ const deCopy: OfferCopy = {
     configPackage: "Paket",
     configExtras: "Zusätze",
     configNoExtras: "Keine Zusätze",
-    customProjectLabel: "Individuelles Projekt",
+    customProjectLabel: "Projekt nach Maß",
     indicativePriceNote: "Richtwert (netto)",
   },
   eyebrow: "Zusammenarbeitsangebot",
@@ -1362,9 +1558,9 @@ const deCopy: OfferCopy = {
   },
   comparisonFeatureLabels: comparisonFeatureLabelsDe,
   comparisonValueLabels: {
-    included: "Im Standardumfang",
-    optional: "Optional",
-    custom: "Individuelle Anfrage",
+    included: "Enthalten",
+    excluded: "Nicht im Paket",
+    addon: "Zusatz",
   },
   packages: {
     ...enCopy.packages,

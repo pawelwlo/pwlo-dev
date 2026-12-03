@@ -26,12 +26,15 @@ export type ProjectTechTagId =
   | "job-listings"
   | "geolocation";
 
+export type ProjectGroup = "selected" | "tools";
+
 export type Project = {
   id: string;
   title: string;
   domain: string;
   previewUrl: string;
   screenshotSrc: string;
+  group: ProjectGroup;
   description: string;
   tech: ProjectTechTagId[];
   performanceBadge: string;
@@ -58,26 +61,29 @@ export const desktopIcons: DesktopIconItem[] = [
 
 export const projects: Project[] = [
   {
-    id: "hotel-worker",
-    title: "Hotel Worker",
-    domain: "hotelworker.app",
-    previewUrl: "https://hotelworker.app",
-    screenshotSrc: "/hotelworker.webp",
+    id: "dieta-na-codzien",
+    title: "Dieta Na Co Dzień",
+    domain: "dietanacodzien.pl",
+    previewUrl: "https://dietanacodzien.pl",
+    screenshotSrc: "/dietanacodzien.png",
+    group: "selected",
     description:
-      "Hotel operations management system. Streamlines staff scheduling, leave requests, and real-time team task coordination.",
-    tech: ["admin-panel", "team-management", "live-demo"],
+      "Strona dla dietetyka: oferta, blog i rezerwacja wizyt w jednym miejscu.",
+    tech: ["online-booking", "brand-site", "seo-friendly"],
     performanceBadge: "Live preview",
-    screenshotLabel: "App flow / Interface / Production domain",
-    screenshotDetails: ["SaaS", "Hospitality", "Web App"],
+    screenshotLabel: "Live domain / Landing / Content flow",
+    screenshotDetails: ["Dietetyk", "rezerwacje", "blog"],
     caseStudy: {
-      before: "Project background available on request",
-      after: "Live application preview available now",
-      seo: ["Live domain ready for review", "Case study notes can be extended", "Portfolio entry supports direct preview"],
-      codeSnippet: `export function openPreview(url: string) {
-  window.open(url, "_blank", "noopener,noreferrer");
+      before: "Original project details available on request",
+      after: "Live production preview available now",
+      seo: ["Live domain ready for review", "Case study details can be expanded", "SEO notes can be added per project"],
+      codeSnippet: `export function preloadCriticalAssets() {
+  document
+    .querySelectorAll('img[data-priority="true"]')
+    .forEach((image) => image.setAttribute("fetchpriority", "high"));
 }`,
       deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-      testimonial: "Live preview available at hotelworker.app.",
+      testimonial: "Live preview available at dietanacodzien.pl.",
     },
   },
   {
@@ -85,13 +91,14 @@ export const projects: Project[] = [
     title: "Hekomimoto",
     domain: "hekomimoto.com",
     previewUrl: "https://hekomimoto.com",
-    screenshotSrc: "/hekomimoto.webp",
+    screenshotSrc: "/hekomimoto.png",
+    group: "selected",
     description:
-      "Local service brand site for a Poznań PDR dent-repair workshop. Clear offer pages, photo quote flow, and conversion-focused contact paths.",
+      "Strona warsztatu PDR w Poznaniu: oferta, wycena ze zdjęć i prosty kontakt.",
     tech: ["brand-site", "seo-friendly", "rwd"],
     performanceBadge: "Live preview",
     screenshotLabel: "Brand experience / Pages / Production domain",
-    screenshotDetails: ["Local business", "Services", "UI/UX"],
+    screenshotDetails: ["Warsztat", "strona lokalna"],
     caseStudy: {
       before: "Project background available on request",
       after: "Live site preview available now",
@@ -105,17 +112,42 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "hotel-worker",
+    title: "Hotel Worker",
+    domain: "hotelworker.app",
+    previewUrl: "https://hotelworker.app",
+    screenshotSrc: "/hotelworker.png",
+    group: "tools",
+    description:
+      "Narzędzie dla zespołu hotelu: grafiki, urlopy i zadania. To nie jest strona dla gości.",
+    tech: ["admin-panel", "team-management", "live-demo"],
+    performanceBadge: "Live preview",
+    screenshotLabel: "App flow / Interface / Production domain",
+    screenshotDetails: ["Hotel", "narzędzie dla zespołu"],
+    caseStudy: {
+      before: "Project background available on request",
+      after: "Live application preview available now",
+      seo: ["Live domain ready for review", "Case study notes can be extended", "Portfolio entry supports direct preview"],
+      codeSnippet: `export function openPreview(url: string) {
+  window.open(url, "_blank", "noopener,noreferrer");
+}`,
+      deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
+      testimonial: "Live preview available at hotelworker.app.",
+    },
+  },
+  {
     id: "task-tracker",
     title: "Task Tracker",
     domain: "tasktracker.pl",
     previewUrl: "https://tasktracker.pl",
-    screenshotSrc: "/tasktracker.webp",
+    screenshotSrc: "/tasktracker.png",
+    group: "tools",
     description:
-      "Project management tool for teams. Centralizes plans, deadlines, and communication to make assigning work and tracking progress easier.",
+      "Tablica zadań dla zespołu: plany, terminy i podział pracy w jednym miejscu.",
     tech: ["kanban-tasks", "dashboard", "live-demo"],
     performanceBadge: "Live preview",
     screenshotLabel: "Dashboard / Workflow / Production domain",
-    screenshotDetails: ["SaaS", "Productivity", "Web App"],
+    screenshotDetails: ["Zespół", "zadania"],
     caseStudy: {
       before: "Project background available on request",
       after: "Live site preview available now",
@@ -133,28 +165,30 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "dieta-na-codzien",
-    title: "Dieta Na Co Dzień",
-    domain: "dietanacodzien.pl",
-    previewUrl: "https://dietanacodzien.pl",
-    screenshotSrc: "/dietanacodzien.webp",
+    id: "instant-jobs",
+    title: "Instant Jobs",
+    domain: "instant-jobs.com",
+    previewUrl: "https://instant-jobs.com",
+    screenshotSrc: "/instantjobs.png",
+    group: "tools",
     description:
-      "Clear brand and offer site for a dietitian, integrated with a client panel, educational blog, and online consultation booking.",
-    tech: ["online-booking", "brand-site", "seo-friendly"],
+      "Lokalna giełda zleceń: ogłoszenia i mapa łączą zleceniodawców z wykonawcami.",
+    tech: ["marketplace", "job-listings", "geolocation"],
     performanceBadge: "Live preview",
-    screenshotLabel: "Live domain / Landing / Content flow",
-    screenshotDetails: ["Landing Page", "Health", "Services"],
+    screenshotLabel: "Landing / Jobs / Conversion path",
+    screenshotDetails: ["Zlecenia", "mapa"],
     caseStudy: {
-      before: "Original project details available on request",
-      after: "Live production preview available now",
-      seo: ["Live domain ready for review", "Case study details can be expanded", "SEO notes can be added per project"],
-      codeSnippet: `export function preloadCriticalAssets() {
-  document
-    .querySelectorAll('img[data-priority="true"]')
-    .forEach((image) => image.setAttribute("fetchpriority", "high"));
-}`,
+      before: "Project background available on request",
+      after: "Live site preview available now",
+      seo: ["Live domain ready for review", "Case study notes can be extended", "Direct preview improves portfolio flow"],
+      codeSnippet: `export const imageSizes = "(min-width: 1024px) 640px, 100vw";
+
+export const imageStyle = {
+  aspectRatio: "16 / 10",
+  objectFit: "cover" as const,
+};`,
       deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-      testimonial: "Live preview available at dietanacodzien.pl.",
+      testimonial: "Live preview available at instant-jobs.com.",
     },
   },
   {
@@ -162,13 +196,14 @@ export const projects: Project[] = [
     title: "Magic Colouring Book",
     domain: "magiccolouringbook.app",
     previewUrl: "https://magiccolouringbook.app",
-    screenshotSrc: "/magicbook.webp",
+    screenshotSrc: "/magicbook.png",
+    group: "tools",
     description:
-      "Interactive AI-powered coloring page generator. Create unique templates from text or voice, paint in the browser, and export to print (PDF).",
+      "Aplikacja do kolorowanek: szablon powstaje z tekstu lub głosu, a wynik można zapisać jako PDF.",
     tech: ["ai-integration", "html5-canvas", "pdf-generation"],
     performanceBadge: "Live preview",
     screenshotLabel: "App preview / Flow / Interface",
-    screenshotDetails: ["AI App", "Education", "Entertainment"],
+    screenshotDetails: ["Kolorowanki", "PDF"],
     caseStudy: {
       before: "Project background available on request",
       after: "Live application preview available now",
@@ -183,32 +218,6 @@ export const projects: Project[] = [
 });`,
       deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
       testimonial: "Live preview available at magiccolouringbook.app.",
-    },
-  },
-  {
-    id: "instant-jobs",
-    title: "Instant Jobs",
-    domain: "instant-jobs.com",
-    previewUrl: "https://instant-jobs.com",
-    screenshotSrc: "/instantjobs.webp",
-    description:
-      "Local marketplace connecting clients with gig workers in real time. Simple interface for posting jobs and applying.",
-    tech: ["marketplace", "job-listings", "geolocation"],
-    performanceBadge: "Live preview",
-    screenshotLabel: "Landing / Jobs / Conversion path",
-    screenshotDetails: ["Marketplace", "Recruitment", "Web App"],
-    caseStudy: {
-      before: "Project background available on request",
-      after: "Live site preview available now",
-      seo: ["Live domain ready for review", "Case study notes can be extended", "Direct preview improves portfolio flow"],
-      codeSnippet: `export const imageSizes = "(min-width: 1024px) 640px, 100vw";
-
-export const imageStyle = {
-  aspectRatio: "16 / 10",
-  objectFit: "cover" as const,
-};`,
-      deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-      testimonial: "Live preview available at instant-jobs.com.",
     },
   },
 ];

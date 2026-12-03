@@ -48,15 +48,9 @@
 
 .os-shell .mobile-status-bar .os-topbar-left {
   min-height: 28px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.1);
-  font-family: var(--ios-status-font);
-  font-size: 0.78rem;
-  font-weight: var(--ios-status-weight);
-  color: rgba(255, 255, 255, var(--ios-status-opacity));
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .os-shell .mobile-status-bar .os-topbar-title {

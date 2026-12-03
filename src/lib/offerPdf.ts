@@ -192,8 +192,9 @@ function buildComparisonTable(copy: OfferCopy, categoryId: OfferCategoryId) {
       const cells = packages
         .map((pkg) => {
           const value = pkg.comparison[featureKey];
-          const label = copy.comparisonValueLabels[value];
-          return `<td>${escapeHtml(label)}</td>`;
+          const cell =
+            value === "included" ? "✓" : value === "addon" ? copy.comparisonValueLabels.addon : "—";
+          return `<td>${escapeHtml(cell)}</td>`;
         })
         .join("");
       return `<tr><th>${escapeHtml(copy.comparisonFeatureLabels[featureKey])}</th>${cells}</tr>`;
