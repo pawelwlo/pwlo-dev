@@ -119,7 +119,6 @@ type OfferExperienceProps = {
 };
 
 function PackageBadges({
-  pkgCopy,
   isSelected,
   selectedLabel,
 }: {
@@ -129,7 +128,6 @@ function PackageBadges({
 }) {
   return (
     <PackageBadgeStack>
-      {pkgCopy.badge ? <span className="offer-experience-badge">{pkgCopy.badge}</span> : null}
       {isSelected ? <span className="offer-experience-badge offer-selected-badge">{selectedLabel}</span> : null}
     </PackageBadgeStack>
   );
@@ -499,17 +497,12 @@ export function OfferExperience({
           </button>
         </div>
         {!isCustomTab ? (
-          <>
-            <div className="offer-experience-heading">
-              <h3>{category.title}</h3>
-              <button className="offers-pdf-button" type="button" onClick={handlePdf}>
-                <Download size={16} aria-hidden />
-                {copy.savePdf}
-              </button>
-            </div>
-            <p className="offer-experience-muted">{category.description}</p>
-            <p className="offer-experience-audience">{category.recommendation}</p>
-          </>
+          <div className="offer-experience-heading offer-experience-heading--pdf-only">
+            <button className="offers-pdf-button" type="button" onClick={handlePdf}>
+              <Download size={16} aria-hidden />
+              {copy.savePdf}
+            </button>
+          </div>
         ) : null}
       </header>
 
