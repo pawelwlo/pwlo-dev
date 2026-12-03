@@ -59,6 +59,10 @@
   gap: 10px 16px;
 }
 
+.offer-experience-heading--pdf-only {
+  justify-content: flex-end;
+}
+
 .offer-experience-heading h3 {
   margin: 0;
   font-size: 1.1rem;
