@@ -11,6 +11,8 @@ type LocaleOption = {
 type ProjectTranslation = {
   title: string;
   description: string;
+  labels: string;
+  linkLabel: string;
   performanceBadge: string;
   screenshotDetails: string[];
   caseStudy: {
@@ -117,6 +119,7 @@ export type Copy = {
   projects: {
     eyebrow: string;
     title: string;
+    toolsTitle: string;
     openProjectAction: string;
     openCaseStudy: string;
     caseStudy: string;
@@ -138,6 +141,16 @@ export type Copy = {
     clientsHeading: string;
     clients: string[];
     resumeAction: string;
+    /** OS About app only — client-facing rewrite. */
+    page: {
+      intro: string;
+      facts: Array<{ title: string; body: string }>;
+      processTitle: string;
+      processSteps: Array<{ title: string; body: string }>;
+      priceSplitTitle: string;
+      offersCta: string;
+      contactCta: string;
+    };
   };
   techStack: {
     eyebrow: string;
@@ -172,6 +185,17 @@ export type Copy = {
     sendingRequest: string;
     submitSuccess: string;
     submitError: string;
+  };
+  /** OS Wydajność / Performance app only — outcomes first, tools second. */
+  performancePage: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    outcomes: Array<{ title: string; proof: string }>;
+    howLabel: string;
+    howIntro: string;
+    tools: string[];
+    aiNote: string;
   };
   contact: {
     eyebrow: string;
@@ -221,66 +245,14 @@ export const localeOptions: LocaleOption[] = [
 
 const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = {
   en: {
-    "hotel-worker": {
-      title: "Hotel Worker",
-      description:
-        "Hotel operations management system. Streamlines staff scheduling, leave requests, and real-time team task coordination.",
-      performanceBadge: "Live preview",
-      screenshotDetails: ["SaaS", "Hospitality", "Web App"],
-      caseStudy: {
-        before: "Project background available on request",
-        after: "Live application preview available now",
-        seo: [
-          "Live domain ready for review",
-          "Case study notes can be extended",
-          "Portfolio entry supports direct preview",
-        ],
-        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at hotelworker.app.",
-      },
-    },
-    hekomimoto: {
-      title: "Hekomimoto",
-      description:
-        "Local service brand site for a Poznań PDR dent-repair workshop. Clear offer pages, photo quote flow, and conversion-focused contact paths.",
-      performanceBadge: "Live preview",
-      screenshotDetails: ["Local business", "Services", "UI/UX"],
-      caseStudy: {
-        before: "Project background available on request",
-        after: "Live site preview available now",
-        seo: [
-          "Live domain ready for review",
-          "Case study notes can be extended",
-          "Direct preview improves portfolio flow",
-        ],
-        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at hekomimoto.com.",
-      },
-    },
-    "task-tracker": {
-      title: "Task Tracker",
-      description:
-        "Project management tool for teams. Centralizes plans, deadlines, and communication to make assigning work and tracking progress easier.",
-      performanceBadge: "Live preview",
-      screenshotDetails: ["SaaS", "Productivity", "Web App"],
-      caseStudy: {
-        before: "Project background available on request",
-        after: "Live site preview available now",
-        seo: [
-          "Live domain ready for review",
-          "Case study notes can be extended",
-          "Portfolio entry supports direct preview",
-        ],
-        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at tasktracker.pl.",
-      },
-    },
     "dieta-na-codzien": {
       title: "Dieta Na Co Dzień",
       description:
-        "Clear brand and offer site for a dietitian, integrated with a client panel, educational blog, and online consultation booking.",
+        "A dietitian’s site: offer, blog, and appointment booking in one place.",
+      labels: "Dietitian · bookings · blog",
+      linkLabel: "View site",
       performanceBadge: "Live preview",
-      screenshotDetails: ["Landing Page", "Health", "Services"],
+      screenshotDetails: ["Dietitian", "bookings", "blog"],
       caseStudy: {
         before: "Original project details available on request",
         after: "Live production preview available now",
@@ -293,30 +265,74 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live preview available at dietanacodzien.pl.",
       },
     },
-    "magic-colouring-book": {
-      title: "Magic Colouring Book",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Interactive AI-powered coloring page generator. Create unique templates from text or voice, paint in the browser, and export to print (PDF).",
+        "A PDR workshop site in Poznań: services, photo-based quotes, and simple contact.",
+      labels: "Workshop · local site",
+      linkLabel: "View site",
       performanceBadge: "Live preview",
-      screenshotDetails: ["AI App", "Education", "Entertainment"],
+      screenshotDetails: ["Workshop", "local site"],
+      caseStudy: {
+        before: "Project background available on request",
+        after: "Live site preview available now",
+        seo: [
+          "Live domain ready for review",
+          "Case study notes can be extended",
+          "Direct preview improves portfolio flow",
+        ],
+        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
+        testimonial: "Live preview available at hekomimoto.com.",
+      },
+    },
+    "hotel-worker": {
+      title: "Hotel Worker",
+      description:
+        "A hotel-team tool for schedules, leave, and tasks. This is not a guest-facing website.",
+      labels: "Hotel · team tool",
+      linkLabel: "View app",
+      performanceBadge: "Live preview",
+      screenshotDetails: ["Hotel", "team tool"],
       caseStudy: {
         before: "Project background available on request",
         after: "Live application preview available now",
         seo: [
           "Live domain ready for review",
-          "Project notes can be customized",
+          "Case study notes can be extended",
           "Portfolio entry supports direct preview",
         ],
         deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at magiccolouringbook.app.",
+        testimonial: "Live preview available at hotelworker.app.",
+      },
+    },
+    "task-tracker": {
+      title: "Task Tracker",
+      description:
+        "A team task board: plans, deadlines, and work division in one place.",
+      labels: "Team · tasks",
+      linkLabel: "View app",
+      performanceBadge: "Live preview",
+      screenshotDetails: ["Team", "tasks"],
+      caseStudy: {
+        before: "Project background available on request",
+        after: "Live site preview available now",
+        seo: [
+          "Live domain ready for review",
+          "Case study notes can be extended",
+          "Portfolio entry supports direct preview",
+        ],
+        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
+        testimonial: "Live preview available at tasktracker.pl.",
       },
     },
     "instant-jobs": {
       title: "Instant Jobs",
       description:
-        "Local marketplace connecting clients with gig workers in real time. Simple interface for posting jobs and applying.",
+        "A local job board: listings and a map connect clients with workers.",
+      labels: "Jobs · map",
+      linkLabel: "View app",
       performanceBadge: "Live preview",
-      screenshotDetails: ["Marketplace", "Recruitment", "Web App"],
+      screenshotDetails: ["Jobs", "map"],
       caseStudy: {
         before: "Project background available on request",
         after: "Live site preview available now",
@@ -329,68 +345,36 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live preview available at instant-jobs.com.",
       },
     },
+    "magic-colouring-book": {
+      title: "Magic Colouring Book",
+      description:
+        "A colouring-page app: a template is created from text or voice, and the result can be saved as a PDF.",
+      labels: "Colouring pages · PDF",
+      linkLabel: "View app",
+      performanceBadge: "Live preview",
+      screenshotDetails: ["Colouring pages", "PDF"],
+      caseStudy: {
+        before: "Project background available on request",
+        after: "Live application preview available now",
+        seo: [
+          "Live domain ready for review",
+          "Project notes can be customized",
+          "Portfolio entry supports direct preview",
+        ],
+        deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
+        testimonial: "Live preview available at magiccolouringbook.app.",
+      },
+    },
   },
   pl: {
-    "hotel-worker": {
-      title: "Hotel Worker",
-      description:
-        "System zarządzania operacjami hotelowymi. Usprawnia grafik pracy personelu, zgłaszanie urlopów i koordynację zadań zespołu w czasie rzeczywistym.",
-      performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["SaaS", "Hospitality", "Web App"],
-      caseStudy: {
-        before: "Tło projektu dostępne na życzenie",
-        after: "Podgląd aplikacji jest już dostępny",
-        seo: [
-          "Domena na żywo gotowa do oceny",
-          "Notatki case study można rozszerzyć",
-          "Wpis w portfolio wspiera bezpośredni podgląd",
-        ],
-        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem hotelworker.app.",
-      },
-    },
-    hekomimoto: {
-      title: "Hekomimoto",
-      description:
-        "Strona lokalnej marki usługowej warsztatu PDR w Poznaniu. Przejrzysta oferta, wycena ze zdjęć oraz ścieżki kontaktu nastawione na konwersję.",
-      performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["Lokalny biznes", "Usługi", "UI/UX"],
-      caseStudy: {
-        before: "Tło projektu dostępne na życzenie",
-        after: "Podgląd strony jest już dostępny",
-        seo: [
-          "Domena na żywo gotowa do oceny",
-          "Notatki case study można rozszerzyć",
-          "Bezpośredni podgląd poprawia przepływ portfolio",
-        ],
-        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem hekomimoto.com.",
-      },
-    },
-    "task-tracker": {
-      title: "Task Tracker",
-      description:
-        "Narzędzie do zarządzania projektami dla zespołów. Centralizuje plany, terminy i komunikację, ułatwiając delegowanie zadań i śledzenie postępów prac.",
-      performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["SaaS", "Produktywność", "Web App"],
-      caseStudy: {
-        before: "Tło projektu dostępne na życzenie",
-        after: "Podgląd strony jest już dostępny",
-        seo: [
-          "Domena na żywo gotowa do oceny",
-          "Notatki case study można rozszerzyć",
-          "Wpis w portfolio wspiera bezpośredni podgląd",
-        ],
-        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem tasktracker.pl.",
-      },
-    },
     "dieta-na-codzien": {
       title: "Dieta Na Co Dzień",
       description:
-        "Przejrzysta strona wizerunkowo-ofertowa dla dietetyka zintegrowana z panelem klienta, blogiem edukacyjnym oraz modułem rezerwacji konsultacji online.",
+        "Strona dla dietetyka: oferta, blog i rezerwacja wizyt w jednym miejscu.",
+      labels: "Dietetyk · rezerwacje · blog",
+      linkLabel: "Zobacz stronę",
       performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["Landing Page", "Zdrowie", "Usługi"],
+      screenshotDetails: ["Dietetyk", "rezerwacje", "blog"],
       caseStudy: {
         before: "Szczegóły wyjściowe projektu dostępne na życzenie",
         after: "Podgląd produkcyjny jest już dostępny",
@@ -403,30 +387,74 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Podgląd na żywo jest dostępny pod adresem dietanacodzien.pl.",
       },
     },
-    "magic-colouring-book": {
-      title: "Magic Colouring Book",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Interaktywny generator kolorowanek napędzany sztuczną inteligencją. Umożliwia tworzenie unikalnych szablonów na podstawie tekstu/głosu, malowanie w przeglądarce i eksport do druku (PDF).",
+        "Strona warsztatu PDR w Poznaniu: oferta, wycena ze zdjęć i prosty kontakt.",
+      labels: "Warsztat · strona lokalna",
+      linkLabel: "Zobacz stronę",
       performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["AI App", "Edukacja", "Rozrywka"],
+      screenshotDetails: ["Warsztat", "strona lokalna"],
+      caseStudy: {
+        before: "Tło projektu dostępne na życzenie",
+        after: "Podgląd strony jest już dostępny",
+        seo: [
+          "Domena na żywo gotowa do oceny",
+          "Notatki case study można rozszerzyć",
+          "Bezpośredni podgląd poprawia przepływ portfolio",
+        ],
+        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
+        testimonial: "Podgląd na żywo jest dostępny pod adresem hekomimoto.com.",
+      },
+    },
+    "hotel-worker": {
+      title: "Hotel Worker",
+      description:
+        "Narzędzie dla zespołu hotelu: grafiki, urlopy i zadania. To nie jest strona dla gości.",
+      labels: "Hotel · narzędzie dla zespołu",
+      linkLabel: "Zobacz aplikację",
+      performanceBadge: "Podgląd na żywo",
+      screenshotDetails: ["Hotel", "narzędzie dla zespołu"],
       caseStudy: {
         before: "Tło projektu dostępne na życzenie",
         after: "Podgląd aplikacji jest już dostępny",
         seo: [
           "Domena na żywo gotowa do oceny",
-          "Notatki do projektu można dopasować",
+          "Notatki case study można rozszerzyć",
           "Wpis w portfolio wspiera bezpośredni podgląd",
         ],
         deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem magiccolouringbook.app.",
+        testimonial: "Podgląd na żywo jest dostępny pod adresem hotelworker.app.",
+      },
+    },
+    "task-tracker": {
+      title: "Task Tracker",
+      description:
+        "Tablica zadań dla zespołu: plany, terminy i podział pracy w jednym miejscu.",
+      labels: "Zespół · zadania",
+      linkLabel: "Zobacz aplikację",
+      performanceBadge: "Podgląd na żywo",
+      screenshotDetails: ["Zespół", "zadania"],
+      caseStudy: {
+        before: "Tło projektu dostępne na życzenie",
+        after: "Podgląd strony jest już dostępny",
+        seo: [
+          "Domena na żywo gotowa do oceny",
+          "Notatki case study można rozszerzyć",
+          "Wpis w portfolio wspiera bezpośredni podgląd",
+        ],
+        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
+        testimonial: "Podgląd na żywo jest dostępny pod adresem tasktracker.pl.",
       },
     },
     "instant-jobs": {
       title: "Instant Jobs",
       description:
-        "Lokalna platforma typu marketplace łącząca zleceniodawców z wykonawcami prac dorywczych w czasie rzeczywistym. Prosty interfejs dodawania ogłoszeń i aplikowania.",
+        "Lokalna giełda zleceń: ogłoszenia i mapa łączą zleceniodawców z wykonawcami.",
+      labels: "Zlecenia · mapa",
+      linkLabel: "Zobacz aplikację",
       performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["Marketplace", "Rekrutacja", "Web App"],
+      screenshotDetails: ["Zlecenia", "mapa"],
       caseStudy: {
         before: "Tło projektu dostępne na życzenie",
         after: "Podgląd strony jest już dostępny",
@@ -439,68 +467,36 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Podgląd na żywo jest dostępny pod adresem instant-jobs.com.",
       },
     },
+    "magic-colouring-book": {
+      title: "Magic Colouring Book",
+      description:
+        "Aplikacja do kolorowanek: szablon powstaje z tekstu lub głosu, a wynik można zapisać jako PDF.",
+      labels: "Kolorowanki · PDF",
+      linkLabel: "Zobacz aplikację",
+      performanceBadge: "Podgląd na żywo",
+      screenshotDetails: ["Kolorowanki", "PDF"],
+      caseStudy: {
+        before: "Tło projektu dostępne na życzenie",
+        after: "Podgląd aplikacji jest już dostępny",
+        seo: [
+          "Domena na żywo gotowa do oceny",
+          "Notatki do projektu można dopasować",
+          "Wpis w portfolio wspiera bezpośredni podgląd",
+        ],
+        deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
+        testimonial: "Podgląd na żywo jest dostępny pod adresem magiccolouringbook.app.",
+      },
+    },
   },
   de: {
-    "hotel-worker": {
-      title: "Hotel Worker",
-      description:
-        "System zur Verwaltung von Hotelabläufen. Optimiert Dienstpläne, Urlaubsanträge und die Echtzeit-Koordination von Teamaufgaben.",
-      performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["SaaS", "Hospitality", "Web App"],
-      caseStudy: {
-        before: "Projektkontext auf Anfrage verfügbar",
-        after: "Die App-Vorschau ist jetzt verfügbar",
-        seo: [
-          "Live-Domain bereit zur Prüfung",
-          "Case-Study-Notizen können erweitert werden",
-          "Portfolio-Eintrag unterstützt direkte Vorschau",
-        ],
-        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter hotelworker.app.",
-      },
-    },
-    hekomimoto: {
-      title: "Hekomimoto",
-      description:
-        "Lokale Service-Website für eine PDR-Dellenwerkstatt in Poznań. Klare Angebotsseiten, Foto-Angebotsflow und konversionsstarke Kontaktwege.",
-      performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["Lokales Business", "Services", "UI/UX"],
-      caseStudy: {
-        before: "Projektkontext auf Anfrage verfügbar",
-        after: "Die Seitenvorschau ist jetzt verfügbar",
-        seo: [
-          "Live-Domain bereit zur Prüfung",
-          "Case-Study-Notizen können erweitert werden",
-          "Direkte Vorschau verbessert den Portfolio-Flow",
-        ],
-        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter hekomimoto.com.",
-      },
-    },
-    "task-tracker": {
-      title: "Task Tracker",
-      description:
-        "Projektmanagement-Tool für Teams. Bündelt Pläne, Fristen und Kommunikation und erleichtert so die Aufgabenverteilung und Fortschrittskontrolle.",
-      performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["SaaS", "Produktivität", "Web App"],
-      caseStudy: {
-        before: "Projektkontext auf Anfrage verfügbar",
-        after: "Die Seitenvorschau ist jetzt verfügbar",
-        seo: [
-          "Live-Domain bereit zur Prüfung",
-          "Case-Study-Notizen können erweitert werden",
-          "Portfolio-Eintrag unterstützt direkte Vorschau",
-        ],
-        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter tasktracker.pl.",
-      },
-    },
     "dieta-na-codzien": {
       title: "Dieta Na Co Dzień",
       description:
-        "Klare Image- und Angebotsseite für Ernährungsberatung mit Kundenpanel, Bildungsblog und Online-Buchung von Beratungen.",
+        "Website für eine Ernährungsberaterin: Angebot, Blog und Terminbuchung an einem Ort.",
+      labels: "Ernährung · Termine · Blog",
+      linkLabel: "Seite ansehen",
       performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["Landing Page", "Gesundheit", "Services"],
+      screenshotDetails: ["Ernährung", "Termine", "Blog"],
       caseStudy: {
         before: "Ursprüngliche Projektdetails auf Anfrage verfügbar",
         after: "Die Produktivvorschau ist jetzt verfügbar",
@@ -513,30 +509,74 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live-Vorschau verfügbar unter dietanacodzien.pl.",
       },
     },
-    "magic-colouring-book": {
-      title: "Magic Colouring Book",
+    hekomimoto: {
+      title: "Hekomimoto",
       description:
-        "Interaktiver KI-gestützter Malbuch-Generator. Erstellt einzigartige Vorlagen aus Text oder Sprache, ermöglicht Malen im Browser und Export zum Drucken (PDF).",
+        "Website einer PDR-Werkstatt in Poznań: Angebot, Angebot aus Fotos und einfacher Kontakt.",
+      labels: "Werkstatt · lokale Website",
+      linkLabel: "Seite ansehen",
       performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["AI App", "Bildung", "Unterhaltung"],
+      screenshotDetails: ["Werkstatt", "lokale Website"],
+      caseStudy: {
+        before: "Projektkontext auf Anfrage verfügbar",
+        after: "Die Seitenvorschau ist jetzt verfügbar",
+        seo: [
+          "Live-Domain bereit zur Prüfung",
+          "Case-Study-Notizen können erweitert werden",
+          "Direkte Vorschau verbessert den Portfolio-Flow",
+        ],
+        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
+        testimonial: "Live-Vorschau verfügbar unter hekomimoto.com.",
+      },
+    },
+    "hotel-worker": {
+      title: "Hotel Worker",
+      description:
+        "Tool für das Hotelteam: Dienstpläne, Urlaub und Aufgaben. Das ist keine Gäste-Website.",
+      labels: "Hotel · Team-Tool",
+      linkLabel: "App ansehen",
+      performanceBadge: "Live-Vorschau",
+      screenshotDetails: ["Hotel", "Team-Tool"],
       caseStudy: {
         before: "Projektkontext auf Anfrage verfügbar",
         after: "Die App-Vorschau ist jetzt verfügbar",
         seo: [
           "Live-Domain bereit zur Prüfung",
-          "Projektnotizen können angepasst werden",
+          "Case-Study-Notizen können erweitert werden",
           "Portfolio-Eintrag unterstützt direkte Vorschau",
         ],
         deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter magiccolouringbook.app.",
+        testimonial: "Live-Vorschau verfügbar unter hotelworker.app.",
+      },
+    },
+    "task-tracker": {
+      title: "Task Tracker",
+      description:
+        "Aufgabenboard für Teams: Pläne, Fristen und Arbeitsteilung an einem Ort.",
+      labels: "Team · Aufgaben",
+      linkLabel: "App ansehen",
+      performanceBadge: "Live-Vorschau",
+      screenshotDetails: ["Team", "Aufgaben"],
+      caseStudy: {
+        before: "Projektkontext auf Anfrage verfügbar",
+        after: "Die Seitenvorschau ist jetzt verfügbar",
+        seo: [
+          "Live-Domain bereit zur Prüfung",
+          "Case-Study-Notizen können erweitert werden",
+          "Portfolio-Eintrag unterstützt direkte Vorschau",
+        ],
+        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
+        testimonial: "Live-Vorschau verfügbar unter tasktracker.pl.",
       },
     },
     "instant-jobs": {
       title: "Instant Jobs",
       description:
-        "Lokale Marketplace-Plattform, die Auftraggeber und Gelegenheitsjobber in Echtzeit verbindet. Einfache Oberfläche zum Erstellen von Anzeigen und Bewerben.",
+        "Lokale Auftragsbörse: Anzeigen und Karte verbinden Auftraggeber mit Ausführenden.",
+      labels: "Aufträge · Karte",
+      linkLabel: "App ansehen",
       performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["Marketplace", "Recruiting", "Web App"],
+      screenshotDetails: ["Aufträge", "Karte"],
       caseStudy: {
         before: "Projektkontext auf Anfrage verfügbar",
         after: "Die Seitenvorschau ist jetzt verfügbar",
@@ -547,6 +587,26 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         ],
         deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
         testimonial: "Live-Vorschau verfügbar unter instant-jobs.com.",
+      },
+    },
+    "magic-colouring-book": {
+      title: "Magic Colouring Book",
+      description:
+        "Malbuch-App: eine Vorlage entsteht aus Text oder Sprache, das Ergebnis lässt sich als PDF speichern.",
+      labels: "Malvorlagen · PDF",
+      linkLabel: "App ansehen",
+      performanceBadge: "Live-Vorschau",
+      screenshotDetails: ["Malvorlagen", "PDF"],
+      caseStudy: {
+        before: "Projektkontext auf Anfrage verfügbar",
+        after: "Die App-Vorschau ist jetzt verfügbar",
+        seo: [
+          "Live-Domain bereit zur Prüfung",
+          "Projektnotizen können angepasst werden",
+          "Portfolio-Eintrag unterstützt direkte Vorschau",
+        ],
+        deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
+        testimonial: "Live-Vorschau verfügbar unter magiccolouringbook.app.",
       },
     },
   },
@@ -661,7 +721,8 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     projects: {
       eyebrow: "PROJECTS",
-      title: "Your latest builds, shipped fast.",
+      title: "Selected projects",
+      toolsTitle: "Larger tools",
       openProjectAction: "Open project",
       openCaseStudy: "Open Case Study",
       caseStudy: "Case study",
@@ -686,6 +747,50 @@ export const copyByLocale: Record<Locale, Copy> = {
       clientsHeading: "Trusted by clients from:",
       clients: ["Germany (DE), Poland (PL)", "Asia and around the world."],
       resumeAction: "View resume",
+      page: {
+        intro:
+          "I help specialists and local businesses. You work directly with me, not an agency.",
+        facts: [
+          {
+            title: "One contact",
+            body: "From the first conversation to launch, you write to me.",
+          },
+          {
+            title: "Price before we start",
+            body: "The offers page shows ranges. We agree the final price and scope before work begins.",
+          },
+          {
+            title: "I show you how to use it",
+            body: "After launch you get access, a short guide, and a walkthrough of the features in your package.",
+          },
+        ],
+        processTitle: "How we work together",
+        processSteps: [
+          {
+            title: "We talk about your business",
+            body: "I learn your goals and how you work. We pick the right solution together.",
+          },
+          {
+            title: "We agree scope and price",
+            body: "Ranges are on the offers page. Before we start you get a detailed scope, final price, and expected timeline.",
+          },
+          {
+            title: "I design and build",
+            body: "I create your site or app and consult you on key decisions.",
+          },
+          {
+            title: "You review and approve",
+            body: "You check the result, share feedback, and approve before go-live.",
+          },
+          {
+            title: "We launch",
+            body: "I publish the project, hand over access and a short guide, then show you how to use the features in your package.",
+          },
+        ],
+        priceSplitTitle: "What’s included — and what isn’t",
+        offersCta: "View offers",
+        contactCta: "Write to me",
+      },
     },
     techStack: {
       eyebrow: "TECH STACK",
@@ -753,6 +858,43 @@ export const copyByLocale: Record<Locale, Copy> = {
       sendingRequest: "Sending...",
       submitSuccess: "Request sent successfully. I'll be in touch soon.",
       submitError: "Something went wrong. Please try again.",
+    },
+    performancePage: {
+      eyebrow: "Performance",
+      heading: "Speed that turns visitors into customers",
+      body: "A fast site means more inquiries and higher sales. It should open right away on a phone, so people don’t leave for a competitor.",
+      outcomes: [
+        {
+          title: "Opens right away on a phone",
+          proof: "Fast hosting and content delivered close to the user.",
+        },
+        {
+          title: "Comfortable on every screen",
+          proof: "Designed for mobile from the start.",
+        },
+        {
+          title: "Easy to find in Google",
+          proof: "Basic optimization is in every package.",
+        },
+        {
+          title: "Customer data is protected",
+          proof: "Login and a database only when the package includes accounts or payments.",
+        },
+      ],
+      howLabel: "How I do it",
+      howIntro: "Tools I use. You don’t need to know them.",
+      tools: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Vercel",
+        "Supabase",
+        "GitHub",
+        "Figma",
+      ],
+      aiNote: "AI integrations are custom features, not part of a standard package.",
     },
     contact: {
       eyebrow: "Contact",
@@ -902,6 +1044,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     projects: {
       eyebrow: "Case studies",
       title: "Wybrane projekty",
+      toolsTitle: "Większe narzędzia",
       openProjectAction: "Otwórz projekt",
       openCaseStudy: "Otwórz case study",
       caseStudy: "Case study",
@@ -926,6 +1069,50 @@ export const copyByLocale: Record<Locale, Copy> = {
       clientsHeading: "Zaufali mi klienci z:",
       clients: ["Niemiec (DE), Polski (PL)", "Azji i z całego świata."],
       resumeAction: "Pobierz CV",
+      page: {
+        intro:
+          "Pomagam specjalistom i lokalnym firmom. Pracujesz bezpośrednio ze mną, nie z agencją.",
+        facts: [
+          {
+            title: "Jeden rozmówca",
+            body: "Od pierwszej rozmowy do uruchomienia piszesz do mnie.",
+          },
+          {
+            title: "Cena przed startem",
+            body: "Na stronie ofert są widełki. Ostateczną cenę i zakres ustalamy przed rozpoczęciem pracy.",
+          },
+          {
+            title: "Pokazuję, jak z tego korzystać",
+            body: "Po uruchomieniu dostajesz dostęp, krótką instrukcję i przejście przez funkcje objęte pakietem.",
+          },
+        ],
+        processTitle: "Jak wygląda współpraca?",
+        processSteps: [
+          {
+            title: "Rozmawiamy o Twoim biznesie",
+            body: "Poznaję Twoje potrzeby, cele i sposób działania. Wspólnie ustalamy, jakie rozwiązanie będzie odpowiednie.",
+          },
+          {
+            title: "Ustalamy zakres i cenę",
+            body: "Widełki są na stronie ofert. Przed startem dostajesz szczegółowy zakres, ostateczną cenę i przewidywany termin.",
+          },
+          {
+            title: "Projektuję i tworzę",
+            body: "Projektuję i tworzę Twoją stronę lub aplikację, konsultując z Tobą najważniejsze decyzje.",
+          },
+          {
+            title: "Sprawdzasz i akceptujesz",
+            body: "Przeglądasz gotowe rozwiązanie, zgłaszasz uwagi i zatwierdzasz przed uruchomieniem.",
+          },
+          {
+            title: "Uruchamiamy",
+            body: "Publikuję projekt, przekazuję dostępy i krótką instrukcję, a potem pokazuję, jak korzystać z funkcji objętych pakietem.",
+          },
+        ],
+        priceSplitTitle: "Co jest w cenie, a co nie",
+        offersCta: "Zobacz oferty",
+        contactCta: "Napisz do mnie",
+      },
     },
     techStack: {
       eyebrow: "Narzędzia",
@@ -992,6 +1179,43 @@ export const copyByLocale: Record<Locale, Copy> = {
       sendingRequest: "Wysyłanie...",
       submitSuccess: "Prośba została wysłana. Wkrótce się odezwę.",
       submitError: "Coś poszło nie tak. Spróbuj ponownie.",
+    },
+    performancePage: {
+      eyebrow: "Wydajność",
+      heading: "Szybkość, która zamienia odwiedzających w klientów",
+      body: "Szybka strona to więcej zapytań i wyższa sprzedaż. Ma się otwierać od razu na telefonie, żeby ludzie nie wychodzili do konkurencji.",
+      outcomes: [
+        {
+          title: "Otwiera się od razu na telefonie",
+          proof: "Szybki hosting i treść dostarczana blisko użytkownika.",
+        },
+        {
+          title: "Wygodna na każdym ekranie",
+          proof: "Projekt od początku układany pod telefon.",
+        },
+        {
+          title: "Łatwa do znalezienia w Google",
+          proof: "Podstawowa optymalizacja jest w każdym pakiecie.",
+        },
+        {
+          title: "Dane klientów są chronione",
+          proof: "Logowanie i baza danych tylko wtedy, gdy pakiet ma konta lub płatności.",
+        },
+      ],
+      howLabel: "Jak to robię",
+      howIntro: "Narzędzia, których używam. Nie musisz ich znać.",
+      tools: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Vercel",
+        "Supabase",
+        "GitHub",
+        "Figma",
+      ],
+      aiNote: "Integracje AI są w funkcjach na zamówienie, nie w standardowym pakiecie.",
     },
     contact: {
       eyebrow: "Kontakt",
@@ -1141,6 +1365,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     projects: {
       eyebrow: "Case Studies",
       title: "Ausgewählte Projekte",
+      toolsTitle: "Größere Tools",
       openProjectAction: "Projekt öffnen",
       openCaseStudy: "Case Study öffnen",
       caseStudy: "Case Study",
@@ -1165,6 +1390,50 @@ export const copyByLocale: Record<Locale, Copy> = {
       clientsHeading: "Vertrauen von Kunden aus:",
       clients: ["Deutschland (DE), Polen (PL)", "Asien und der ganzen Welt."],
       resumeAction: "Lebenslauf herunterladen",
+      page: {
+        intro:
+          "Ich helfe Spezialisten und lokalen Unternehmen. Sie arbeiten direkt mit mir, nicht mit einer Agentur.",
+        facts: [
+          {
+            title: "Ein Ansprechpartner",
+            body: "Vom ersten Gespräch bis zum Launch schreiben Sie mir.",
+          },
+          {
+            title: "Preis vor dem Start",
+            body: "Auf der Angebotsseite stehen Spannen. Endpreis und Umfang legen wir vor Arbeitsbeginn fest.",
+          },
+          {
+            title: "Ich zeige, wie man es nutzt",
+            body: "Nach dem Launch erhalten Sie Zugang, eine kurze Anleitung und einen Rundgang durch die Funktionen Ihres Pakets.",
+          },
+        ],
+        processTitle: "So läuft die Zusammenarbeit",
+        processSteps: [
+          {
+            title: "Wir sprechen über Ihr Business",
+            body: "Ich lerne Ihre Ziele und Arbeitsweise kennen. Gemeinsam wählen wir die passende Lösung.",
+          },
+          {
+            title: "Wir klären Umfang und Preis",
+            body: "Spannen stehen auf der Angebotsseite. Vor dem Start erhalten Sie einen detaillierten Umfang, den Endpreis und den voraussichtlichen Termin.",
+          },
+          {
+            title: "Ich gestalte und baue",
+            body: "Ich erstelle Ihre Website oder App und stimme wichtige Entscheidungen mit Ihnen ab.",
+          },
+          {
+            title: "Sie prüfen und freigeben",
+            body: "Sie prüfen das Ergebnis, geben Feedback und freigeben vor dem Go-live.",
+          },
+          {
+            title: "Wir gehen live",
+            body: "Ich veröffentliche das Projekt, übergebe Zugänge und eine kurze Anleitung und zeige danach, wie Sie die Funktionen Ihres Pakets nutzen.",
+          },
+        ],
+        priceSplitTitle: "Was im Preis steckt — und was nicht",
+        offersCta: "Angebote ansehen",
+        contactCta: "Schreiben Sie mir",
+      },
     },
     techStack: {
       eyebrow: "Tools",
@@ -1232,6 +1501,43 @@ export const copyByLocale: Record<Locale, Copy> = {
       sendingRequest: "Wird gesendet...",
       submitSuccess: "Anfrage erfolgreich gesendet. Ich melde mich bald.",
       submitError: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    },
+    performancePage: {
+      eyebrow: "Leistung",
+      heading: "Geschwindigkeit, die Besucher zu Kunden macht",
+      body: "Eine schnelle Seite bedeutet mehr Anfragen und höheren Umsatz. Sie soll auf dem Handy sofort öffnen, damit Menschen nicht zur Konkurrenz wechseln.",
+      outcomes: [
+        {
+          title: "Öffnet sofort auf dem Handy",
+          proof: "Schnelles Hosting und Inhalte nah am Nutzer.",
+        },
+        {
+          title: "Bequem auf jedem Bildschirm",
+          proof: "Von Anfang an fürs Handy geplant.",
+        },
+        {
+          title: "Leicht bei Google zu finden",
+          proof: "Grundoptimierung ist in jedem Paket enthalten.",
+        },
+        {
+          title: "Kundendaten sind geschützt",
+          proof: "Login und Datenbank nur, wenn das Paket Konten oder Zahlungen enthält.",
+        },
+      ],
+      howLabel: "So arbeite ich",
+      howIntro: "Werkzeuge, die ich nutze. Sie müssen sie nicht kennen.",
+      tools: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Vercel",
+        "Supabase",
+        "GitHub",
+        "Figma",
+      ],
+      aiNote: "KI-Integrationen sind individuelle Funktionen, nicht Teil eines Standardpakets.",
     },
     contact: {
       eyebrow: "Kontakt",

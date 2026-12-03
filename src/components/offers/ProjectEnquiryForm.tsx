@@ -80,7 +80,11 @@ export function ProjectEnquiryForm({
           <h4>{enquiry.summaryTitle}</h4>
           <dl className="project-enquiry-dl">
             <dt>{enquiry.configCategory}</dt>
-            <dd>{copy.categories[config.categoryId].label}</dd>
+            <dd>
+              {config.isCustomProject
+                ? enquiry.customProjectLabel
+                : copy.categories[config.categoryId].label}
+            </dd>
             <dt>{enquiry.configPackage}</dt>
             <dd>{config.packageName}</dd>
             <dt>{enquiry.configExtras}</dt>
@@ -113,10 +117,14 @@ export function ProjectEnquiryForm({
           <h4 id="project-enquiry-summary-heading">{enquiry.summaryTitle}</h4>
           <dl className="project-enquiry-dl">
             <dt>{enquiry.configCategory}</dt>
-            <dd>{copy.categories[config.categoryId].label}</dd>
+            <dd>
+              {config.isCustomProject
+                ? enquiry.customProjectLabel
+                : copy.categories[config.categoryId].label}
+            </dd>
             <dt>{enquiry.configPackage}</dt>
             <dd>{config.packageName}</dd>
-            {config.priceLabel && !config.isCustomProject ? (
+            {config.priceLabel ? (
               <>
                 <dt>{enquiry.indicativePriceNote}</dt>
                 <dd>{config.priceLabel}</dd>

@@ -302,7 +302,8 @@
 .offer-experience-price {
   font-size: clamp(1.25rem, 2.5vw, 1.65rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
   color: var(--offer-text);
 }
 
@@ -764,6 +765,8 @@
   margin-top: 6px;
   font-size: 0.95rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
   color: var(--offer-accent);
 }
 
@@ -883,8 +886,8 @@
 .offer-sticky-bar {
   position: sticky;
   bottom: 8px;
-  z-index: 5;
-  margin-top: 4px;
+  z-index: 30;
+  margin-top: 8px;
   pointer-events: none;
 }
 
@@ -897,8 +900,8 @@
   padding: 10px 12px;
   border-radius: 14px;
   border: 1px solid var(--offer-border);
-  background: color-mix(in srgb, #183541 92%, #000);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  background: color-mix(in srgb, #183541 96%, #000);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .offer-sticky-cta {
@@ -911,11 +914,38 @@
   font-weight: 700;
 }
 
+.offer-sticky-total-label {
+  font-weight: 650;
+  color: var(--offer-text);
+}
+
 .offer-sticky-sep,
-.offer-sticky-price,
 .offer-sticky-extras {
   color: var(--offer-text-soft);
   font-size: 0.86rem;
+}
+
+.offer-sticky-price {
+  color: var(--offer-accent);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.offer-landing-base {
+  max-width: 420px;
+}
+
+.offer-cheaper-package-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--offer-accent) 45%, var(--offer-border));
+  background: color-mix(in srgb, var(--offer-accent) 12%, var(--offer-surface));
+  color: var(--offer-text);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .project-enquiry-root,

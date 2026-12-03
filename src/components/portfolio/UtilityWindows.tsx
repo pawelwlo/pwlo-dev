@@ -27,6 +27,15 @@ type CopyProps = {
       clientsHeading: string;
       clients: string[];
       resumeAction: string;
+      page: {
+        intro: string;
+        facts: Array<{ title: string; body: string }>;
+        processTitle: string;
+        processSteps: Array<{ title: string; body: string }>;
+        priceSplitTitle: string;
+        offersCta: string;
+        contactCta: string;
+      };
     };
     techStack: {
       eyebrow: string;
@@ -76,8 +85,14 @@ type CopyProps = {
   };
 };
 
-export function AboutWindow({ locale, copy }: CopyProps) {
+type AboutWindowProps = CopyProps & {
+  onOpenOffers?: () => void;
+  onOpenContact?: () => void;
+};
+
+export function AboutWindow({ locale, copy, onOpenOffers, onOpenContact }: AboutWindowProps) {
   const offerCopy = useMemo(() => getOfferCopy(locale), [locale]);
+  const page = copy.about.page;
 
   return (
     <div className="about-layout">
@@ -94,27 +109,14 @@ export function AboutWindow({ locale, copy }: CopyProps) {
 
         <div className="about-profile-identity">
           <h3 className="about-profile-name">{copy.about.name}</h3>
-          <p className="about-profile-role">{copy.about.role}</p>
+          <p className="about-profile-role">{page.intro}</p>
         </div>
       </header>
 
-      <article className="about-profile-card">
-        <div className="about-profile-body">
-          <div className="about-bio-group">
-            {copy.about.bio.map((paragraph) => (
-              <p key={paragraph} className="about-bio">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </article>
-
       <div className="offer-experience about-offer-sections">
         <section className="offer-experience-section">
-          <h4>{offerCopy.whySectionTitle}</h4>
-          <div className="offer-experience-benefits-grid">
-            {offerCopy.collaborationBenefits.map((item) => (
+          <div className="offer-experience-benefits-grid about-facts-grid">
+            {page.facts.map((item) => (
               <article key={item.title} className="offer-experience-benefit-card">
                 <strong>{item.title}</strong>
                 <p className="offer-experience-muted">{item.body}</p>
@@ -124,21 +126,24 @@ export function AboutWindow({ locale, copy }: CopyProps) {
         </section>
 
         <section className="offer-experience-section">
-          <h4>{offerCopy.processSectionTitle}</h4>
-          <div className="offer-experience-process">
-            {offerCopy.processSteps.map((step) => (
+          <h4>{page.processTitle}</h4>
+          <div className="offer-experience-process about-process">
+            {page.processSteps.map((step, index) => (
               <article key={step.title} className="offer-experience-process-step">
-                <strong>{step.title}</strong>
+                <strong>
+                  <span className="about-process-number" aria-hidden>
+                    {index + 1}
+                  </span>
+                  {step.title}
+                </strong>
                 <p className="offer-experience-muted">{step.body}</p>
               </article>
             ))}
           </div>
-          <p className="offer-experience-muted">{offerCopy.processSupport}</p>
         </section>
 
         <section className="offer-experience-section offer-experience-ongoing">
-          <h4>{offerCopy.ongoingCosts.title}</h4>
-          <p className="offer-experience-muted">{offerCopy.ongoingCosts.intro}</p>
+          <h4>{page.priceSplitTitle}</h4>
           <div className="offer-experience-benefits-grid">
             {offerCopy.ongoingCosts.items.map((item) => (
               <article key={item.title} className="offer-experience-benefit-card">
@@ -148,6 +153,20 @@ export function AboutWindow({ locale, copy }: CopyProps) {
             ))}
           </div>
         </section>
+
+        <div className="about-page-actions">
+          {onOpenOffers ? (
+            <button type="button" className="primary-button" onClick={onOpenOffers}>
+              {page.offersCta}
+              <ArrowRight size={16} />
+            </button>
+          ) : null}
+          {onOpenContact ? (
+            <button type="button" className="about-contact-link" onClick={onOpenContact}>
+              {page.contactCta}
+            </button>
+          ) : null}
+        </div>
       </div>
     </div>
   );

@@ -17,13 +17,17 @@ export type ProjectConfigPayload = {
   isCustomProject: boolean;
   moduleIds: OfferModuleId[];
   moduleNames: string[];
-  /** Billable extras with quantities and starting prices. */
+  /** Billable extras with quantities and full net ranges. */
   billableExtras?: Array<{
     id: OfferModuleId;
     name: string;
     quantity: number;
     unitPrice: number;
+    unitMin?: number;
+    unitMax?: number;
     lineTotal: number;
+    lineMin?: number;
+    lineMax?: number;
     priceLabel: string;
   }>;
   languageQuantity?: number;

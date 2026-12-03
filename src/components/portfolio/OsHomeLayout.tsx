@@ -27,7 +27,6 @@ import {
   AboutWindow,
   ContactWindow,
   SpeedTestForm,
-  TechStackGrid,
   TechStackWindow,
 } from "@/components/portfolio/UtilityWindows";
 import { TechIcon } from "@/components/portfolio/TechIcons";
@@ -190,8 +189,6 @@ export function OsHomeLayout({
     month: "long",
     day: "numeric",
   }).format(lockscreenNow);
-  const lockscreenDay = new Intl.DateTimeFormat(locale, { day: "numeric" }).format(lockscreenNow);
-  const lockscreenMonthShort = new Intl.DateTimeFormat(locale, { month: "short" }).format(lockscreenNow);
 
   const icons: OsIconConfig[] = [
     {
@@ -455,13 +452,7 @@ export function OsHomeLayout({
       ) : null}
 
       <header className="os-topbar mobile-status-bar" aria-label={homeTitle} aria-hidden={isLockscreenVisible}>
-        <div className="os-topbar-left" aria-label={lockscreenDate}>
-          <span className="os-topbar-date">
-            {lockscreenDay} {lockscreenMonthShort}
-          </span>
-          <span className="os-topbar-time">{localTime}</span>
-        </div>
-        <div className="os-topbar-title">
+        <div className="os-topbar-left">
           <span className="os-topbar-brand" aria-label="pwlo.dev">
             <span className="os-topbar-brand-name">pwlo</span>
             <span className="os-topbar-brand-tld">.dev</span>
@@ -470,6 +461,7 @@ export function OsHomeLayout({
             </span>
           </span>
         </div>
+        <div className="os-topbar-title" aria-hidden="true" />
         <div className="os-topbar-right os-topbar-actions">
           {topbarIcons.map((item) => {
             const Icon = item.icon;
@@ -535,12 +527,8 @@ export function OsHomeLayout({
                       locale={locale}
                       copy={{
                         title: copy.projects.title,
+                        toolsTitle: copy.projects.toolsTitle,
                         openProjectAction: copy.projects.openProjectAction,
-                      }}
-                      onSelectProject={(projectId) => {
-                        onSelectProject(projectId);
-                        setProjectView("detail");
-                        scrollToTop();
                       }}
                     />
                   ) : (
@@ -669,29 +657,34 @@ export function OsHomeLayout({
 
               {activeApp === "seo" ? (
                 <div className="os-seo">
-                  <article className="os-card os-seo-card">
-                    <span className="eyebrow">{copy.speedPanelLabel}</span>
-                    <h2>{copy.speedPanelTitle}</h2>
-                    <div className="os-metric-row">
-                      <span className="metric-badge">{copy.loadsUnderSecond}</span>
-                      <span className="metric-badge">{copy.coreWebVitals}</span>
-                    </div>
+                  <article className="os-card os-seo-card os-seo-hero">
+                    <span className="eyebrow">{copy.performancePage.eyebrow}</span>
+                    <h2>{copy.performancePage.heading}</h2>
+                    <p className="os-seo-hero-body">{copy.performancePage.body}</p>
                   </article>
 
-                  <article className="os-card os-seo-card">
-                    <h3>{copy.speed.title}</h3>
-                    <p>{copy.speed.subtitle}</p>
-                    <p>{copy.speed.description}</p>
-                    <ul className="bullet-list" style={{ marginBottom: "16px" }}>
-                      {copy.speed.items.map((item) => (
-                        <li key={item}>{item}</li>
+                  <div className="os-seo-outcomes">
+                    {copy.performancePage.outcomes.map((outcome) => (
+                      <article key={outcome.title} className="os-card os-seo-card os-seo-outcome">
+                        <h3>{outcome.title}</h3>
+                        <p className="os-seo-outcome-proof">{outcome.proof}</p>
+                      </article>
+                    ))}
+                  </div>
+
+                  <div className="os-seo-cta">
+                    <SpeedTestForm locale={locale} copy={copy} />
+                  </div>
+
+                  <article className="os-card os-seo-card os-seo-how">
+                    <span className="eyebrow">{copy.performancePage.howLabel}</span>
+                    <p className="os-seo-how-intro">{copy.performancePage.howIntro}</p>
+                    <ul className="os-seo-tools">
+                      {copy.performancePage.tools.map((tool) => (
+                        <li key={tool}>{tool}</li>
                       ))}
                     </ul>
-                    <div style={{ marginBottom: "16px" }}>
-                      <h3 style={{ marginBottom: "12px" }}>{copy.techStack.title}</h3>
-                      <TechStackGrid copy={copy} />
-                    </div>
-                    <SpeedTestForm locale={locale} copy={copy} />
+                    <p className="os-seo-ai-note">{copy.performancePage.aiNote}</p>
                   </article>
                 </div>
               ) : null}
@@ -729,7 +722,20 @@ export function OsHomeLayout({
 
               {activeApp === "about" ? (
                 <div className="os-app-window">
-                  <AboutWindow copy={copy} locale={locale} />
+                  <AboutWindow
+                    copy={copy}
+                    locale={locale}
+                    onOpenOffers={() => {
+                      appStackRef.current = ["about"];
+                      setActiveApp("offers");
+                      beginAppTransition("opening");
+                    }}
+                    onOpenContact={() => {
+                      appStackRef.current = ["about"];
+                      setActiveApp("contact");
+                      beginAppTransition("opening");
+                    }}
+                  />
                 </div>
               ) : null}
 

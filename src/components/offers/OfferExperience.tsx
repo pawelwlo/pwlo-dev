@@ -7,19 +7,20 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  ClipboardList,
   Contact,
   CreditCard,
   Download,
   Globe,
-  HelpCircle,
   Languages,
   Lock,
   Mail,
   MessageSquare,
-  Minus,
+  Package,
   Plug,
   Plus,
   ShoppingBag,
+  Sparkles,
   Store,
   TrendingUp,
   Users,
@@ -32,21 +33,27 @@ import {
   comparisonFeatureKeys,
   CUSTOM_PROJECT_ID,
   DEFAULT_LANGUAGE_QUANTITY,
+  LANDING_BASE,
   MAX_LANGUAGE_QUANTITY,
+  MIN_EXTRA_LANGUAGE_QUANTITY,
   MIN_LANGUAGE_QUANTITY,
   estimateProjectPrice,
+  findCheaperPackageSuggestion,
   formatEstimateRange,
-  formatFromPrice,
+  formatModulePriceRange,
   formatOfferPriceRange,
   getBillableExtras,
-  getExtraLineTotal,
+  getExtraLineTotals,
+  getIncludedLanguageCount,
   getModuleAvailability,
   getModuleDefinition,
+  getModulePriceRange,
   getPackageById,
   getPackagesForCategory,
   maintenancePlans,
   maintenancePlansPublished,
   offerModules,
+  packageHasModule,
   reconcileSelectedExtras,
   type ComparisonFeatureKey,
   type ComparisonValue,
@@ -90,6 +97,7 @@ const moduleIconMap: Record<OfferModuleId, LucideIcon> = {
   bookings: CalendarCheck,
   payments: CreditCard,
   shop: ShoppingBag,
+  orders: ClipboardList,
   languages: Languages,
   video: Video,
   chat: MessageSquare,
@@ -98,6 +106,8 @@ const moduleIconMap: Record<OfferModuleId, LucideIcon> = {
   accounts: Users,
   notifications: Mail,
   analytics: BarChart3,
+  visitPackages: Package,
+  customFeatures: Sparkles,
   integrations: Plug,
 };
 
@@ -135,32 +145,41 @@ function OfferStickyBar({
   priceLabel,
   extraCount,
   onEnquire,
+  showZeroExtras = false,
 }: {
   copy: OfferCopy;
   packageName: string;
   priceLabel: string;
   extraCount: number;
-  onEnquire: () => void;
+  onEnquire?: () => void;
+  showZeroExtras?: boolean;
 }) {
+  const extrasLabel =
+    extraCount === 0 ? copy.stickyBar.noExtras : copy.stickyBar.extras(extraCount);
   return (
-    <div className="offer-sticky-bar" role="region" aria-label={copy.projectSummary.title}>
+    <div className="offer-sticky-bar" role="region" aria-label={copy.stickyBar.totalLabel}>
       <div className="offer-sticky-bar-inner">
         <span className="offer-sticky-package">{packageName}</span>
         <span className="offer-sticky-sep" aria-hidden>
           ·
         </span>
-        <span className="offer-sticky-price">{priceLabel}</span>
-        {extraCount > 0 ? (
+        <span className="offer-sticky-total-label">{copy.stickyBar.totalLabel}</span>
+        <span className="offer-sticky-price" style={{ whiteSpace: "nowrap" }}>
+          {priceLabel}
+        </span>
+        {extraCount > 0 || showZeroExtras ? (
           <>
             <span className="offer-sticky-sep" aria-hidden>
               ·
             </span>
-            <span className="offer-sticky-extras">{copy.stickyBar.extras(extraCount)}</span>
+            <span className="offer-sticky-extras">{extrasLabel}</span>
           </>
         ) : null}
-        <button type="button" className="primary-button offer-sticky-cta" onClick={onEnquire}>
-          {copy.stickyBar.enquireCta}
-        </button>
+        {onEnquire ? (
+          <button type="button" className="primary-button offer-sticky-cta" onClick={onEnquire}>
+            {copy.stickyBar.enquireCta}
+          </button>
+        ) : null}
       </div>
     </div>
   );
@@ -171,22 +190,21 @@ function ComparisonCell({ value, copy }: { value: ComparisonValue; copy: OfferCo
   if (value === "included") {
     return (
       <span className="offer-experience-comparison-included" title={label}>
-        <Check size={16} aria-hidden />
+        <span aria-hidden>✓</span>
         <span className="sr-only">{label}</span>
       </span>
     );
   }
-  if (value === "optional") {
+  if (value === "addon") {
     return (
-      <span title={label}>
-        <Minus size={16} aria-hidden />
-        <span className="sr-only">{label}</span>
+      <span className="offer-experience-comparison-addon" title={label}>
+        {label}
       </span>
     );
   }
   return (
-    <span title={label}>
-      <HelpCircle size={16} aria-hidden />
+    <span className="offer-experience-comparison-excluded" title={label}>
+      <span aria-hidden>—</span>
       <span className="sr-only">{label}</span>
     </span>
   );
@@ -247,6 +265,12 @@ export function OfferExperience({
     () => estimateProjectPrice(selectedPackageId, selectedModules, languageQuantity),
     [selectedPackageId, selectedModules, languageQuantity],
   );
+  const cheaperPackage = useMemo(() => {
+    if (!isCustomTab) {
+      return null;
+    }
+    return findCheaperPackageSuggestion(selectedModules, languageQuantity);
+  }, [isCustomTab, languageQuantity, selectedModules]);
 
   const scrollToSection = useCallback((element: HTMLElement | null) => {
     if (!element) {
@@ -279,7 +303,10 @@ export function OfferExperience({
         setIncludedNotice(null);
       }
       if (!next.has("languages")) {
-        setLanguageQuantity(DEFAULT_LANGUAGE_QUANTITY);
+        // Package-included languages use 0 extra by default; do not bill a phantom language.
+        setLanguageQuantity(
+          packageHasModule(packageId, "languages") ? 0 : DEFAULT_LANGUAGE_QUANTITY,
+        );
       }
       return next;
     },
@@ -293,6 +320,7 @@ export function OfferExperience({
       return;
     }
     setSelectedPackageId(packageId);
+    setLanguageQuantity(getIncludedLanguageCount(packageId) > 0 ? 0 : DEFAULT_LANGUAGE_QUANTITY);
     setSelectedModules((extras) => applyExtrasReconciliation(packageId, extras));
     window.requestAnimationFrame(() => scrollToSection(modulesSectionRef.current));
   };
@@ -302,6 +330,7 @@ export function OfferExperience({
     setIncludedNotice(null);
     if (tab === CUSTOM_PROJECT_ID) {
       setSelectedPackageId(CUSTOM_PROJECT_ID);
+      setLanguageQuantity(DEFAULT_LANGUAGE_QUANTITY);
       setSelectedModules((extras) => applyExtrasReconciliation(CUSTOM_PROJECT_ID, extras));
       return;
     }
@@ -335,31 +364,45 @@ export function OfferExperience({
       : selectedPackageId && pkg
         ? copy.packages[selectedPackageId].name
         : copy.projectSummary.noPackage;
-    const priceLabel = pkg
-      ? formatOfferPriceRange(locale, pkg.minPrice, pkg.maxPrice, pkg.currency)
-      : undefined;
+    const priceLabel = isCustom
+      ? formatOfferPriceRange(
+          locale,
+          priceEstimate?.estimateMin ?? LANDING_BASE.minPrice,
+          priceEstimate?.estimateMax ?? LANDING_BASE.maxPrice,
+          "PLN",
+        )
+      : pkg
+        ? formatOfferPriceRange(locale, pkg.minPrice, pkg.maxPrice, pkg.currency)
+        : undefined;
     const billableExtrasView = billableExtras.map((item) => ({
       id: item.id,
       name: copy.modules[item.id].label,
       quantity: item.quantity,
-      unitPrice: item.unitPrice,
-      lineTotal: item.lineTotal,
-      priceLabel: formatFromPrice(locale, item.lineTotal, "PLN"),
+      unitPrice: item.unitMin,
+      unitMin: item.unitMin,
+      unitMax: item.unitMax,
+      lineTotal: item.lineMin,
+      lineMin: item.lineMin,
+      lineMax: item.lineMax,
+      priceLabel: formatModulePriceRange(locale, item.lineMin, item.lineMax, "PLN"),
     }));
 
     return {
       categoryId,
       packageId: selectedPackageId,
-      packageName,
-      priceLabel: isCustom ? copy.customProject.priceLabel : priceLabel,
-      minPrice: pkg?.minPrice,
-      maxPrice: pkg?.maxPrice,
-      currency: pkg?.currency,
+      packageName: isCustom ? copy.customProject.landingName : packageName,
+      priceLabel,
+      minPrice: isCustom ? LANDING_BASE.minPrice : pkg?.minPrice,
+      maxPrice: isCustom ? LANDING_BASE.maxPrice : pkg?.maxPrice,
+      currency: isCustom ? LANDING_BASE.currency : pkg?.currency,
       isCustomProject: isCustom,
       moduleIds: extraModuleIds,
       moduleNames: selectedModuleLabels,
       billableExtras: billableExtrasView,
-      languageQuantity: selectedModules.has("languages") ? languageQuantity : undefined,
+      languageQuantity:
+        selectedModules.has("languages") || packageHasModule(selectedPackageId, "languages")
+          ? languageQuantity
+          : undefined,
       estimateMin: priceEstimate?.estimateMin,
       estimateMax: priceEstimate?.estimateMax,
       estimateLabel: priceEstimate
@@ -381,7 +424,11 @@ export function OfferExperience({
 
   const toggleModule = (id: OfferModuleId) => {
     const availability = getModuleAvailability(selectedPackageId, id, selectedModules);
-    if (availability.state === "included" || availability.state === "bundled") {
+    if (
+      availability.state === "included" ||
+      availability.state === "bundled" ||
+      availability.state === "blocked"
+    ) {
       return;
     }
     setSelectedModules((current) => {
@@ -389,19 +436,28 @@ export function OfferExperience({
       if (draft.has(id)) {
         draft.delete(id);
         if (id === "languages") {
-          setLanguageQuantity(DEFAULT_LANGUAGE_QUANTITY);
+          setLanguageQuantity(
+            getIncludedLanguageCount(selectedPackageId) > 0 ? 0 : DEFAULT_LANGUAGE_QUANTITY,
+          );
         }
       } else {
         draft.add(id);
+        if (id === "languages") {
+          setLanguageQuantity(DEFAULT_LANGUAGE_QUANTITY);
+        }
       }
       return applyExtrasReconciliation(selectedPackageId, draft);
     });
   };
 
   const adjustLanguageQuantity = (delta: number) => {
-    setLanguageQuantity((current) =>
-      Math.min(MAX_LANGUAGE_QUANTITY, Math.max(MIN_LANGUAGE_QUANTITY, current + delta)),
-    );
+    const minQty =
+      getIncludedLanguageCount(selectedPackageId) > 0 && !selectedModules.has("languages")
+        ? MIN_EXTRA_LANGUAGE_QUANTITY
+        : packageHasModule(selectedPackageId, "languages")
+          ? MIN_EXTRA_LANGUAGE_QUANTITY
+          : MIN_LANGUAGE_QUANTITY;
+    setLanguageQuantity((current) => Math.min(MAX_LANGUAGE_QUANTITY, Math.max(minQty, current + delta)));
   };
 
   const handlePdf = () => {
@@ -462,25 +518,60 @@ export function OfferExperience({
       </aside>
 
       {isCustomTab ? (
-        <>
-          <section className="offer-experience-section offer-custom-tab-panel" aria-label={copy.customProject.title}>
-            <h3>{copy.customProject.title}</h3>
-            <p className="offer-experience-muted">{copy.customProject.description}</p>
-            <p className="offer-experience-price">{copy.customProject.priceLabel}</p>
-            <p className="offer-experience-muted">{copy.modulesSubtitle}</p>
-            {onEnquire ? (
-              <div className="offer-experience-actions">
-                <button type="button" className="primary-button offer-package-cta" onClick={fireEnquire}>
-                  {copy.stickyBar.enquireCta}
-                  <ArrowRight size={16} />
-                </button>
+        <section
+          className="offer-experience-section offer-custom-tab-panel"
+          aria-label={copy.customProject.title}
+        >
+          <h3>{copy.customProject.title}</h3>
+          <p className="offer-experience-muted">{copy.customProject.configuratorIntro}</p>
+          <article className="offer-experience-card offer-package-selected offer-landing-base">
+            <div className="offer-experience-card-top">
+              <div className="offer-experience-card-icon">
+                <Globe size={20} aria-hidden />
               </div>
-            ) : null}
-          </section>
-        </>
-      ) : null}
-
-      {!isCustomTab ? (
+              <div className="offer-experience-card-head">
+                <div>
+                  <h4>{copy.customProject.landingName}</h4>
+                </div>
+                <span className="offer-experience-badge offer-selected-badge">
+                  {copy.customProject.landingLockedLabel}
+                </span>
+              </div>
+            </div>
+            <div>
+              <div className="offer-experience-price" style={{ whiteSpace: "nowrap" }}>
+                {formatOfferPriceRange(
+                  locale,
+                  LANDING_BASE.minPrice,
+                  LANDING_BASE.maxPrice,
+                  LANDING_BASE.currency,
+                )}
+              </div>
+              <p className="offer-experience-price-caption">
+                {copy.customProject.landingPriceCaption}
+              </p>
+            </div>
+            <ul className="offer-experience-benefits">
+              {copy.customProject.landingIncludes.map((item) => (
+                <li key={item}>
+                  <Check size={14} aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="offer-experience-details">
+              <p className="offer-experience-muted">
+                <strong>{copy.excludesLabel}</strong>
+              </p>
+              <ul className="offer-list offer-list-muted">
+                {copy.customProject.landingExcludes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </section>
+      ) : (
       <section
         ref={packagesSectionRef}
         className="offer-experience-grid"
@@ -516,7 +607,9 @@ export function OfferExperience({
                 </div>
               </div>
               <div>
-                <div className="offer-experience-price">{priceLabel}</div>
+                <div className="offer-experience-price" style={{ whiteSpace: "nowrap" }}>
+                  {priceLabel}
+                </div>
                 <p className="offer-experience-price-caption">{pkgCopy.priceCaption}</p>
               </div>
               <p className="offer-experience-muted">
@@ -585,14 +678,57 @@ export function OfferExperience({
           );
         })}
       </section>
-      ) : null}
+      )}
 
       {!isCustomTab ? (
+        <section className="offer-experience-section">
+          <div className="offer-experience-heading">
+            <h4>{copy.comparisonTitle}</h4>
+            <button
+              type="button"
+              className="offer-experience-ghost"
+              onClick={() => setComparisonOpen((value) => !value)}
+              aria-expanded={comparisonOpen}
+            >
+              {comparisonOpen ? copy.comparisonToggleHide : copy.comparisonToggleShow}
+            </button>
+          </div>
+          {comparisonOpen ? (
+            <div className="offer-experience-comparison-wrap">
+              <table className="offer-experience-comparison">
+                <thead>
+                  <tr>
+                    <th scope="col"> </th>
+                    {packages.map((pkg) => (
+                      <th key={pkg.id} scope="col">
+                        {copy.packages[pkg.id].name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonFeatureKeys.map((featureKey) => (
+                    <tr key={featureKey}>
+                      <th scope="row">{copy.comparisonFeatureLabels[featureKey]}</th>
+                      {packages.map((pkg) => (
+                        <td key={pkg.id}>
+                          <ComparisonCell value={pkg.comparison[featureKey]} copy={copy} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
       <>
       <section ref={modulesSectionRef} className="offer-experience-section">
-        <h4>{copy.modulesTitle}</h4>
-        <p className="offer-experience-muted">{copy.modulesSubtitle}</p>
-        <p className="offer-experience-muted">{copy.modulesAddonsNote}</p>
+        {!isCustomTab ? (
+          <p className="offer-experience-muted">{copy.modulesAddonsNote}</p>
+        ) : null}
         {includedNotice ? (
           <p className="offer-included-notice" role="status">
             {includedNotice}
@@ -609,16 +745,47 @@ export function OfferExperience({
               selectedModules,
             );
             const state = availability.state;
-            const isLocked = state === "included" || state === "bundled";
-            const line =
-              moduleId === "languages"
-                ? getExtraLineTotal(moduleId, languageQuantity)
-                : getExtraLineTotal(moduleId);
-            const priceLabel = formatFromPrice(locale, line.lineTotal, definition.currency);
+            const isLocked = state === "included" || state === "bundled" || state === "blocked";
+            const range = getModulePriceRange(selectedPackageId, moduleId, selectedModules);
+            const line = getExtraLineTotals(
+              selectedPackageId,
+              moduleId,
+              selectedModules,
+              languageQuantity,
+            );
+            const priceLabel = formatModulePriceRange(
+              locale,
+              state === "selected" || (moduleId === "languages" && line.quantity > 0)
+                ? line.lineMin
+                : range.minPrice,
+              state === "selected" || (moduleId === "languages" && line.quantity > 0)
+                ? line.lineMax
+                : range.maxPrice,
+              definition.currency,
+            );
             const stateLabel =
               state === "bundled" && availability.bundledBy
                 ? copy.moduleBundledBy(copy.modules[availability.bundledBy].label)
-                : copy.moduleState[state];
+                : state === "blocked"
+                  ? copy.moduleRequiresBookings
+                  : copy.moduleState[state];
+            const description =
+              moduleId === "payments" &&
+              (packageHasModule(selectedPackageId, "shop") || selectedModules.has("shop"))
+                ? copy.modules.payments.shopContextNote ?? mod.description
+                : moduleId === "shop" &&
+                    (packageHasModule(selectedPackageId, "orders") || selectedModules.has("orders"))
+                  ? copy.modules.shop.ordersAlreadyAddedNote ??
+                    copy.modules.shop.ordersIncludedNote ??
+                    mod.description
+                  : mod.description;
+            const showLanguageQty =
+              moduleId === "languages" &&
+              (state === "selected" ||
+                (state === "included" && getIncludedLanguageCount(selectedPackageId) > 0));
+            const languageMinQty = packageHasModule(selectedPackageId, "languages")
+              ? MIN_EXTRA_LANGUAGE_QUANTITY
+              : MIN_LANGUAGE_QUANTITY;
 
             return (
               <div
@@ -629,8 +796,8 @@ export function OfferExperience({
                   type="button"
                   role="checkbox"
                   aria-checked={state === "selected"}
-                  aria-disabled={isLocked}
-                  disabled={isLocked}
+                  aria-disabled={isLocked && !showLanguageQty}
+                  disabled={isLocked && moduleId !== "languages"}
                   className="offer-module-select"
                   onClick={() => toggleModule(moduleId)}
                 >
@@ -639,32 +806,40 @@ export function OfferExperience({
                   </span>
                   <span className="offer-experience-module-check" aria-hidden>
                     {state === "selected" ? <Check size={14} /> : null}
-                    {isLocked ? <Lock size={14} /> : null}
+                    {state === "included" || state === "bundled" ? <Lock size={14} /> : null}
+                    {state === "blocked" ? <Lock size={14} /> : null}
                     {state === "available" ? <Plus size={14} /> : null}
                   </span>
                   <span className="offer-experience-module-text">
                     <strong>{mod.label}</strong>
-                    <span className="offer-experience-muted">{mod.description}</span>
-                    {!isLocked ? (
-                      <span className="offer-module-price">{priceLabel}</span>
+                    <span className="offer-experience-muted">{description}</span>
+                    {state !== "included" && state !== "bundled" ? (
+                      <span className="offer-module-price" style={{ whiteSpace: "nowrap" }}>
+                        {priceLabel}
+                      </span>
                     ) : null}
                     <span className="offer-module-state-label">{stateLabel}</span>
                   </span>
                 </button>
-                {state === "selected" && moduleId === "languages" ? (
+                {showLanguageQty ? (
                   <div className="offer-module-qty" onClick={(event) => event.stopPropagation()}>
                     <button
                       type="button"
                       className="offer-experience-ghost offer-module-qty-btn"
                       aria-label={copy.moduleLanguageDecrease}
-                      disabled={languageQuantity <= MIN_LANGUAGE_QUANTITY}
+                      disabled={languageQuantity <= languageMinQty}
                       onClick={() => adjustLanguageQuantity(-1)}
                     >
                       −
                     </button>
                     <span className="offer-module-qty-value">
                       {copy.moduleLanguageQtyLabel(languageQuantity)} ×{" "}
-                      {formatFromPrice(locale, definition.minPrice, definition.currency)}
+                      {formatModulePriceRange(
+                        locale,
+                        definition.minPrice,
+                        definition.maxPrice,
+                        definition.currency,
+                      )}
                     </span>
                     <button
                       type="button"
@@ -684,7 +859,49 @@ export function OfferExperience({
         <p className="offer-experience-modules-summary">{copy.modulesSelectedSummary(selectedModuleLabels)}</p>
       </section>
 
-      {(selectedPackageId || extraModuleIds.length > 0) && onEnquire ? (
+      {cheaperPackage ? (
+        <p className="offer-cheaper-package-banner" role="status">
+          {copy.customProject.cheaperPackageBanner({
+            packageName: copy.packages[cheaperPackage.packageId].name,
+            packagePathLabel: formatOfferPriceRange(
+              locale,
+              cheaperPackage.pathMin,
+              cheaperPackage.pathMax,
+              "PLN",
+            ),
+            savingLabel: formatOfferPriceRange(
+              locale,
+              cheaperPackage.savingMin,
+              cheaperPackage.savingMax,
+              "PLN",
+            ),
+          })}
+        </p>
+      ) : null}
+
+      {priceEstimate && (isCustomTab || (selectedPackageId && selectedPackageId !== CUSTOM_PROJECT_ID)) ? (
+        <OfferStickyBar
+          copy={copy}
+          packageName={
+            isCustomTab
+              ? copy.customProject.landingName
+              : selectedPackageId && selectedPackageId !== CUSTOM_PROJECT_ID
+                ? copy.packages[selectedPackageId].name
+                : copy.projectSummary.noPackage
+          }
+          priceLabel={formatOfferPriceRange(
+            locale,
+            priceEstimate.estimateMin,
+            priceEstimate.estimateMax,
+            "PLN",
+          )}
+          extraCount={billableExtras.length}
+          showZeroExtras={isCustomTab}
+          onEnquire={onEnquire ? fireEnquire : undefined}
+        />
+      ) : null}
+
+      {!isCustomTab && (selectedPackageId || extraModuleIds.length > 0) && onEnquire ? (
         <section className="offer-experience-section offer-project-summary">
           <h4>{copy.projectSummary.title}</h4>
           <dl className="offer-project-summary-dl">
@@ -721,7 +938,7 @@ export function OfferExperience({
                       {copy.modules[item.id].label}
                       {item.quantity > 1 ? ` × ${item.quantity}` : ""}
                       {" — "}
-                      {formatFromPrice(locale, item.lineTotal, "PLN")}
+                      {formatModulePriceRange(locale, item.lineMin, item.lineMax, "PLN")}
                     </span>
                     <button
                       type="button"
@@ -774,63 +991,7 @@ export function OfferExperience({
         </section>
       ) : null}
 
-      {selectedPackageId && onEnquire ? (
-        <OfferStickyBar
-          copy={copy}
-          packageName={buildConfigPayload().packageName}
-          priceLabel={
-            buildConfigPayload().estimateLabel ??
-            buildConfigPayload().priceLabel ??
-            ""
-          }
-          extraCount={extraModuleIds.length}
-          onEnquire={fireEnquire}
-        />
-      ) : null}
-
-      <section className="offer-experience-section">
-        <div className="offer-experience-heading">
-          <h4>{copy.comparisonTitle}</h4>
-          <button
-            type="button"
-            className="offer-experience-ghost"
-            onClick={() => setComparisonOpen((value) => !value)}
-            aria-expanded={comparisonOpen}
-          >
-            {comparisonOpen ? copy.comparisonToggleHide : copy.comparisonToggleShow}
-          </button>
-        </div>
-        {comparisonOpen ? (
-          <div className="offer-experience-comparison-wrap">
-            <table className="offer-experience-comparison">
-              <thead>
-                <tr>
-                  <th scope="col"> </th>
-                  {packages.map((pkg) => (
-                    <th key={pkg.id} scope="col">
-                      {copy.packages[pkg.id].name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonFeatureKeys.map((featureKey) => (
-                  <tr key={featureKey}>
-                    <th scope="row">{copy.comparisonFeatureLabels[featureKey]}</th>
-                    {packages.map((pkg) => (
-                      <td key={pkg.id}>
-                        <ComparisonCell value={pkg.comparison[featureKey]} copy={copy} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-      </section>
-
-      {maintenancePlansPublished ? (
+      {!isCustomTab && maintenancePlansPublished ? (
         <section className="offer-experience-section">
           <h4>{copy.maintenance.title}</h4>
           <p className="offer-experience-muted">{copy.maintenance.intro}</p>
@@ -865,13 +1026,14 @@ export function OfferExperience({
               <ArrowRight size={16} />
             </button>
           ) : null}
-          <button type="button" className="offer-experience-ghost" onClick={handlePdf}>
-            {copy.closing.secondaryCta}
-          </button>
+          {!isCustomTab ? (
+            <button type="button" className="offer-experience-ghost" onClick={handlePdf}>
+              {copy.closing.secondaryCta}
+            </button>
+          ) : null}
         </div>
       </section>
       </>
-      ) : null}
     </div>
   );
 }

@@ -8,7 +8,6 @@ import {
 } from "react";
 import {
   ArrowLeft,
-  CalendarDays,
   FolderKanban,
   Gauge,
   CircleHelp,
@@ -226,11 +225,6 @@ export default function Home() {
     weekday: "long",
     month: "long",
     day: "numeric",
-  }).format(now);
-  const desktopDateDay = new Intl.DateTimeFormat(locale, { day: "numeric" }).format(now);
-  const desktopDateLabel = new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    month: "short",
   }).format(now);
   const isDesktopLockscreenVisible = desktopLockscreenState !== "unlocked";
 
@@ -580,7 +574,14 @@ export default function Home() {
           }}
         />
       ),
-      about: <AboutWindow locale={locale} copy={copy} />,
+      about: (
+        <AboutWindow
+          locale={locale}
+          copy={copy}
+          onOpenOffers={() => openFromIcon("offers")}
+          onOpenContact={() => openFromIcon("contact")}
+        />
+      ),
       tech: <TechStackWindow locale={locale} copy={copy} />,
       contact: (
         <ContactWindow
@@ -827,15 +828,6 @@ export default function Home() {
                 </div>
               ) : null}
             </div>
-          </div>
-          <div className="system-status-date" aria-label={desktopDate}>
-            <span className="system-status-date-icon" aria-hidden="true">
-              <CalendarDays size={16} />
-            </span>
-            <span className="system-status-date-copy">
-              <strong>{desktopDateDay}</strong>
-              <span>{desktopDateLabel}</span>
-            </span>
           </div>
         </div>
       </div>
