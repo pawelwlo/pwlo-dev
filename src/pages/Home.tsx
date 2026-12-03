@@ -779,10 +779,12 @@ export default function Home() {
 
       <div className="system-menu-bar" aria-label="macOS style menu bar">
         <div className="system-menu-bar-section system-menu-bar-left">
-          <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
-            <span className="system-status-brand-name">pwlo</span><span className="system-status-brand-tld">.dev</span>
-            <span className="system-status-brand-icon" aria-hidden="true">&lt;/&gt;</span>
-          </span>
+          {activeWindow ? (
+            <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
+              <span className="system-status-brand-name">pwlo</span><span className="system-status-brand-tld">.dev</span>
+              <span className="system-status-brand-icon" aria-hidden="true">&lt;/&gt;</span>
+            </span>
+          ) : null}
         </div>
         <div className="system-menu-bar-section system-menu-bar-center" aria-hidden="true" />
 
