@@ -430,17 +430,15 @@ export function OsHomeLayout({
         brandTitle={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
       />
 
-      <header className="os-topbar mobile-status-bar" aria-label={homeTitle} aria-hidden={isLockscreenVisible}>
+      <header className="os-topbar mobile-status-bar" aria-hidden={isLockscreenVisible}>
         <div className="os-topbar-left">
-          {!isHomeActive ? (
-            <span className="os-topbar-brand" aria-label="pwlo.dev">
-              <span className="os-topbar-brand-name">pwlo</span>
-              <span className="os-topbar-brand-tld">.dev</span>
-              <span className="os-topbar-brand-icon" aria-hidden="true">
-                &lt;/&gt;
-              </span>
+          <span className="os-topbar-brand" aria-label="pwlo.dev">
+            <span className="os-topbar-brand-name">pwlo</span>
+            <span className="os-topbar-brand-tld">.dev</span>
+            <span className="os-topbar-brand-icon" aria-hidden="true">
+              &lt;/&gt;
             </span>
-          ) : null}
+          </span>
         </div>
         <div className="os-topbar-title" aria-hidden="true" />
         <div className="os-topbar-right os-topbar-actions">

@@ -99,15 +99,12 @@ export function BootSequence({ message, onExitStart, onComplete }: BootSequenceP
       aria-label={message}
     >
       <div className="boot-content">
-        <div className="boot-logo">
-          <img
-            src="/logo.png"
-            alt=""
-            width={100}
-            height={100}
-            style={{ objectFit: "contain", opacity: 0.9 }}
-            aria-hidden="true"
-          />
+        <div className="boot-logo" aria-hidden="true">
+          <span className="boot-logo-mark">&lt;/&gt;</span>
+          <span className="boot-logo-wordmark">
+            <span className="boot-logo-name">pwlo</span>
+            <span className="boot-logo-tld">.dev</span>
+          </span>
         </div>
         <div className="boot-text">{message}</div>
         <div className="boot-percentage">{progress}%</div>

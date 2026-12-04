@@ -961,7 +961,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resize: (title) => `Resize ${title}`,
     },
     bootMessages: {
-      system: "loading pwloOS",
+      system: "loading…",
       themeDark: "loading dark mode",
       themeLight: "loading light mode",
       langEn: "loading english version",
@@ -1301,7 +1301,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resize: (title) => `Zmień rozmiar ${title}`,
     },
     bootMessages: {
-      system: "ładowanie pwloOS",
+      system: "ładowanie…",
       themeDark: "ładowanie trybu ciemnego",
       themeLight: "ładowanie trybu jasnego",
       langEn: "ładowanie wersji angielskiej",
@@ -1642,7 +1642,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resize: (title) => `Größe von ${title} ändern`,
     },
     bootMessages: {
-      system: "pwloOS wird geladen",
+      system: "wird geladen…",
       themeDark: "dunkler modus wird geladen",
       themeLight: "heller modus wird geladen",
       langEn: "englische version wird geladen",

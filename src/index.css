@@ -1671,7 +1671,12 @@ html.locale-boot-pending body {
 }
 
 .portfolio-shell:not(.portfolio-shell-locked) {
+  padding-top: 0;
   padding-bottom: 0;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 
 .portfolio-shell:not(.portfolio-shell-locked) .site-footer {
@@ -3610,6 +3615,52 @@ html.locale-boot-pending body {
   padding-bottom: calc(28px + env(safe-area-inset-bottom));
 }
 
+/* Home (unlocked): one viewport, no page scroll — same idea as desktop */
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) .os-topbar.mobile-status-bar {
+  /* Floated controls only — no reserved layout height */
+  position: fixed;
+}
+
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) .os-home-surface {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow: hidden;
+}
+
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) .os-home-layout--hero {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) .os-home-brand-slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.os-shell[data-os-mode="home"]:not(.os-shell-locked) .home-footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
 :root[data-theme="dark"] .os-shell {
   --os-border: rgba(255, 255, 255, 0.1);
   --os-surface: rgba(18, 22, 30, 0.76);
@@ -4160,7 +4211,7 @@ html.locale-boot-pending body {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 72px - env(safe-area-inset-bottom));
+  min-height: 0;
   transition:
     opacity 220ms var(--os-ease-standard),
     transform 220ms var(--os-ease-standard);
@@ -6337,7 +6388,41 @@ html.locale-boot-pending body {
 }
 
 .boot-logo {
-  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 28px;
+}
+
+.boot-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: #f3e308;
+  color: #2c4c5c;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.boot-logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(1.85rem, 5vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.boot-logo-name {
+  color: #b8bfc1;
+}
+
+.boot-logo-tld {
+  color: #f3e308;
 }
 
 .boot-text {
