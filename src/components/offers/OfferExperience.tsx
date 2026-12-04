@@ -552,16 +552,18 @@ export function OfferExperience({
                 </li>
               ))}
             </ul>
-            <div className="offer-experience-details">
-              <p className="offer-experience-muted">
-                <strong>{copy.excludesLabel}</strong>
-              </p>
-              <ul className="offer-list offer-list-muted">
-                {copy.customProject.landingExcludes.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            {copy.customProject.landingExcludes.length > 0 ? (
+              <div className="offer-experience-details">
+                <p className="offer-experience-muted">
+                  <strong>{copy.excludesLabel}</strong>
+                </p>
+                <ul className="offer-list offer-list-muted">
+                  {copy.customProject.landingExcludes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </article>
         </section>
       ) : (

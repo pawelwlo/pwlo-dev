@@ -316,7 +316,7 @@ const plCopy: OfferCopy = {
     headline: "Ty rozwijasz swój biznes. Ja zajmuję się technologią.",
     description:
       "Niezależnie od tego, czy potrzebujesz profesjonalnej strony internetowej, systemu rezerwacji, sklepu czy własnej aplikacji, pomogę Ci stworzyć rozwiązanie dopasowane do Twoich potrzeb.",
-    supporting: "Indywidualny projekt. Przejrzyste ceny. Możliwość rozbudowy.",
+    supporting: "Indywidualnie dopasowany projekt to elastyczność i możliwość rozbudowy.",
   },
   setupLabel: "Wdrożenie (netto)",
   pricingNote:
@@ -329,7 +329,7 @@ const plCopy: OfferCopy = {
   showDetailsLabel: "Zobacz pełny zakres funkcji",
   hideDetailsLabel: "Ukryj szczegóły",
   includesLabel: "Szczegółowy zakres",
-  excludesLabel: "Poza standardowym zakresem",
+  excludesLabel: "Polecane dodatki",
   modulesTitle: "Twój biznes. Twoje rozwiązanie.",
   modulesSubtitle:
     "Każda firma działa inaczej. Nie musisz płacić za funkcje, których nie potrzebujesz. Możemy dopasować wybrany pakiet lub stworzyć indywidualne rozwiązanie.",
@@ -361,15 +361,13 @@ const plCopy: OfferCopy = {
       "Jeden formularz kontaktowy",
       "Działa na telefonie",
       "Podstawowa widoczność w Google",
-    ],
-    landingExcludes: [
-      "Mapa",
+      "Mapa lokalizacji",
       "Godziny otwarcia",
       "FAQ",
       "Podstrony",
       "Galeria",
-      "Samodzielna edycja treści",
     ],
+    landingExcludes: [],
     landingLockedLabel: "Baza projektu",
     cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
       `Ten zakres wychodzi taniej jako ${packageName}: ${packagePathLabel}. Oszczędność ${savingLabel}. Pakiet zawiera też pełniejszą stronę niż landing.`,
@@ -996,7 +994,7 @@ const enCopy: OfferCopy = {
     headline: "You grow your business. I handle the technology.",
     description:
       "Whether you need a professional website, booking system, online shop, or your own app, I'll help you build something tailored to your needs.",
-    supporting: "Custom project. Transparent pricing. Room to grow.",
+    supporting: "A tailored project means flexibility and room to grow.",
   },
   pricingNote:
     "Prices are indicative. You'll get an exact quote after we agree on scope. Hosting, domain, and third-party services are priced separately.",
@@ -1007,7 +1005,7 @@ const enCopy: OfferCopy = {
   showDetailsLabel: "See full feature scope",
   hideDetailsLabel: "Hide details",
   includesLabel: "Full scope",
-  excludesLabel: "Outside standard scope",
+  excludesLabel: "Recommended add-ons",
   modulesTitle: "Your business. Your solution.",
   modulesSubtitle:
     "Every business works differently. You don't have to pay for features you don't need. We can adapt a package or build something custom.",
@@ -1039,15 +1037,13 @@ const enCopy: OfferCopy = {
       "One contact form",
       "Works on mobile",
       "Basic Google visibility",
-    ],
-    landingExcludes: [
-      "Map",
+      "Location map",
       "Opening hours",
       "FAQ",
       "Subpages",
       "Gallery",
-      "Self-serve content editing",
     ],
+    landingExcludes: [],
     landingLockedLabel: "Project base",
     cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
       `This scope is cheaper as ${packageName}: ${packagePathLabel}. You save ${savingLabel}. The package also includes a fuller site than a landing.`,
@@ -1406,6 +1402,7 @@ const deCopy: OfferCopy = {
   selectPackageCta: "Dieses Paket wählen",
   selectedPackageCta: "Gewähltes Paket",
   selectedPackageBadge: "Gewählt",
+  excludesLabel: "Empfohlene Zusätze",
   customProject: {
     title: "Projekt nach Maß",
     description:
@@ -1423,15 +1420,13 @@ const deCopy: OfferCopy = {
       "Ein Kontaktformular",
       "Mobilfähig",
       "Grundsichtbarkeit in Google",
-    ],
-    landingExcludes: [
-      "Karte",
+      "Standortkarte",
       "Öffnungszeiten",
       "FAQ",
       "Unterseiten",
       "Galerie",
-      "Inhalte selbst bearbeiten",
     ],
+    landingExcludes: [],
     landingLockedLabel: "Projektbasis",
     cheaperPackageBanner: ({ packageName, packagePathLabel, savingLabel }) =>
       `Dieser Umfang ist günstiger als ${packageName}: ${packagePathLabel}. Ersparnis ${savingLabel}. Das Paket enthält auch eine vollständigere Website als eine Landingpage.`,
@@ -1534,7 +1529,7 @@ const deCopy: OfferCopy = {
     headline: "Sie entwickeln Ihr Geschäft. Ich kümmere mich um die Technik.",
     description:
       "Ob Website, Buchungssystem, Shop oder eigene App — ich helfe Ihnen, eine passende Lösung zu schaffen.",
-    supporting: "Individuelles Projekt. Transparente Preise. Wachstum möglich.",
+    supporting: "Ein individuell angepasstes Projekt bedeutet Flexibilität und Erweiterungsmöglichkeiten.",
   },
   pricingNote:
     "Preise sind Richtwerte. Das genaue Angebot folgt nach dem abgestimmten Umfang. Hosting, Domain und Drittanbieter werden separat geklärt.",
