@@ -79,7 +79,7 @@ const copyByLocale: Record<
     ],
     cta: "Visit pwlo.dev",
     footer: "You received this confirmation because you submitted the contact form on pwlo.dev. It is a transactional message, not a newsletter.",
-    signOff: "— Paweł Włodarczyk · pwlo.dev",
+    signOff: "— Paweł Jan Włodarczyk · pwlo.dev",
   },
   pl: {
     subject: "Otrzymaliśmy Twoją wiadomość — pwlo.dev",
@@ -99,7 +99,7 @@ const copyByLocale: Record<
     ],
     cta: "Odwiedź pwlo.dev",
     footer: "Otrzymałeś(-aś) to potwierdzenie, ponieważ wysłałeś(-aś) formularz kontaktowy na pwlo.dev. To wiadomość transakcyjna, nie newsletter.",
-    signOff: "— Paweł Włodarczyk · pwlo.dev",
+    signOff: "— Paweł Jan Włodarczyk · pwlo.dev",
   },
   de: {
     subject: "Wir haben Ihre Nachricht erhalten — pwlo.dev",
@@ -119,7 +119,7 @@ const copyByLocale: Record<
     ],
     cta: "pwlo.dev besuchen",
     footer: "Sie erhalten diese Bestätigung, weil Sie das Kontaktformular auf pwlo.dev abgeschickt haben. Das ist eine transaktionale Nachricht, kein Newsletter.",
-    signOff: "— Paweł Włodarczyk · pwlo.dev",
+    signOff: "— Paweł Jan Włodarczyk · pwlo.dev",
   },
 };
 

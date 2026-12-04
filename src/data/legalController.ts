@@ -1,6 +1,9 @@
 /**
  * Central legal/controller details for Privacy Policy and Impressum.
+ * Sourced from the Gewerbeanzeige Antragsbestätigung where applicable.
  * Do not invent VAT IDs, Handelsregister numbers, or professional credentials.
+ *
+ * Registration reference: GEWANZ-20261204-000043-OBZRJL (valid from 04.12.2026)
  */
 export const LEGAL_LAST_UPDATED = "2026-12-04";
 
@@ -8,28 +11,55 @@ export const legalController = {
   /** Brand / trading name shown to the public */
   siteName: "pwlo.dev",
   websiteUrl: "https://pwlo.dev",
+  /** Public website contact (monitored business address for DDG) */
   contactEmail: "contact@pwlo.dev",
+  /**
+   * Phone from Gewerbeanzeige (Niederlassung).
+   * Digits as filed; normalised to common DE mobile grouping.
+   */
+  phone: "+49 176 57741567",
   /** Country of establishment — German law is the primary domestic framework */
   countryOfEstablishment: "Germany",
   countryOfEstablishmentCode: "DE",
-  /** Sole proprietorship — not a GmbH, UG, or other registered company */
-  businessStructure: "Einzelunternehmen",
-  businessStructureEn: "sole proprietorship (Einzelunternehmen)",
-  businessStructurePl: "jednoosobowa działalność gospodarcza (Einzelunternehmen)",
+  /**
+   * Legal form as determined on the Gewerbeanzeige:
+   * "nicht eingetragenes Einzelunternehmen"
+   */
+  businessStructure: "nicht eingetragenes Einzelunternehmen",
+  businessStructureEn: "unregistered sole proprietorship (nicht eingetragenes Einzelunternehmen)",
+  businessStructurePl:
+    "niezarejestrowana w rejestrze handlowym jednoosobowa działalność gospodarcza (nicht eingetragenes Einzelunternehmen)",
   /** Trade classification under German commercial practice */
   businessClassification: "Gewerbetreibender",
   businessClassificationEn: "trader (Gewerbetreibender)",
   businessClassificationPl: "przedsiębiorca prowadzący działalność gospodarczą (Gewerbetreibender)",
-  /** Natural-person owner / data controller */
-  legalName: "Paweł Włodarczyk",
-  postalAddress: "Faukenstr. 21, 82467 Garmisch-Partenkirchen",
+  /**
+   * Geschäftsbezeichnung from Gewerbeanzeige
+   * (business designation / trade description filed with the authority).
+   */
+  businessDesignation:
+    "pwlo.dev - Webentwicklung, Website-Erstellung, Entwicklung und Betrieb von Webanwendungen und SaaS-Produkten sowie digitale Dienstleistungen und Software-Abonnements.",
+  /** Activity focus (Schwerpunkt) from Gewerbeanzeige */
+  businessActivityFocus:
+    "Webentwicklung, Website-Erstellung sowie Entwicklung und Betrieb von Webanwendungen und SaaS-Produkten",
+  /**
+   * Natural-person owner as filed (Inhaber: Wlodarczyk, Pawel Jan).
+   * Polish diacritics restored for correct spelling of the same legal person.
+   */
+  legalName: "Paweł Jan Włodarczyk",
+  /** Street address as on the Gewerbeanzeige (Faukenstraße 21) */
+  postalAddress: "Faukenstraße 21, 82467 Garmisch-Partenkirchen",
+  postalCountry: "Deutschland",
   /**
    * Optional VAT ID — only publish when a real USt-IdNr. has been issued.
    * Empty string = omit the VAT section from the public Impressum.
    */
   vatId: "",
   /** Content responsibility (MStV § 18) — same natural person as owner */
-  responsibleForContent: "Paweł Włodarczyk",
+  responsibleForContent: "Paweł Jan Włodarczyk",
+  /** Gewerbeanzeige reference (internal / docs; not a Handelsregister number) */
+  gewerbeReference: "GEWANZ-20261204-000043-OBZRJL",
+  gewerbeValidFrom: "2026-12-04",
 } as const;
 
 /** Manual go-live tasks that must not be invented for public pages */

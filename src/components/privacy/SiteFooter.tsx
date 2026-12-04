@@ -23,7 +23,7 @@ export function SiteFooter({
 }: SiteFooterProps) {
   return (
     <footer className={`home-footer${variant === "desktop" ? " home-footer--desktop" : ""}`}>
-      <span className="home-footer-copy">© 2026 Paweł Włodarczyk</span>
+      <span className="home-footer-copy">© 2026 Paweł Jan Włodarczyk</span>
       <span className="home-footer-meta">{builtWith}</span>
       <span className="home-footer-links">
         <Link className="home-footer-link" to={getPrivacyPolicyPath(locale)}>

@@ -698,7 +698,7 @@ export const copyByLocale: Record<Locale, Copy> = {
         title: "Privacy Notice",
         message:
           "This site uses essential technologies required for basic operation (for example language and privacy-preference storage). Optional Vercel Web Analytics is off until you opt in. You can reject analytics and still use the site. Change your choice later via Cookie Settings.",
-        welcome: "Welcome to pwloOS\n\nA modern web developer workspace\n\nDesigned by\nPaweł Włodarczyk",
+        welcome: "Welcome to pwloOS\n\nA modern web developer workspace\n\nDesigned by\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Privacy consents",
         cookiesConsent: "I accept essential cookies required for system functionality.",
         termsConsent: "I accept the terms of use.",
@@ -768,7 +768,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     about: {
       eyebrow: "ABOUT ME",
       title: "About me",
-      name: "Paweł Włodarczyk",
+      name: "Paweł Jan Włodarczyk",
       role: "Your partner in building modern websites.",
       location: "Garmisch-Partenkirchen, DE · Poznań, PL",
       photoPlaceholder: "Photo placeholder",
@@ -1040,7 +1040,7 @@ export const copyByLocale: Record<Locale, Copy> = {
         title: "Powiadomienie prywatnosci",
         message:
           "Ta witryna używa niezbędnych technologii do podstawowego działania (np. język i zapis preferencji prywatności). Opcjonalna Vercel Web Analytics jest wyłączona, dopóki nie wyrazisz zgody. Możesz odrzucić analitykę i nadal korzystać z witryny. Preferencje zmienisz później w Ustawieniach plików cookie.",
-        welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Włodarczyk",
+        welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Zgody prywatnosci",
         cookiesConsent: "Akceptuję minimalne cookies wymagane do działania systemu.",
         termsConsent: "Akceptuję regulamin.",
@@ -1111,7 +1111,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     about: {
       eyebrow: "Profil",
       title: "O mnie",
-      name: "Paweł Włodarczyk",
+      name: "Paweł Jan Włodarczyk",
       role: "Twój partner w tworzeniu nowoczesnych stron i aplikacji internetowych.",
       location: "Garmisch-Partenkirchen, DE · Poznań, PL",
       photoPlaceholder: "Miejsce na zdjęcie",
@@ -1382,7 +1382,7 @@ export const copyByLocale: Record<Locale, Copy> = {
         title: "Datenschutzhinweis",
         message:
           "Diese Website nutzt essenzielle Technologien für den Grundbetrieb (z. B. Sprache und Speicherung von Datenschutzpräferenzen). Optionale Vercel Web Analytics bleibt aus, bis Sie einwilligen. Sie können Analytics ablehnen und die Website weiter nutzen. Ihre Wahl können Sie später in den Cookie-Einstellungen ändern.",
-        welcome: "Willkommen bei pwloOS\n\nEin moderner Web-Entwickler-Arbeitsplatz\n\nEntworfen von\nPaweł Włodarczyk",
+        welcome: "Willkommen bei pwloOS\n\nEin moderner Web-Entwickler-Arbeitsplatz\n\nEntworfen von\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Datenschutz-Zustimmungen",
         cookiesConsent: "Ich akzeptiere essenzielle Cookies, die für die Systemfunktion erforderlich sind.",
         termsConsent: "Ich akzeptiere die Nutzungsbedingungen.",
@@ -1453,7 +1453,7 @@ export const copyByLocale: Record<Locale, Copy> = {
     about: {
       eyebrow: "Profil",
       title: "Über mich",
-      name: "Paweł Włodarczyk",
+      name: "Paweł Jan Włodarczyk",
       role: "Ihr Partner für moderne Websites.",
       location: "Garmisch-Partenkirchen, DE · Poznań, PL",
       photoPlaceholder: "Platzhalter für Foto",
