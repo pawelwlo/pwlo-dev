@@ -200,7 +200,7 @@ const impressumSections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: `As a ${businessStructureEn}, the provider is not entered in the commercial register (Handelsregister). No Handelsregister number is published.`,
+          text: `As an ${businessStructureEn}, the provider is not entered in the commercial register (Handelsregister). No Handelsregister number is published.`,
         },
       ],
       pl: [
@@ -443,7 +443,7 @@ const impressumShell: Record<
   en: {
     eyebrow: "Legal",
     title: "Impressum",
-    lede: `Provider identification for ${siteName} under German DDG. Operated from Germany by ${legalName} as a ${businessStructureEn} (${businessClassificationEn}).`,
+    lede: `Provider identification for ${siteName} under German DDG. Operated from Germany by ${legalName} as an ${businessStructureEn} (${businessClassificationEn}).`,
     backLabel: "← Back to pwlo.dev",
   },
   pl: {

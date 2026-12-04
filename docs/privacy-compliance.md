@@ -59,9 +59,9 @@ Last reviewed: 4 December 2026.
 | Purpose | Serve the static/frontend app; aggregated traffic measurement when opted in |
 | Categories | Request/hosting metadata; analytics page views / referrers / coarse geo / device (no custom PII events) |
 | Processing locations | Published materials describe primary facilities commonly **outside the EEA (US)** for hosting/analytics |
-| DPA | Published: https://vercel.com/legal/dpa — applicability stated for **Pro and Enterprise** customers. **Do not assume the published DPA applies without confirming plan + executed agreement** |
+| DPA | Published: https://vercel.com/legal/dpa — applicability stated for **Pro and Enterprise** customers. **Hobby is not covered and does not allow commercial use** |
 | Transfer safeguards | As described in Vercel’s published DPA/terms when the DPA applies |
-| Outstanding | Confirm live subscription plan; confirm whether an executed DPA is on file; review Analytics + hosting subprocessors |
+| Outstanding | **Upgrade to Pro (or Enterprise) if still on Hobby**, then confirm the published DPA applies / is on file; review Analytics + hosting subprocessors; ensure Web Analytics is enabled in the project dashboard |
 
 Never invent signed agreements. Public Privacy Policy text summarises published provider descriptions and the known Supabase region; unresolved contract status stays in this document.
 
@@ -155,7 +155,7 @@ Deletes **only** when:
 
 Logging table `contact_submission_purge_log` stores timestamps and **aggregate counts only** — never names/emails/messages.
 
-**Automatic deletion is not operational until a schedule is configured and verified** in the live project. The public policy describes the coded rules and states that purge runs when the job is invoked — it does not claim a live daily schedule.
+**No automatic daily purge is claimed as live.** Until a schedule is configured and verified, the controller deletes eligible enquiries **manually** after ~12 months (ordinary) / ~90 days (spam), excluding `converted_to_client` and `legal_hold`. The public Privacy Policy states this manual practice.
 
 ### Changing retention
 
@@ -306,12 +306,12 @@ Legal framing used in the published notices:
 - [x] Supabase primary DB region documented as West EU (Paris) / `eu-west-3`
 - [ ] Confirm Supabase DPA acceptance in the live account against the published DPA
 - [ ] Confirm Resend DPA acceptance in the live account
-- [ ] Confirm Vercel plan (Pro/Enterprise required for published DPA) and whether an executed agreement is on file
+- [ ] **Upgrade Vercel to Pro** if the project is on Hobby (commercial use + published DPA); confirm DPA on file
 - [x] Controller legal name, German address, and Einzelunternehmen / Gewerbetreibender structure set in `src/data/legalController.ts`
-- [ ] If a German USt-IdNr. is issued, set `legalController.vatId` and republish Impressum
+- [ ] If a German USt-IdNr. is issued, set `legalController.vatId` and republish Impressum; otherwise leave empty (nothing to show)
 - [ ] Confirm statutory retention periods with counsel for client/accounting records (may exceed 12 months)
 - [ ] Mark active clients (`converted_to_client`) / legal holds in the database
-- [ ] Configure and test scheduled purge; confirm log rows without PII
+- [ ] Configure and test scheduled purge **or** keep deleting manually per published periods; confirm log rows without PII when using the job
 - [ ] Confirm international transfer documentation (SCCs / TIAs) for each processor at account level
 - [ ] Run production RLS verification queries above
 - [ ] Run purge curl verification above
