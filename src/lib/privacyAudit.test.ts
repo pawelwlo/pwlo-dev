@@ -89,14 +89,16 @@ describe("privacy production-readiness audit", () => {
     expect(impressum.sections.length).toBeGreaterThan(0);
   });
 
-  it("centralizes Einzelunternehmen identity without public VAT placeholders", () => {
-    expect(legalController.legalName).toBe("Paweł Włodarczyk");
-    expect(legalController.postalAddress).toBe("Faukenstr. 21, 82467 Garmisch-Partenkirchen");
+  it("centralizes Gewerbe-registered Einzelunternehmen identity without public VAT placeholders", () => {
+    expect(legalController.legalName).toBe("Paweł Jan Włodarczyk");
+    expect(legalController.postalAddress).toBe("Faukenstraße 21, 82467 Garmisch-Partenkirchen");
+    expect(legalController.phone).toBe("+49 176 57741567");
     expect(legalController.siteName).toBe("pwlo.dev");
-    expect(legalController.businessStructure).toBe("Einzelunternehmen");
+    expect(legalController.businessStructure).toBe("nicht eingetragenes Einzelunternehmen");
     expect(legalController.businessClassification).toBe("Gewerbetreibender");
     expect(legalController.countryOfEstablishment).toBe("Germany");
-    expect(legalController.responsibleForContent).toBe("Paweł Włodarczyk");
+    expect(legalController.responsibleForContent).toBe("Paweł Jan Włodarczyk");
+    expect(legalController.gewerbeReference).toBe("GEWANZ-20261204-000043-OBZRJL");
     expect(legalController.vatId).toBe("");
     expect(blockingLegalPlaceholders).toEqual([]);
     expect(pendingLegalGoLiveTasks.some((task) => /USt-IdNr|VAT/i.test(task))).toBe(true);
@@ -118,10 +120,13 @@ describe("privacy production-readiness audit", () => {
       expect(impressum).toContain("pwlo.dev");
       expect(impressum).toContain("Einzelunternehmen");
       expect(impressum).toContain("Gewerbetreibender");
+      expect(impressum).toContain(legalController.phone);
+      expect(impressum).toContain("Faukenstraße");
+      expect(impressum).toContain("Webentwicklung");
       expect(impressum).toMatch(/DDG|Digitale-Dienste-Gesetz/);
       expect(impressum).not.toContain("§ 5 TMG");
       expect(impressum).not.toMatch(/TO BE CONFIRMED|PLACEHOLDER|\[VAT/i);
-      expect(impressum).toMatch(/not a GmbH|nie jest to GmbH|nicht um eine GmbH/i);
+      expect(impressum).toMatch(/not a GmbH|Nie jest to GmbH|nicht um eine GmbH/i);
       expect(getImpressumCopy(locale).sections.some((s) => s.id === "vat")).toBe(false);
     }
 
@@ -129,6 +134,7 @@ describe("privacy production-readiness audit", () => {
     expect(docs).toContain("Einzelunternehmen");
     expect(docs).toContain("Gewerbetreibender");
     expect(docs).toContain("DDG");
+    expect(docs).toContain("GEWANZ-20261204-000043-OBZRJL");
     expect(docs).toMatch(/VAT|USt-IdNr/);
   });
 

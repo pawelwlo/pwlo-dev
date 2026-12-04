@@ -25,8 +25,10 @@ const {
   siteName,
   websiteUrl,
   contactEmail,
+  phone,
   legalName,
   postalAddress,
+  postalCountry,
   vatId,
   responsibleForContent,
   countryOfEstablishment,
@@ -36,6 +38,8 @@ const {
   businessClassification,
   businessClassificationEn,
   businessClassificationPl,
+  businessDesignation,
+  businessActivityFocus,
 } = legalController;
 
 type SectionDef = {
@@ -62,17 +66,21 @@ const impressumSections: SectionDef[] = [
           type: "ul",
           items: [
             `Owner / legal name: ${legalName}`,
-            `Business / brand name: ${siteName}`,
+            `Business designation: ${businessDesignation}`,
             `Legal form: ${businessStructureEn}`,
             `Classification: ${businessClassificationEn}`,
             `Country of establishment: ${countryOfEstablishment}`,
-            `Address: ${postalAddress}`,
+            `Address: ${postalAddress}, ${postalCountry}`,
             `Website: ${websiteUrl}`,
           ],
         },
         {
           type: "p",
-          text: `${siteName} is operated by ${legalName} as a German sole proprietorship. It is not a GmbH, UG, or other registered company form.`,
+          text: `${siteName} is operated by ${legalName} as a German ${businessStructureEn}. It is not a GmbH, UG, or other company entered in the commercial register (Handelsregister).`,
+        },
+        {
+          type: "p",
+          text: `Main business activity: ${businessActivityFocus}.`,
         },
       ],
       pl: [
@@ -84,17 +92,21 @@ const impressumSections: SectionDef[] = [
           type: "ul",
           items: [
             `Właściciel / nazwa prawna: ${legalName}`,
-            `Nazwa działalności / marki: ${siteName}`,
+            `Oznaczenie działalności: ${businessDesignation}`,
             `Forma prawna: ${businessStructurePl}`,
             `Klasyfikacja: ${businessClassificationPl}`,
             `Kraj siedziby: Niemcy`,
-            `Adres: ${postalAddress}`,
+            `Adres: ${postalAddress}, ${postalCountry}`,
             `Witryna: ${websiteUrl}`,
           ],
         },
         {
           type: "p",
-          text: `${siteName} jest prowadzone przez ${legalName} jako niemiecka jednoosobowa działalność gospodarcza. Nie jest to GmbH, UG ani inna forma spółki wpisanej do rejestru.`,
+          text: `${siteName} jest prowadzone przez ${legalName} jako niemiecka ${businessStructurePl}. Nie jest to GmbH, UG ani inna spółka wpisana do rejestru handlowego (Handelsregister).`,
+        },
+        {
+          type: "p",
+          text: `Główny zakres działalności: ${businessActivityFocus}.`,
         },
       ],
       de: [
@@ -106,17 +118,21 @@ const impressumSections: SectionDef[] = [
           type: "ul",
           items: [
             `Inhaber / rechtlicher Name: ${legalName}`,
-            `Geschäfts- / Markenname: ${siteName}`,
+            `Geschäftsbezeichnung: ${businessDesignation}`,
             `Rechtsform: ${businessStructure}`,
             `Einstufung: ${businessClassification}`,
             `Niederlassungsland: Deutschland`,
-            `Anschrift: ${postalAddress}`,
+            `Anschrift: ${postalAddress}, ${postalCountry}`,
             `Website: ${websiteUrl}`,
           ],
         },
         {
           type: "p",
-          text: `${siteName} wird von ${legalName} als deutsches Einzelunternehmen betrieben. Es handelt sich nicht um eine GmbH, UG oder eine sonstige im Handelsregister eingetragene Gesellschaft.`,
+          text: `${siteName} wird von ${legalName} als ${businessStructure} betrieben. Es handelt sich nicht um eine GmbH, UG oder eine sonstige im Handelsregister eingetragene Gesellschaft.`,
+        },
+        {
+          type: "p",
+          text: `Tätigkeitsschwerpunkt: ${businessActivityFocus}.`,
         },
       ],
     },
@@ -136,7 +152,11 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Please use email for initial contact. Postal address for formal correspondence: ${postalAddress}.`,
+          text: `Phone: ${phone}`,
+        },
+        {
+          type: "p",
+          text: `Postal address for formal correspondence: ${postalAddress}, ${postalCountry}.`,
         },
       ],
       pl: [
@@ -146,7 +166,11 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Prosimy o pierwszy kontakt e-mailem. Adres pocztowy do korespondencji formalnej: ${postalAddress}.`,
+          text: `Telefon: ${phone}`,
+        },
+        {
+          type: "p",
+          text: `Adres pocztowy do korespondencji formalnej: ${postalAddress}, ${postalCountry}.`,
         },
       ],
       de: [
@@ -156,7 +180,11 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Bitte kontaktieren Sie uns zunächst per E-Mail. Postanschrift für formelle Korrespondenz: ${postalAddress}.`,
+          text: `Telefon: ${phone}`,
+        },
+        {
+          type: "p",
+          text: `Postanschrift für formelle Korrespondenz: ${postalAddress}, ${postalCountry}.`,
         },
       ],
     },
@@ -415,22 +443,19 @@ const impressumShell: Record<
   en: {
     eyebrow: "Legal",
     title: "Impressum",
-    lede:
-      "Provider identification for pwlo.dev under German DDG. Operated from Germany by Paweł Włodarczyk as an Einzelunternehmen (Gewerbetreibender).",
+    lede: `Provider identification for ${siteName} under German DDG. Operated from Germany by ${legalName} as a ${businessStructureEn} (${businessClassificationEn}).`,
     backLabel: "← Back to pwlo.dev",
   },
   pl: {
     eyebrow: "Informacje prawne",
     title: "Impressum",
-    lede:
-      "Identyfikacja dostawcy pwlo.dev na podstawie niemieckiego DDG. Działalność prowadzona z Niemiec przez Pawła Włodarczyka jako Einzelunternehmen (Gewerbetreibender).",
+    lede: `Identyfikacja dostawcy ${siteName} na podstawie niemieckiego DDG. Działalność prowadzona z Niemiec przez ${legalName} jako ${businessStructurePl} (${businessClassificationPl}).`,
     backLabel: "← Powrót do pwlo.dev",
   },
   de: {
     eyebrow: "Rechtliches",
     title: "Impressum",
-    lede:
-      "Anbieterkennzeichnung für pwlo.dev nach dem DDG. Betrieben aus Deutschland von Paweł Włodarczyk als Einzelunternehmen (Gewerbetreibender).",
+    lede: `Anbieterkennzeichnung für ${siteName} nach dem DDG. Betrieben aus Deutschland von ${legalName} als ${businessStructure} (${businessClassification}).`,
     backLabel: "← Zurück zu pwlo.dev",
   },
 };

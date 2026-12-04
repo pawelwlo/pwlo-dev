@@ -973,7 +973,7 @@ const plCopy: OfferCopy = {
   },
   pdf: {
     netPricesNote: "Ceny netto",
-    footerLeft: "Paweł Włodarczyk · Garmisch-Partenkirchen, DE · Poznań, PL",
+    footerLeft: "Paweł Jan Włodarczyk · Garmisch-Partenkirchen, DE · Poznań, PL",
     footerRight: "pwlo.dev · zapytania o pakiety",
     comparisonPageTitle: "Porównanie pakietów",
     modulesPageTitle: "Opcjonalne funkcje",

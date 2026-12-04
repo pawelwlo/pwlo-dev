@@ -272,17 +272,21 @@ Until one of these is live **and** tested, treat automatic deletion as **not run
 
 ### Business / legal structure (documented)
 
-Confirmed in `src/data/legalController.ts` and reflected in EN/PL/DE Privacy Policy + Impressum:
+Confirmed in `src/data/legalController.ts` from Gewerbeanzeige **GEWANZ-20261204-000043-OBZRJL** (valid from 04.12.2026) and reflected in EN/PL/DE Privacy Policy + Impressum:
 
 | Field | Value |
 | --- | --- |
 | Country of establishment | Germany |
-| Legal form | Einzelunternehmen (sole proprietorship) |
+| Legal form | nicht eingetragenes Einzelunternehmen (unregistered sole proprietorship) |
 | Classification | Gewerbetreibender |
+| Geschäftsbezeichnung | pwlo.dev - Webentwicklung, Website-Erstellung, Entwicklung und Betrieb von Webanwendungen und SaaS-Produkten sowie digitale Dienstleistungen und Software-Abonnements. |
+| Activity focus | Webentwicklung, Website-Erstellung sowie Entwicklung und Betrieb von Webanwendungen und SaaS-Produkten |
 | Brand / trading name | pwlo.dev |
-| Owner / controller | Paweł Włodarczyk |
-| Address | Faukenstr. 21, 82467 Garmisch-Partenkirchen (Bavaria) |
-| Content responsibility (MStV § 18) | Paweł Włodarczyk |
+| Owner / controller | Paweł Jan Włodarczyk (filed as Wlodarczyk, Pawel Jan) |
+| Address | Faukenstraße 21, 82467 Garmisch-Partenkirchen, Deutschland (Bavaria) |
+| Phone (Gewerbe) | +49 176 57741567 |
+| Public email | contact@pwlo.dev |
+| Content responsibility (MStV § 18) | Paweł Jan Włodarczyk |
 | Competent German supervisory authority (Art. 77) | Bayerisches Landesamt für Datenschutzaufsicht (BayLDA) — https://www.lda.bayern.de/ |
 | Poland complaint option (does not replace BayLDA for the controller) | Urząd Ochrony Danych Osobowych (UODO) — https://uodo.gov.pl/ |
 
