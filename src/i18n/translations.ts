@@ -781,7 +781,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resumeAction: "View resume",
       page: {
         intro:
-          "I help specialists and local businesses. You work directly with me, not an agency.",
+          "I help specialists and local businesses.",
         facts: [
           {
             title: "One contact",
@@ -1124,7 +1124,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resumeAction: "Pobierz CV",
       page: {
         intro:
-          "Pomagam specjalistom i lokalnym firmom. Pracujesz bezpośrednio ze mną, nie z agencją.",
+          "Pomagam specjalistom i lokalnym firmom.",
         facts: [
           {
             title: "Jeden rozmówca",
@@ -1466,7 +1466,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       resumeAction: "Lebenslauf herunterladen",
       page: {
         intro:
-          "Ich helfe Spezialisten und lokalen Unternehmen. Sie arbeiten direkt mit mir, nicht mit einer Agentur.",
+          "Ich helfe Spezialisten und lokalen Unternehmen.",
         facts: [
           {
             title: "Ein Ansprechpartner",

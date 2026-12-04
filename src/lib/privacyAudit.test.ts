@@ -106,6 +106,8 @@ describe("privacy production-readiness audit", () => {
     expect(legalController.responsibleForContent).toBe("Paweł Jan Włodarczyk");
     expect(legalController.gewerbeReference).toBe("GEWANZ-20261204-000043-OBZRJL");
     expect(legalController.vatId).toBe("");
+    expect(legalController.economicId).toBe("DE461810080-00001");
+    expect(legalController.taxNumberInternal).toBe("119/289/40723");
     expect(blockingLegalPlaceholders).toEqual([]);
     expect(pendingLegalGoLiveTasks.some((task) => /USt-IdNr|VAT/i.test(task))).toBe(true);
 
@@ -129,11 +131,15 @@ describe("privacy production-readiness audit", () => {
       expect(impressum).toContain(legalController.phone);
       expect(impressum).toContain("Faukenstraße");
       expect(impressum).toContain("Webentwicklung");
+      expect(impressum).toContain("DE461810080-00001");
+      expect(impressum).toMatch(/W-IdNr|Wirtschafts-Identifikationsnummer/);
+      expect(impressum).not.toContain("119/289/40723");
       expect(impressum).toMatch(/DDG|Digitale-Dienste-Gesetz/);
       expect(impressum).not.toContain("§ 5 TMG");
       expect(impressum).not.toMatch(/TO BE CONFIRMED|PLACEHOLDER|\[VAT/i);
       expect(impressum).toMatch(/not a GmbH|Nie jest to GmbH|nicht um eine GmbH/i);
       expect(getImpressumCopy(locale).sections.some((s) => s.id === "vat")).toBe(false);
+      expect(getImpressumCopy(locale).sections.some((s) => s.id === "economic-id")).toBe(true);
     }
 
     const docs = readRepo("docs/privacy-compliance.md");
@@ -141,6 +147,7 @@ describe("privacy production-readiness audit", () => {
     expect(docs).toContain("Gewerbetreibender");
     expect(docs).toContain("DDG");
     expect(docs).toContain("GEWANZ-20261204-000043-OBZRJL");
+    expect(docs).toContain("DE461810080-00001");
     expect(docs).toMatch(/VAT|USt-IdNr/);
   });
 

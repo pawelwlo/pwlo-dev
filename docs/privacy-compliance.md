@@ -286,6 +286,9 @@ Confirmed in `src/data/legalController.ts` from Gewerbeanzeige **GEWANZ-20261204
 | Address | Faukenstraße 21, 82467 Garmisch-Partenkirchen, Deutschland (Bavaria) |
 | Phone (Gewerbe) | +49 176 57741567 |
 | Public email | contact@pwlo.dev |
+| W-IdNr. (§ 139c AO / BZSt) | DE461810080-00001 (published on Impressum; **not** a USt-IdNr.) |
+| USt-IdNr. (§ 27a UStG) | Not issued / not published |
+| Steuernummer | Held internally only — **not** published on the website |
 | Content responsibility (MStV § 18) | Paweł Jan Włodarczyk |
 | Competent German supervisory authority (Art. 77) | Bayerisches Landesamt für Datenschutzaufsicht (BayLDA) — https://www.lda.bayern.de/ |
 | Poland complaint option (does not replace BayLDA for the controller) | Urząd Ochrony Danych Osobowych (UODO) — https://uodo.gov.pl/ |
@@ -308,7 +311,8 @@ Legal framing used in the published notices:
 - [ ] Confirm Resend DPA acceptance in the live account
 - [ ] **Upgrade Vercel to Pro** if the project is on Hobby (commercial use + published DPA); confirm DPA on file
 - [x] Controller legal name, German address, and Einzelunternehmen / Gewerbetreibender structure set in `src/data/legalController.ts`
-- [ ] If a German USt-IdNr. is issued, set `legalController.vatId` and republish Impressum; otherwise leave empty (nothing to show)
+- [x] W-IdNr. DE461810080-00001 published on Impressum (DDG § 5(1) no. 6)
+- [ ] If a separate USt-IdNr. is later issued, set `legalController.vatId` (either/or with W-IdNr. under DDG)
 - [ ] Confirm statutory retention periods with counsel for client/accounting records (may exceed 12 months)
 - [ ] Mark active clients (`converted_to_client`) / legal holds in the database
 - [ ] Configure and test scheduled purge **or** keep deleting manually per published periods; confirm log rows without PII when using the job

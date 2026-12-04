@@ -1,9 +1,10 @@
 /**
  * Central legal/controller details for Privacy Policy and Impressum.
- * Sourced from the Gewerbeanzeige Antragsbestätigung where applicable.
+ * Sourced from Gewerbeanzeige and BZSt notifications where applicable.
  * Do not invent VAT IDs, Handelsregister numbers, or professional credentials.
  *
  * Registration reference: GEWANZ-20261204-000043-OBZRJL (valid from 04.12.2026)
+ * W-IdNr. notice (BZSt, § 139c AO): DE461810080, Unterscheidungsmerkmal 00001
  */
 export const LEGAL_LAST_UPDATED = "2026-12-04";
 
@@ -51,10 +52,23 @@ export const legalController = {
   postalAddress: "Faukenstraße 21, 82467 Garmisch-Partenkirchen",
   postalCountry: "Deutschland",
   /**
-   * Optional VAT ID — only publish when a real USt-IdNr. has been issued.
-   * Empty string = omit the VAT section from the public Impressum.
+   * Optional VAT ID (USt-IdNr. pursuant to § 27a UStG).
+   * Empty until a separate USt-IdNr. notice is issued — W-IdNr. is not a USt-IdNr.
    */
   vatId: "",
+  /**
+   * Wirtschafts-Identifikationsnummer (§ 139c AO) as notified by BZSt.
+   * Published with Unterscheidungsmerkmal (DDG § 5(1) no. 6 when no USt-IdNr.).
+   * Format: DE#########-#####
+   */
+  economicId: "DE461810080-00001",
+  economicIdBase: "DE461810080",
+  economicIdSuffix: "00001",
+  /**
+   * German Steuernummer from the W-IdNr. notice — internal / ops only.
+   * Do not publish on the public Impressum.
+   */
+  taxNumberInternal: "119/289/40723",
   /** Content responsibility (MStV § 18) — same natural person as owner */
   responsibleForContent: "Paweł Jan Włodarczyk",
   /** Gewerbeanzeige reference (internal / docs; not a Handelsregister number) */
@@ -64,7 +78,7 @@ export const legalController = {
 
 /** Manual go-live tasks that must not be invented for public pages */
 export const pendingLegalGoLiveTasks = [
-  "If a German USt-IdNr. is issued, set legalController.vatId and republish Impressum; if none (e.g. Kleinunternehmer without USt-IdNr.), keep vatId empty — nothing to publish.",
+  "If a separate German USt-IdNr. (§ 27a UStG) is later issued, set legalController.vatId and optionally keep or adjust W-IdNr. display (DDG § 5(1) no. 6 is either/or).",
   "Confirm Supabase DPA acceptance in the live account dashboard against https://supabase.com/legal/customer-resources/data-processing-addendum.",
   "Confirm Resend DPA acceptance in the live account against https://resend.com/legal/dpa.",
   "Upgrade Vercel to Pro (or Enterprise) if the project is still on Hobby: Hobby disallows commercial use and the published DPA at https://vercel.com/legal/dpa applies to Pro/Enterprise customers only; then confirm the agreement is on file.",
