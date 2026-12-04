@@ -1379,6 +1379,14 @@ html.locale-boot-pending body {
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.system-status-item.system-status-brand:hover,
+a.system-status-item.system-status-brand:focus-visible {
+  opacity: 0.92;
 }
 
 .system-status-brand-name {
@@ -4124,6 +4132,14 @@ html.locale-boot-pending body {
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.os-topbar-brand:hover,
+a.os-topbar-brand:focus-visible {
+  opacity: 0.92;
 }
 
 .os-topbar-brand-name {

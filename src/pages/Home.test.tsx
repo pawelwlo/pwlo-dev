@@ -186,7 +186,10 @@ describe("Home", () => {
     await renderDesktopHome();
 
     expect(screen.getAllByText(/Welcome to pwloOS/i).length).toBeGreaterThan(0);
-    expect(document.querySelector(".system-status-brand")?.getAttribute("aria-label")).toBe("pwlo.dev");
+    const brand = document.querySelector(".system-status-brand");
+    expect(brand?.getAttribute("aria-label")).toBe("pwlo.dev");
+    expect(brand?.tagName).toBe("A");
+    expect(brand?.getAttribute("href")).toMatch(/^\/$|^\/(pl|de)\/?$/);
     expect(document.querySelector(".system-menu-bar")).toBeInTheDocument();
     expect(document.querySelector(".system-status-control")).toBeInTheDocument();
     expect(screen.getAllByLabelText(/Language/i).length).toBeGreaterThan(0);
