@@ -102,6 +102,8 @@ export type Copy = {
       savePreferences: string;
       back: string;
       infoDetail: string;
+      moreDetails: string;
+      hideDetails: string;
       essentialTitle: string;
       essentialBody: string;
       analyticsTitle: string;
@@ -697,7 +699,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       lockscreen: {
         title: "Privacy Notice",
         message:
-          "This site uses essential technologies required for basic operation (for example language and privacy-preference storage). Optional Vercel Web Analytics is off until you opt in. You can reject analytics and still use the site. Change your choice later via Cookie Settings.",
+          "Essential site tech is on. Optional Vercel Analytics stays off until you opt in. You can reject it and still use the site.",
         welcome: "Welcome to pwloOS\n\nA modern web developer workspace\n\nDesigned by\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Privacy consents",
         cookiesConsent: "I accept essential cookies required for system functionality.",
@@ -708,7 +710,9 @@ export const copyByLocale: Record<Locale, Copy> = {
         savePreferences: "Save preferences",
         back: "Back",
         infoDetail:
-          "Essential technologies keep the site working. Optional analytics stays disabled until you choose Accept or enable it under Customize. Rejecting analytics does not block access. Your choice is stored locally so this notice does not reappear on every visit.",
+          "Essential technologies (language and privacy-preference storage) keep the site working. Optional analytics stays disabled until you choose Accept or enable it under Customize. Rejecting analytics does not block access. Your choice is stored locally so this notice does not reappear on every visit. Change it later via Cookie Settings.",
+        moreDetails: "More details",
+        hideDetails: "Hide details",
         essentialTitle: "Essential",
         essentialBody: "Required for basic site operation and security, including language and privacy preference storage. Always on.",
         analyticsTitle: "Optional Vercel Web Analytics",
@@ -1039,7 +1043,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       lockscreen: {
         title: "Powiadomienie prywatności",
         message:
-          "Ta witryna używa niezbędnych technologii do podstawowego działania (np. język i zapis preferencji prywatności). Opcjonalna Vercel Web Analytics jest wyłączona, dopóki nie wyrazisz zgody. Możesz odrzucić analitykę i nadal korzystać z witryny. Preferencje zmienisz później w Ustawieniach plików cookie.",
+          "Niezbędne technologie witryny są włączone. Opcjonalna Vercel Analytics jest wyłączona, dopóki nie wyrazisz zgody. Możesz ją odrzucić i nadal korzystać z witryny.",
         welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Zgody prywatności",
         cookiesConsent: "Akceptuję minimalne cookies wymagane do działania systemu.",
@@ -1050,7 +1054,9 @@ export const copyByLocale: Record<Locale, Copy> = {
         savePreferences: "Zapisz preferencje",
         back: "Wstecz",
         infoDetail:
-          "Niezbędne technologie utrzymują działanie witryny. Opcjonalna analityka pozostaje wyłączona, dopóki nie wybierzesz Akceptuj lub nie włączysz jej w Dostosuj. Odrzucenie analityki nie blokuje dostępu. Twój wybór jest zapisywany lokalnie, aby to powiadomienie nie pojawiało się przy każdej wizycie.",
+          "Niezbędne technologie (język i zapis preferencji prywatności) utrzymują działanie witryny. Opcjonalna analityka pozostaje wyłączona, dopóki nie wybierzesz Akceptuj lub nie włączysz jej w Dostosuj. Odrzucenie analityki nie blokuje dostępu. Twój wybór jest zapisywany lokalnie, aby to powiadomienie nie pojawiało się przy każdej wizycie. Preferencje zmienisz później w Ustawieniach plików cookie.",
+        moreDetails: "Więcej szczegółów",
+        hideDetails: "Ukryj szczegóły",
         essentialTitle: "Niezbędne",
         essentialBody:
           "Wymagane do działania strony i bezpieczeństwa, w tym języka oraz zapisanych preferencji prywatności. Zawsze włączone.",
@@ -1381,7 +1387,7 @@ export const copyByLocale: Record<Locale, Copy> = {
       lockscreen: {
         title: "Datenschutzhinweis",
         message:
-          "Diese Website nutzt essenzielle Technologien für den Grundbetrieb (z. B. Sprache und Speicherung von Datenschutzpräferenzen). Optionale Vercel Web Analytics bleibt aus, bis Sie einwilligen. Sie können Analytics ablehnen und die Website weiter nutzen. Ihre Wahl können Sie später in den Cookie-Einstellungen ändern.",
+          "Essenzielle Website-Technik ist aktiv. Optionale Vercel Analytics bleibt aus, bis Sie einwilligen. Ablehnen ist möglich — die Website bleibt nutzbar.",
         welcome: "Willkommen bei pwloOS\n\nEin moderner Web-Entwickler-Arbeitsplatz\n\nEntworfen von\nPaweł Jan Włodarczyk",
         consentAriaLabel: "Datenschutz-Zustimmungen",
         cookiesConsent: "Ich akzeptiere essenzielle Cookies, die für die Systemfunktion erforderlich sind.",
@@ -1392,7 +1398,9 @@ export const copyByLocale: Record<Locale, Copy> = {
         savePreferences: "Einstellungen speichern",
         back: "Zurück",
         infoDetail:
-          "Essenzielle Technologien halten die Website funktionsfähig. Optionale Analytics bleibt deaktiviert, bis Sie Akzeptieren wählen oder sie unter Anpassen aktivieren. Ablehnen sperrt den Zugang nicht. Ihre Wahl wird lokal gespeichert, damit dieser Hinweis nicht bei jedem Besuch erneut erscheint.",
+          "Essenzielle Technologien (Sprache und Speicherung von Datenschutzpräferenzen) halten die Website funktionsfähig. Optionale Analytics bleibt deaktiviert, bis Sie Akzeptieren wählen oder sie unter Anpassen aktivieren. Ablehnen sperrt den Zugang nicht. Ihre Wahl wird lokal gespeichert, damit dieser Hinweis nicht bei jedem Besuch erneut erscheint. Später änderbar in den Cookie-Einstellungen.",
+        moreDetails: "Mehr Details",
+        hideDetails: "Details ausblenden",
         essentialTitle: "Essenziell",
         essentialBody:
           "Erforderlich für Betrieb und Sicherheit der Website, einschließlich Sprache und gespeicherter Datenschutzpräferenzen. Immer aktiv.",

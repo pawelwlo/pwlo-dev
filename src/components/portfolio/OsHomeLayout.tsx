@@ -98,6 +98,8 @@ function getCookiePreferencesCopy(copy: Copy) {
     title: copy.osLayout.lockscreen.title,
     message: copy.osLayout.lockscreen.message,
     infoDetail: copy.osLayout.lockscreen.infoDetail,
+    moreDetails: copy.osLayout.lockscreen.moreDetails,
+    hideDetails: copy.osLayout.lockscreen.hideDetails,
     accept: copy.osLayout.lockscreen.accept,
     decline: copy.osLayout.lockscreen.decline,
     customize: copy.osLayout.lockscreen.customize,
@@ -448,9 +450,6 @@ export function OsHomeLayout({
           >
             <span className="os-topbar-brand-name">pwlo</span>
             <span className="os-topbar-brand-tld">.dev</span>
-            <span className="os-topbar-brand-icon" aria-hidden="true">
-              &lt;/&gt;
-            </span>
           </Link>
         </div>
         <div className="os-topbar-title" aria-hidden="true" />

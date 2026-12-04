@@ -14,6 +14,8 @@ export type CookiePreferencesCopy = {
   title: string;
   message: string;
   infoDetail: string;
+  moreDetails: string;
+  hideDetails: string;
   accept: string;
   decline: string;
   customize: string;
@@ -50,10 +52,12 @@ export function CookiePreferencesPanel({
   onRequestClose,
 }: CookiePreferencesPanelProps) {
   const [mode, setMode] = useState<"main" | "customize">("main");
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(
     initialPreferences.decided ? initialPreferences.analyticsEnabled : false,
   );
   const analyticsToggleId = useId();
+  const detailsId = useId();
   const prefix = classNamePrefix;
 
   useEffect(() => {
@@ -91,11 +95,30 @@ export function CookiePreferencesPanel({
 
         {mode === "main" ? (
           <>
-            <p className={`${prefix}-lockscreen-detail`}>{copy.infoDetail}</p>
-            <p className={`${prefix}-cookie-policy-line`}>
-              {copy.privacyPolicy}{" "}
-              <Link to={getPrivacyPolicyPath(locale)}>{copy.privacyPolicyLinkLabel}</Link>
-            </p>
+            <div className={`${prefix}-cookie-details`}>
+              <button
+                type="button"
+                className={`${prefix}-cookie-details-toggle`}
+                aria-expanded={detailsOpen}
+                aria-controls={detailsId}
+                onClick={() => setDetailsOpen((current) => !current)}
+              >
+                {detailsOpen ? copy.hideDetails : copy.moreDetails}
+              </button>
+              {detailsOpen ? (
+                <div id={detailsId} className={`${prefix}-cookie-details-body`}>
+                  <p className={`${prefix}-lockscreen-detail`}>{copy.infoDetail}</p>
+                  <p className={`${prefix}-cookie-policy-line`}>
+                    {copy.privacyPolicy}{" "}
+                    <Link to={getPrivacyPolicyPath(locale)}>{copy.privacyPolicyLinkLabel}</Link>
+                  </p>
+                </div>
+              ) : (
+                <p className={`${prefix}-cookie-policy-line ${prefix}-cookie-policy-line-compact`}>
+                  <Link to={getPrivacyPolicyPath(locale)}>{copy.privacyPolicyLinkLabel}</Link>
+                </p>
+              )}
+            </div>
           </>
         ) : (
           <div className={`${prefix}-cookie-categories`}>
