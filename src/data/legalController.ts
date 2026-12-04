@@ -1,29 +1,48 @@
 /**
  * Central legal/controller details for Privacy Policy and Impressum.
- * Fill verified values before production launch. Do not invent details.
+ * Do not invent VAT IDs, Handelsregister numbers, or professional credentials.
  */
 export const LEGAL_LAST_UPDATED = "2026-12-04";
 
 export const legalController = {
-  /** Display / trading name of the site */
+  /** Brand / trading name shown to the public */
   siteName: "pwlo.dev",
   websiteUrl: "https://pwlo.dev",
   contactEmail: "contact@pwlo.dev",
-  /** Confirmed controller identity */
+  /** Country of establishment — German law is the primary domestic framework */
+  countryOfEstablishment: "Germany",
+  countryOfEstablishmentCode: "DE",
+  /** Sole proprietorship — not a GmbH, UG, or other registered company */
+  businessStructure: "Einzelunternehmen",
+  businessStructureEn: "sole proprietorship (Einzelunternehmen)",
+  businessStructurePl: "jednoosobowa działalność gospodarcza (Einzelunternehmen)",
+  /** Trade classification under German commercial practice */
+  businessClassification: "Gewerbetreibender",
+  businessClassificationEn: "trader (Gewerbetreibender)",
+  businessClassificationPl: "przedsiębiorca prowadzący działalność gospodarczą (Gewerbetreibender)",
+  /** Natural-person owner / data controller */
   legalName: "Paweł Włodarczyk",
   postalAddress: "Faukenstr. 21, 82467 Garmisch-Partenkirchen",
-  /** Optional Impressum fields — leave placeholder until verified */
-  vatId: "[VAT ID / USt-IdNr. TO BE CONFIRMED IF APPLICABLE]",
-  commercialRegister: "[COMMERCIAL REGISTER DETAILS TO BE CONFIRMED IF APPLICABLE]",
-  /** Content responsibility (MStV § 18) — same confirmed natural person */
+  /**
+   * Optional VAT ID — only publish when a real USt-IdNr. has been issued.
+   * Empty string = omit the VAT section from the public Impressum.
+   */
+  vatId: "",
+  /** Content responsibility (MStV § 18) — same natural person as owner */
   responsibleForContent: "Paweł Włodarczyk",
 } as const;
 
-/** Still-unresolved Impressum fields that must not be invented */
-export const blockingLegalPlaceholders = [
-  legalController.vatId,
-  legalController.commercialRegister,
+/** Manual go-live tasks that must not be invented for public pages */
+export const pendingLegalGoLiveTasks = [
+  "Confirm whether a German USt-IdNr. (VAT ID) has been issued; if yes, set legalController.vatId and republish Impressum.",
+  "Confirm Supabase DPA acceptance in the live account dashboard against https://supabase.com/legal/customer-resources/data-processing-addendum.",
+  "Confirm Resend DPA acceptance in the live account against https://resend.com/legal/dpa.",
+  "Confirm Vercel plan (Pro/Enterprise required for the published DPA at https://vercel.com/legal/dpa) and whether an executed agreement is on file.",
+  "Configure and test the contact retention purge schedule in production before describing it as operational.",
 ] as const;
+
+/** @deprecated Prefer pendingLegalGoLiveTasks — no public placeholders remain. */
+export const blockingLegalPlaceholders = [] as const;
 
 export function formatLastUpdated(locale: "en" | "pl" | "de") {
   const date = new Date(`${LEGAL_LAST_UPDATED}T12:00:00Z`);

@@ -22,13 +22,33 @@ import {
 } from "@/lib/privacyPreferences";
 import { getPrivacyPolicyCopy } from "@/i18n/privacyPolicyContent";
 import { getImpressumCopy } from "@/i18n/impressumContent";
-import { blockingLegalPlaceholders, legalController } from "@/data/legalController";
+import { blockingLegalPlaceholders, legalController, pendingLegalGoLiveTasks } from "@/data/legalController";
+import { copyByLocale } from "@/i18n/translations";
 
 const root = resolve(process.cwd());
 
 function readRepo(relativePath: string) {
   return readFileSync(resolve(root, relativePath), "utf8");
 }
+
+function serializePolicy(locale: "en" | "pl" | "de") {
+  return JSON.stringify(getPrivacyPolicyCopy(locale));
+}
+
+const DRAFT_NOTE_PATTERNS = [
+  /TO BE CONFIRMED/i,
+  /must be confirmed/i,
+  /Do not assume EU-only/i,
+  /confirmed with counsel/i,
+  /potwierdzić z doradc/i,
+  /mit Beratern/i,
+  /Niniejsza polityka nie stwierdza, że każde przekazanie jest już zgodne z prawem/,
+  /Diese Richtlinie behauptet nicht, dass jede Übermittlung bereits rechtskonform ist/,
+  /This policy does not assert that every transfer is already compliant/,
+  /\[VAT ID/,
+  /\[COMMERCIAL REGISTER/,
+  /COMMERCIAL REGISTER DETAILS TO BE CONFIRMED/i,
+];
 
 describe("privacy production-readiness audit", () => {
   beforeEach(() => {
@@ -59,7 +79,8 @@ describe("privacy production-readiness audit", () => {
     expect(de.title).toBe("Datenschutzerklärung");
     expect(en.sections.length).toBe(pl.sections.length);
     expect(pl.sections.length).toBe(de.sections.length);
-    expect(en.sections.some((s) => s.title.includes("Vercel") || s.id === "analytics")).toBe(true);
+    expect(en.sections.some((s) => s.id === "analytics")).toBe(true);
+    expect(en.sections.some((s) => s.id === "speed-check")).toBe(true);
     expect(pl.lede).toMatch(/RODO|prywatności/i);
     expect(de.lede).toMatch(/DSGVO|Datenschutz/i);
 
@@ -68,37 +89,87 @@ describe("privacy production-readiness audit", () => {
     expect(impressum.sections.length).toBeGreaterThan(0);
   });
 
-  it("centralizes confirmed controller identity and remaining Impressum placeholders", () => {
+  it("centralizes Einzelunternehmen identity without public VAT placeholders", () => {
     expect(legalController.legalName).toBe("Paweł Włodarczyk");
     expect(legalController.postalAddress).toBe("Faukenstr. 21, 82467 Garmisch-Partenkirchen");
+    expect(legalController.siteName).toBe("pwlo.dev");
+    expect(legalController.businessStructure).toBe("Einzelunternehmen");
+    expect(legalController.businessClassification).toBe("Gewerbetreibender");
+    expect(legalController.countryOfEstablishment).toBe("Germany");
     expect(legalController.responsibleForContent).toBe("Paweł Włodarczyk");
-    expect(blockingLegalPlaceholders).toEqual(
-      expect.arrayContaining([
-        "[VAT ID / USt-IdNr. TO BE CONFIRMED IF APPLICABLE]",
-        "[COMMERCIAL REGISTER DETAILS TO BE CONFIRMED IF APPLICABLE]",
-      ]),
-    );
+    expect(legalController.vatId).toBe("");
+    expect(blockingLegalPlaceholders).toEqual([]);
+    expect(pendingLegalGoLiveTasks.some((task) => /USt-IdNr|VAT/i.test(task))).toBe(true);
 
     for (const locale of ["en", "pl", "de"] as const) {
-      const serialized = JSON.stringify(getPrivacyPolicyCopy(locale));
+      const serialized = serializePolicy(locale);
       expect(serialized).toContain(legalController.legalName);
       expect(serialized).toContain(legalController.postalAddress);
+      expect(serialized).toContain("pwlo.dev");
+      expect(serialized).toMatch(/GDPR|RODO|DSGVO/);
+      expect(serialized).toMatch(/BDSG/);
+      expect(serialized).toMatch(/TDDDG/);
       expect(serialized).not.toContain("[LEGAL NAME TO BE CONFIRMED]");
-      expect(serialized).not.toContain("[POSTAL ADDRESS IN GERMANY TO BE CONFIRMED]");
+      expect(serialized).not.toMatch(/TO BE CONFIRMED/);
+      expect(serialized).toContain("Einzelunternehmen");
+
       const impressum = JSON.stringify(getImpressumCopy(locale));
       expect(impressum).toContain(legalController.legalName);
-      expect(impressum).toContain(legalController.postalAddress);
+      expect(impressum).toContain("pwlo.dev");
+      expect(impressum).toContain("Einzelunternehmen");
+      expect(impressum).toContain("Gewerbetreibender");
+      expect(impressum).toMatch(/DDG|Digitale-Dienste-Gesetz/);
+      expect(impressum).not.toContain("§ 5 TMG");
+      expect(impressum).not.toMatch(/TO BE CONFIRMED|PLACEHOLDER|\[VAT/i);
+      expect(impressum).toMatch(/not a GmbH|nie jest to GmbH|nicht um eine GmbH/i);
+      expect(getImpressumCopy(locale).sections.some((s) => s.id === "vat")).toBe(false);
     }
 
     const docs = readRepo("docs/privacy-compliance.md");
-    expect(docs).toMatch(/VAT ID|USt-IdNr|commercial register/i);
+    expect(docs).toContain("Einzelunternehmen");
+    expect(docs).toContain("Gewerbetreibender");
+    expect(docs).toContain("DDG");
+    expect(docs).toMatch(/VAT|USt-IdNr/);
   });
 
-  it("does not load Umami in HTML entrypoints or source", () => {
+  it("EN/PL/DE privacy policies contain no internal drafting notes", () => {
+    for (const locale of ["en", "pl", "de"] as const) {
+      const serialized = serializePolicy(locale);
+      for (const pattern of DRAFT_NOTE_PATTERNS) {
+        expect(serialized).not.toMatch(pattern);
+      }
+    }
+  });
+
+  it("documents providers, speed-check form, and avoids EU-only contradiction", () => {
+    for (const locale of ["en", "pl", "de"] as const) {
+      const copy = getPrivacyPolicyCopy(locale);
+      const serialized = JSON.stringify(copy);
+      expect(copy.sections.some((s) => s.id === "speed-check")).toBe(true);
+      expect(serialized).toMatch(/Supabase/);
+      expect(serialized).toMatch(/Resend/);
+      expect(serialized).toMatch(/Vercel/);
+      expect(serialized).toMatch(/eu-west-3|Paris|Paryż|Paris/);
+      expect(serialized).toMatch(/BayLDA|Bayerisches Landesamt/);
+      expect(serialized).toMatch(/UODO|Urz[aą]d Ochrony Danych/i);
+      expect(serialized).not.toMatch(/exclusively on EU-operated systems|ausschließlich auf in der EU betriebenen Systemen|wyłącznie na systemach prowadzonych w UE/);
+    }
+
+    const en = serializePolicy("en");
+    expect(en).toMatch(/Article 6\(1\)\(a\)|Art\. 6\(1\)\(a\)/);
+    expect(en).toMatch(/12 months/);
+    expect(en).toMatch(/90 days/);
+    expect(en).toMatch(/converted|legal hold/i);
+    expect(en).toMatch(/when the purge|purge job|invoked|run/i);
+  });
+
+  it("does not load Umami, GA, or GTM in HTML entrypoints or source", () => {
     for (const path of ["index.html", "pl/index.html", "de/index.html"]) {
       const html = readRepo(path);
       expect(html.toLowerCase()).not.toContain("umami");
       expect(html).not.toContain("cloud.umami.is");
+      expect(html.toLowerCase()).not.toContain("googletagmanager");
+      expect(html.toLowerCase()).not.toContain("google-analytics");
     }
 
     const pkg = readRepo("package.json");
@@ -111,6 +182,35 @@ describe("privacy production-readiness audit", () => {
     expect(app).toContain("preferences.analyticsEnabled");
     expect(app).toContain("shouldLoadAnalytics");
     expect(app).toContain("@vercel/analytics");
+  });
+
+  it("cookie panel uses equal choice buttons and first-layer policy link", () => {
+    const panel = readRepo("src/components/privacy/CookiePreferencesPanel.tsx");
+    expect(panel).toContain("lockscreen-button-choice");
+    expect(panel.match(/lockscreen-button-choice/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(panel).not.toMatch(/handleAccept[\s\S]*button-primary/);
+    expect(panel).toContain("getPrivacyPolicyPath");
+    expect(panel).toContain("privacyPolicyLinkLabel");
+    expect(panel).toContain("initialPreferences.decided ? initialPreferences.analyticsEnabled : false");
+
+    for (const locale of ["en", "pl", "de"] as const) {
+      const lock = copyByLocale[locale].osLayout.lockscreen;
+      expect(lock.message.toLowerCase()).toMatch(/analytics|analityk/);
+      expect(lock.message.toLowerCase()).toMatch(/opt|zgody|einwillig|reject|odrzu|ablehn|off|wyłącz|aus/);
+      expect(lock.privacyPolicyLinkLabel.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("speed-check and contact forms include privacy notices", () => {
+    const utility = readRepo("src/components/portfolio/UtilityWindows.tsx");
+    expect(utility).toContain("SpeedTestForm");
+    expect(utility).toContain("ContactPrivacyNotice");
+    expect(utility).toContain('name: "Speed Audit Request"');
+    expect(utility).toContain("submitLead");
+    expect(utility).not.toMatch(/pagespeed|lighthouse|gtmetrix/i);
+
+    const enquiry = readRepo("src/components/offers/ProjectEnquiryForm.tsx");
+    expect(enquiry).toContain("ContactPrivacyNotice");
   });
 
   it("persists cookie preferences across reload-equivalent reads", () => {
@@ -235,7 +335,7 @@ describe("privacy production-readiness audit", () => {
     );
   });
 
-  it("documentation matches key implementation facts and omits Umami", () => {
+  it("documentation matches key implementation facts and provider matrix", () => {
     const docs = readRepo("docs/privacy-compliance.md");
     expect(docs).toContain("pwlo-privacy-prefs-v1");
     expect(docs).toContain("converted_to_client");
@@ -245,9 +345,16 @@ describe("privacy production-readiness audit", () => {
     expect(docs).toContain("not operational until");
     expect(docs).toContain("90 days");
     expect(docs).toContain("12 months");
+    expect(docs).toContain("eu-west-3");
+    expect(docs).toContain("Speed Audit Request");
+    expect(docs).toContain("BayLDA");
+    expect(docs).toContain("UODO");
+    expect(docs).toContain("vercel.com/legal/dpa");
+    expect(docs).toContain("Pro and Enterprise");
     expect(docs).toMatch(/Not installed:[\s\S]*Umami/i);
     expect(docs).not.toMatch(/cloud\.umami\.is|script.*umami|umami\.is/i);
     expect(docs).toContain("Implemented in code");
     expect(docs).toContain("Manual verification");
+    expect(docs).toContain("outstanding verification");
   });
 });

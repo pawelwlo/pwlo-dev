@@ -51,13 +51,13 @@ export function CookiePreferencesPanel({
 }: CookiePreferencesPanelProps) {
   const [mode, setMode] = useState<"main" | "customize">("main");
   const [analyticsEnabled, setAnalyticsEnabled] = useState(
-    initialPreferences.decided ? initialPreferences.analyticsEnabled : true,
+    initialPreferences.decided ? initialPreferences.analyticsEnabled : false,
   );
   const analyticsToggleId = useId();
   const prefix = classNamePrefix;
 
   useEffect(() => {
-    setAnalyticsEnabled(initialPreferences.decided ? initialPreferences.analyticsEnabled : true);
+    setAnalyticsEnabled(initialPreferences.decided ? initialPreferences.analyticsEnabled : false);
   }, [initialPreferences]);
 
   const handleAccept = () => {
@@ -90,7 +90,13 @@ export function CookiePreferencesPanel({
         </div>
 
         {mode === "main" ? (
-          <p className={`${prefix}-lockscreen-detail`}>{copy.infoDetail}</p>
+          <>
+            <p className={`${prefix}-lockscreen-detail`}>{copy.infoDetail}</p>
+            <p className={`${prefix}-cookie-policy-line`}>
+              {copy.privacyPolicy}{" "}
+              <Link to={getPrivacyPolicyPath(locale)}>{copy.privacyPolicyLinkLabel}</Link>
+            </p>
+          </>
         ) : (
           <div className={`${prefix}-cookie-categories`}>
             <div className={`${prefix}-cookie-category`}>
@@ -126,14 +132,14 @@ export function CookiePreferencesPanel({
           {mode === "main" ? (
             <>
               <button
-                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-primary`}
+                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-choice`}
                 type="button"
                 onClick={handleAccept}
               >
                 {copy.accept}
               </button>
               <button
-                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-secondary`}
+                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-choice`}
                 type="button"
                 onClick={handleReject}
               >
@@ -159,7 +165,7 @@ export function CookiePreferencesPanel({
           ) : (
             <>
               <button
-                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-primary`}
+                className={`${prefix}-lockscreen-button ${prefix}-lockscreen-button-choice`}
                 type="button"
                 onClick={handleSaveCustom}
               >
