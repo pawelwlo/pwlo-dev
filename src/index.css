@@ -443,8 +443,8 @@ html.locale-boot-pending body {
 
 .desktop-lockscreen-panel-body {
   display: grid;
-  gap: 32px;
-  padding: 32px 36px 36px;
+  gap: 18px;
+  padding: 28px 32px 28px;
 }
 
 .desktop-lockscreen-consent {
@@ -3843,8 +3843,8 @@ a.system-status-item.system-status-brand:focus-visible {
 .os-lockscreen-panel-body {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 28px 24px 24px;
+  gap: 16px;
+  padding: 22px 20px 18px;
 }
 
 .os-lockscreen-panel-copy .eyebrow {
@@ -3852,9 +3852,9 @@ a.system-status-item.system-status-brand:focus-visible {
 }
 
 .os-lockscreen-panel-copy h2 {
-  margin: 12px 0 14px;
+  margin: 4px 0 10px;
   color: var(--text);
-  font-size: 1.28rem;
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -3877,26 +3877,65 @@ a.system-status-item.system-status-brand:focus-visible {
   margin: 0;
   color: var(--text);
   font-weight: 400;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .os-lockscreen-detail {
-  padding: 14px 16px;
-  border-radius: 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid var(--border);
 }
 
+.os-cookie-details,
+.desktop-cookie-details {
+  display: grid;
+  gap: 10px;
+}
+
+.os-cookie-details-toggle,
+.desktop-cookie-details-toggle {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3e308;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.os-cookie-details-toggle:focus-visible,
+.desktop-cookie-details-toggle:focus-visible {
+  outline: 2px solid #f3e308;
+  outline-offset: 3px;
+}
+
+.os-cookie-details-body,
+.desktop-cookie-details-body {
+  display: grid;
+  gap: 10px;
+}
+
+.os-cookie-policy-line-compact,
+.desktop-cookie-policy-line-compact {
+  margin: 0;
+}
+
 .os-lockscreen-actions {
   display: grid;
-  gap: 16px;
+  gap: 10px;
 }
 
 .os-lockscreen-button {
   width: 100%;
-  min-height: 52px;
-  border-radius: 18px;
+  min-height: 46px;
+  border-radius: 16px;
   border: 0;
   font: inherit;
   font-size: 1rem;
@@ -6043,12 +6082,30 @@ a.os-topbar-brand:focus-visible {
   }
 
   .os-lockscreen-panel-body {
-    padding: 24px;
+    padding: 18px 16px 16px;
+    gap: 12px;
+  }
+
+  .os-lockscreen-panel-copy h2 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+
+  .os-lockscreen-panel-copy p,
+  .os-lockscreen-detail {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .os-lockscreen-button {
+    min-height: 44px;
+    font-size: 0.92rem;
   }
 
   .os-lockscreen-actions {
     grid-template-columns: 1fr 1fr;
     align-items: stretch;
+    gap: 8px;
   }
 
   .os-lockscreen-actions .os-lockscreen-button-secondary {

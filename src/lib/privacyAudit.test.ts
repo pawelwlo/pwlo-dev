@@ -224,12 +224,16 @@ describe("privacy production-readiness audit", () => {
     expect(panel).not.toMatch(/handleAccept[\s\S]*button-primary/);
     expect(panel).toContain("getPrivacyPolicyPath");
     expect(panel).toContain("privacyPolicyLinkLabel");
+    expect(panel).toContain("moreDetails");
+    expect(panel).toContain("detailsOpen");
     expect(panel).toContain("initialPreferences.decided ? initialPreferences.analyticsEnabled : false");
 
     for (const locale of ["en", "pl", "de"] as const) {
       const lock = copyByLocale[locale].osLayout.lockscreen;
       expect(lock.message.toLowerCase()).toMatch(/analytics|analityk/);
       expect(lock.message.toLowerCase()).toMatch(/opt|zgody|einwillig|reject|odrzu|ablehn|off|wyłącz|aus/);
+      expect(lock.moreDetails.length).toBeGreaterThan(0);
+      expect(lock.hideDetails.length).toBeGreaterThan(0);
       expect(lock.privacyPolicyLinkLabel.length).toBeGreaterThan(0);
     }
   });
