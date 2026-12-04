@@ -59,13 +59,19 @@ describe("privacy production-readiness audit", () => {
   it("routes Privacy Policy and Impressum for en/pl/de with locale-specific copy", () => {
     const app = readRepo("src/App.tsx");
     expect(app).toContain('path="/privacy-policy"');
+    expect(app).toContain('path="/en/privacy-policy"');
+    expect(app).toContain('Navigate to="/privacy-policy"');
     expect(app).toContain('path="/pl/privacy-policy"');
     expect(app).toContain('path="/de/privacy-policy"');
     expect(app).toContain('path="/impressum"');
+    expect(app).toContain('path="/en/impressum"');
+    expect(app).toContain('Navigate to="/impressum"');
     expect(app).toContain('path="/pl/impressum"');
     expect(app).toContain('path="/de/impressum"');
     expect(app).toContain("element={<PrivacyPolicy />}");
     expect(app).toContain("element={<Impressum />}");
+    expect(app).toContain("url.toString()");
+    expect(app).not.toContain("url.pathname + url.search");
 
     const policyPage = readRepo("src/pages/PrivacyPolicy.tsx");
     expect(policyPage).toContain("getPrivacyPolicyCopy");
@@ -166,7 +172,21 @@ describe("privacy production-readiness audit", () => {
     expect(en).toMatch(/12 months/);
     expect(en).toMatch(/90 days/);
     expect(en).toMatch(/converted|legal hold/i);
-    expect(en).toMatch(/when the purge|purge job|invoked|run/i);
+    expect(en).toMatch(/manually|manual/i);
+    expect(en).toMatch(/12 months/);
+    expect(en).not.toMatch(/daily production schedule is not described/);
+    expect(JSON.stringify(getImpressumCopy("en"))).toMatch(/as an unregistered/i);
+    expect(copyByLocale.pl.osLayout.lockscreen.title).toContain("prywatności");
+    expect(serializePolicy("pl")).toContain("siedziby administratora");
+    expect(serializePolicy("pl")).not.toContain("siedzidy");
+  });
+
+  it("uses a single public contact email and no pawel@ mailto", () => {
+    expect(legalController.contactEmail).toBe("contact@pwlo.dev");
+    const utility = readRepo("src/components/portfolio/UtilityWindows.tsx");
+    expect(utility).toContain("mailto:contact@pwlo.dev");
+    expect(utility).not.toContain("mailto:pawel@pwlo.dev");
+    expect(utility.match(/mailto:contact@pwlo\.dev/g)?.length).toBeGreaterThanOrEqual(2);
   });
 
   it("does not load Umami, GA, or GTM in HTML entrypoints or source", () => {
@@ -348,7 +368,7 @@ describe("privacy production-readiness audit", () => {
     expect(docs).toContain("legal_hold");
     expect(docs).toContain("CONTACT_PURGE_JOB_KEY");
     expect(docs).toContain("contact_form_submit");
-    expect(docs).toContain("not operational until");
+    expect(docs).toMatch(/manually|No automatic daily purge/i);
     expect(docs).toContain("90 days");
     expect(docs).toContain("12 months");
     expect(docs).toContain("eu-west-3");

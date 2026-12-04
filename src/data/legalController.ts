@@ -64,11 +64,11 @@ export const legalController = {
 
 /** Manual go-live tasks that must not be invented for public pages */
 export const pendingLegalGoLiveTasks = [
-  "Confirm whether a German USt-IdNr. (VAT ID) has been issued; if yes, set legalController.vatId and republish Impressum.",
+  "If a German USt-IdNr. is issued, set legalController.vatId and republish Impressum; if none (e.g. Kleinunternehmer without USt-IdNr.), keep vatId empty — nothing to publish.",
   "Confirm Supabase DPA acceptance in the live account dashboard against https://supabase.com/legal/customer-resources/data-processing-addendum.",
   "Confirm Resend DPA acceptance in the live account against https://resend.com/legal/dpa.",
-  "Confirm Vercel plan (Pro/Enterprise required for the published DPA at https://vercel.com/legal/dpa) and whether an executed agreement is on file.",
-  "Configure and test the contact retention purge schedule in production before describing it as operational.",
+  "Upgrade Vercel to Pro (or Enterprise) if the project is still on Hobby: Hobby disallows commercial use and the published DPA at https://vercel.com/legal/dpa applies to Pro/Enterprise customers only; then confirm the agreement is on file.",
+  "Configure and test the contact retention purge schedule in production, or continue deleting eligible enquiries manually per the published retention periods.",
 ] as const;
 
 /** @deprecated Prefer pendingLegalGoLiveTasks — no public placeholders remain. */

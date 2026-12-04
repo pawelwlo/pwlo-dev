@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import Home from "@/pages/Home";
 import Impressum from "@/pages/Impressum";
@@ -87,14 +87,18 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/en/privacy-policy" element={<Navigate to="/privacy-policy" replace />} />
         <Route path="/pl/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/de/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/impressum" element={<Impressum />} />
+        <Route path="/en/impressum" element={<Navigate to="/impressum" replace />} />
         <Route path="/pl/impressum" element={<Impressum />} />
         <Route path="/de/impressum" element={<Impressum />} />
         <Route path="/oferta/*" element={<OfferPage />} />
         <Route path="/pl/oferta/*" element={<OfferPage />} />
         <Route path="/de/oferta/*" element={<OfferPage />} />
+        <Route path="/en" element={<Navigate to="/" replace />} />
+        <Route path="/en/*" element={<Navigate to="/" replace />} />
         <Route path="/*" element={<Home />} />
       </Routes>
       {shouldLoadAnalytics ? (
@@ -102,6 +106,7 @@ export default function App() {
           <Analytics
             beforeSend={(event) => {
               // Keep analytics free of obvious secret-bearing query params.
+              // Always return an absolute URI — relative paths cause Vercel insights 400s.
               try {
                 const url = new URL(event.url, window.location.origin);
                 ["email", "name", "phone", "token", "code"].forEach((key) => {
@@ -109,7 +114,7 @@ export default function App() {
                     url.searchParams.delete(key);
                   }
                 });
-                return { ...event, url: url.pathname + url.search };
+                return { ...event, url: url.toString() };
               } catch {
                 return event;
               }

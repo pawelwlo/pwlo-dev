@@ -1037,11 +1037,11 @@ export const copyByLocale: Record<Locale, Copy> = {
       back: "Wstecz",
       settings: "Ustawienia",
       lockscreen: {
-        title: "Powiadomienie prywatnosci",
+        title: "Powiadomienie prywatności",
         message:
           "Ta witryna używa niezbędnych technologii do podstawowego działania (np. język i zapis preferencji prywatności). Opcjonalna Vercel Web Analytics jest wyłączona, dopóki nie wyrazisz zgody. Możesz odrzucić analitykę i nadal korzystać z witryny. Preferencje zmienisz później w Ustawieniach plików cookie.",
         welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Jan Włodarczyk",
-        consentAriaLabel: "Zgody prywatnosci",
+        consentAriaLabel: "Zgody prywatności",
         cookiesConsent: "Akceptuję minimalne cookies wymagane do działania systemu.",
         termsConsent: "Akceptuję regulamin.",
         accept: "Akceptuj opcjonalną analitykę",

@@ -465,7 +465,7 @@ export function ContactWindow({
             <Github size={18} />
           </a>
           <a
-            href="mailto:pawel@pwlo.dev"
+            href="mailto:contact@pwlo.dev"
             aria-label="Email"
             onClick={() => trackAnalyticsEvent(ANALYTICS_EVENTS.contactEmailClick)}
           >

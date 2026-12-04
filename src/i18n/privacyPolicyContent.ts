@@ -57,7 +57,7 @@ const privacySections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: `The controller responsible for personal data processed through this website is ${legalName}, operating ${siteName} from ${countryOfEstablishment} as a ${businessStructureEn} and ${businessClassificationEn}. German law is the primary domestic legal framework for the controller; EU law — in particular the GDPR — applies alongside German rules including the BDSG where relevant.`,
+          text: `The controller responsible for personal data processed through this website is ${legalName}, operating ${siteName} from ${countryOfEstablishment} as an ${businessStructureEn} and ${businessClassificationEn}. German law is the primary domestic legal framework for the controller; EU law — in particular the GDPR — applies alongside German rules including the BDSG where relevant.`,
         },
         {
           type: "ul",
@@ -398,7 +398,7 @@ const privacySections: SectionDef[] = [
           items: [
             "Supabase — processor for the database and Edge Functions used to receive and store contact and speed-check submissions. Access from the public website is limited to the intended Edge Function path; anonymous clients cannot read submission rows directly. The primary database region for this project is configured as West EU (Paris), identifier eu-west-3. Primary database storage and in-region backups for that project are in the EU. Operational logs, telemetry, and technical support access may involve processing outside the EEA under Supabase’s published DPA and subprocessor arrangements; not all Supabase processing is confined to the EU.",
             "Resend — processor for transactional email (owner alerts when a form is submitted and confirmation emails to submitters). Email content and delivery-related processing are handled under Resend’s published data processing terms. Resend’s documentation indicates that primary processing may occur outside the EU (for example in the United States), with Standard Contractual Clauses described as a transfer safeguard in its published DPA. Resend does not process exclusively in the EU.",
-            "Vercel — hosts the public website and, if you opt in, Vercel Web Analytics. Primary facilities for Vercel services are commonly outside the EEA (for example the United States). Vercel publishes a DPA at vercel.com/legal/dpa for Pro and Enterprise customers; applicability to a particular deployment depends on the customer’s plan and contract with Vercel.",
+            "Vercel — hosts the public website and, if you opt in, Vercel Web Analytics. Primary facilities for Vercel services are commonly outside the EEA (for example the United States). Vercel’s published Data Processing Agreement (vercel.com/legal/dpa) is stated to apply to Pro and Enterprise customers. Hobby/free plans are not covered by that published DPA and are not licensed for commercial use; the controller must use a plan that permits commercial operation and, where personal data is processed, an applicable processing agreement.",
           ],
         },
         {
@@ -412,7 +412,7 @@ const privacySections: SectionDef[] = [
           items: [
             "Supabase — podmiot przetwarzający dla bazy danych i funkcji brzegowych służących do odbioru i przechowywania zgłoszeń kontaktowych oraz o sprawdzenie szybkości. Dostęp z publicznej witryny jest ograniczony do przewidzianej ścieżki funkcji brzegowej; anonimowi klienci nie mogą bezpośrednio odczytywać wierszy zgłoszeń. Główny region bazy dla tego projektu jest skonfigurowany jako West EU (Paryż), identyfikator eu-west-3. Główne przechowywanie bazy i kopie zapasowe w regionie dla tego projektu znajdują się w UE. Logi operacyjne, telemetria i dostęp wsparcia technicznego mogą obejmować przetwarzanie poza EOG zgodnie z opublikowaną umową powierzenia i listą podprocesorów Supabase; nie całe przetwarzanie Supabase ogranicza się do UE.",
             "Resend — podmiot przetwarzający dla e-maili transakcyjnych (alerty dla właściciela przy wysłaniu formularza oraz potwierdzenia dla nadawcy). Treść wiadomości i przetwarzanie związane z doręczeniem odbywa się na podstawie opublikowanych warunków powierzenia Resend. Dokumentacja Resend wskazuje, że główne przetwarzanie może następować poza UE (np. w Stanach Zjednoczonych), a w opublikowanej umowie powierzenia opisane są standardowe klauzule umowne jako zabezpieczenie przekazania. Resend nie przetwarza wyłącznie w UE.",
-            "Vercel — hosting publicznej witryny oraz, po Twojej zgodzie, Vercel Web Analytics. Główne obiekty usług Vercel są często poza EOG (np. Stany Zjednoczone). Vercel publikuje umowę powierzenia pod adresem vercel.com/legal/dpa dla klientów Pro i Enterprise; zastosowanie do konkretnego wdrożenia zależy od planu i umowy klienta z Vercel.",
+            "Vercel — hosting publicznej witryny oraz, po Twojej zgodzie, Vercel Web Analytics. Główne obiekty usług Vercel są często poza EOG (np. Stany Zjednoczone). Opublikowana umowa powierzenia Vercel (vercel.com/legal/dpa) według dostawcy dotyczy klientów Pro i Enterprise. Plany Hobby/bezpłatne nie są objęte tą umową i nie są licencjonowane do użytku komercyjnego; administrator musi korzystać z planu dopuszczającego działalność komercyjną oraz — gdy przetwarzane są dane osobowe — z właściwej umowy powierzenia.",
           ],
         },
         {
@@ -426,7 +426,7 @@ const privacySections: SectionDef[] = [
           items: [
             "Supabase — Auftragsverarbeiter für Datenbank und Edge Functions zum Empfang und zur Speicherung von Kontakt- und Geschwindigkeitsprüfungs-Eingaben. Der Zugriff von der öffentlichen Website ist auf den vorgesehenen Edge-Function-Pfad beschränkt; anonyme Clients können Eingabezeilen nicht direkt lesen. Die primäre Datenbankregion dieses Projekts ist als West EU (Paris), Kennung eu-west-3, konfiguriert. Primäre Datenspeicherung und regionale Backups für dieses Projekt liegen in der EU. Betriebslogs, Telemetrie und technischer Supportzugriff können Verarbeitung außerhalb des EWR betreffen gemäß Supabase’ veröffentlichtem AV-Vertrag und Unterauftragsverarbeiter-Informationen; nicht die gesamte Supabase-Verarbeitung ist auf die EU beschränkt.",
             "Resend — Auftragsverarbeiter für Transaktions-E-Mails (Betreiber-Alerts bei Formularabsendung und Bestätigungen an Absender). E-Mail-Inhalte und zustellungsbezogene Verarbeitung erfolgen unter Resends veröffentlichten Auftragsverarbeitungsbedingungen. Resends Dokumentation weist darauf hin, dass die Hauptverarbeitung außerhalb der EU erfolgen kann (z. B. in den USA), wobei Standardvertragsklauseln in der veröffentlichten AV-Vereinbarung als Transfergarantie beschrieben sind. Resend verarbeitet nicht ausschließlich in der EU.",
-            "Vercel — Hosting der öffentlichen Website und, nach Ihrer Einwilligung, Vercel Web Analytics. Primäre Rechenzentren für Vercel-Dienste liegen häufig außerhalb des EWR (z. B. USA). Vercel veröffentlicht einen AV-Vertrag unter vercel.com/legal/dpa für Pro- und Enterprise-Kunden; die Anwendbarkeit auf ein konkretes Deployment hängt vom Tarif und Vertrag des Kunden mit Vercel ab.",
+            "Vercel — Hosting der öffentlichen Website und, nach Ihrer Einwilligung, Vercel Web Analytics. Primäre Rechenzentren für Vercel-Dienste liegen häufig außerhalb des EWR (z. B. USA). Der veröffentlichte Auftragsverarbeitungsvertrag von Vercel (vercel.com/legal/dpa) gilt laut Anbieter für Pro- und Enterprise-Kunden. Hobby-/Gratis-Tarife sind davon nicht erfasst und nicht für kommerzielle Nutzung lizenziert; der Verantwortliche muss einen Tarif nutzen, der kommerziellen Betrieb erlaubt, und — soweit personenbezogene Daten verarbeitet werden — eine anwendbare Auftragsverarbeitung vereinbaren.",
           ],
         },
         {
@@ -636,7 +636,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Deletion rules are implemented in database logic and an Edge Function purge job. The job removes rows that are not marked converted_to_client, not under legal_hold, and whose last activity exceeds the configured windows. Operators must set client or legal-hold flags where appropriate. These rules apply when the purge job is run; a live daily production schedule is not described here as active unless separately configured.",
+          text: "Until an automatic purge schedule is configured and verified in production, the controller deletes eligible contact and speed-check enquiries manually according to the periods above (about 12 months for ordinary enquiries; about 90 days for spam), excluding rows marked converted_to_client or legal_hold. Database helpers and an Edge Function exist to support that deletion when invoked; they are not presented here as a running daily job.",
         },
       ],
       pl: [
@@ -655,7 +655,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Zasady usuwania są zaimplementowane w logice bazy danych i zadaniu funkcji brzegowej purge. Zadanie usuwa wiersze nieoznaczone jako converted_to_client, nieobjęte legal_hold, których ostatnia aktywność przekracza skonfigurowane okna. Operatorzy muszą ustawiać flagi klienta lub legal hold, gdy to właściwe. Zasady stosują się, gdy zadanie purge jest uruchamiane; aktywny codzienny harmonogram produkcyjny nie jest tutaj opisywany jako działający, o ile nie został osobno skonfigurowany.",
+          text: "Dopóki automatyczny harmonogram usuwania nie zostanie skonfigurowany i zweryfikowany w produkcji, administrator usuwa kwalifikujące się zapytania kontaktowe i o sprawdzenie szybkości ręcznie zgodnie z powyższymi okresami (około 12 miesięcy dla zwykłych zapytań; około 90 dni dla spamu), z wyłączeniem wierszy oznaczonych converted_to_client lub legal_hold. Pomocnicze funkcje bazy i funkcja brzegowa wspierają to usuwanie po ich uruchomieniu; nie są tu przedstawiane jako działające codzienne zadanie.",
         },
       ],
       de: [
@@ -674,7 +674,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Löschregeln sind in Datenbanklogik und einem Edge-Function-Bereinigungsjob implementiert. Der Job entfernt Zeilen, die nicht als converted_to_client markiert sind, nicht unter legal_hold stehen und deren letzte Aktivität die konfigurierten Fenster überschreitet. Betreiber müssen Kunden- oder Legal-Hold-Kennzeichnungen setzen, wo angebracht. Die Regeln gelten, wenn der Bereinigungsjob ausgeführt wird; ein aktiver täglicher Produktionszeitplan wird hier nicht als laufend beschrieben, sofern nicht separat konfiguriert.",
+          text: "Solange kein automatischer Löschzeitplan in der Produktion konfiguriert und geprüft ist, löscht der Verantwortliche berechtigte Kontakt- und Geschwindigkeitsprüfungsanfragen manuell nach den oben genannten Fristen (etwa 12 Monate für übliche Anfragen; etwa 90 Tage für Spam), ausgenommen als converted_to_client oder legal_hold markierte Zeilen. Datenbankhilfen und eine Edge Function unterstützen diese Löschung bei Aufruf; sie werden hier nicht als laufender täglicher Job dargestellt.",
         },
       ],
     },
@@ -728,7 +728,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Aby skorzystać z tych praw, napisz na adres ${contactEmail}. Na podstawie art. 77 RODO masz prawo wnieść skargę do właściwego organu nadzorczego, zwykle w państwie członkowskim UE/EOG Twojego miejsca zamieszkania, pracy lub miejsca domniemanego naruszenia. Ponieważ administrator ma siedzibę w Garmisch-Partenkirchen w Bawarii (Niemcy), właściwym niemieckim organem nadzorczym dla tej siedziby jest Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), https://www.lda.bayern.de/. Osoby w Polsce mogą również złożyć skargę do Urzędu Ochrony Danych Osobowych (UODO), https://uodo.gov.pl/, jeśli prawo polskie przyznaje im takie prawo; UODO nie zastępuje BayLDA jako organu właściwego dla niemieckiej siedzidy administratora. Federalny katalog niemieckich organów jest dostępny pod adresem https://www.bfdi.bund.de/.`,
+          text: `Aby skorzystać z tych praw, napisz na adres ${contactEmail}. Na podstawie art. 77 RODO masz prawo wnieść skargę do właściwego organu nadzorczego, zwykle w państwie członkowskim UE/EOG Twojego miejsca zamieszkania, pracy lub miejsca domniemanego naruszenia. Ponieważ administrator ma siedzibę w Garmisch-Partenkirchen w Bawarii (Niemcy), właściwym niemieckim organem nadzorczym dla tej siedziby jest Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), https://www.lda.bayern.de/. Osoby w Polsce mogą również złożyć skargę do Urzędu Ochrony Danych Osobowych (UODO), https://uodo.gov.pl/, jeśli prawo polskie przyznaje im takie prawo; UODO nie zastępuje BayLDA jako organu właściwego dla niemieckiej siedziby administratora. Federalny katalog niemieckich organów jest dostępny pod adresem https://www.bfdi.bund.de/.`,
         },
       ],
       de: [
