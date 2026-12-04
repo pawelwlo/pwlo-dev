@@ -696,24 +696,26 @@ export const copyByLocale: Record<Locale, Copy> = {
       settings: "Settings",
       lockscreen: {
         title: "Privacy Notice",
-        message: "We use minimal cookies required for system functionality.",
+        message:
+          "This site uses essential technologies required for basic operation (for example language and privacy-preference storage). Optional Vercel Web Analytics is off until you opt in. You can reject analytics and still use the site. Change your choice later via Cookie Settings.",
         welcome: "Welcome to pwloOS\n\nA modern web developer workspace\n\nDesigned by\nPaweł Włodarczyk",
         consentAriaLabel: "Privacy consents",
         cookiesConsent: "I accept essential cookies required for system functionality.",
         termsConsent: "I accept the terms of use.",
-        accept: "Accept",
-        decline: "Reject optional",
+        accept: "Accept optional analytics",
+        decline: "Reject optional analytics",
         customize: "Customize",
         savePreferences: "Save preferences",
         back: "Back",
-        infoDetail: "This preference is stored locally on your device so the privacy notice does not reappear on every visit.",
+        infoDetail:
+          "Essential technologies keep the site working. Optional analytics stays disabled until you choose Accept or enable it under Customize. Rejecting analytics does not block access. Your choice is stored locally so this notice does not reappear on every visit.",
         essentialTitle: "Essential",
         essentialBody: "Required for basic site operation and security, including language and privacy preference storage. Always on.",
-        analyticsTitle: "Privacy-friendly measurement",
+        analyticsTitle: "Optional Vercel Web Analytics",
         analyticsBody:
-          "Vercel Web Analytics does not set conventional tracking cookies. It uses a short-lived request hash for aggregated page views. You can disable it here. No Google Analytics or Tag Manager is installed.",
+          "Vercel Web Analytics does not set conventional tracking cookies. It uses a short-lived request hash for aggregated page views. It is disabled by default and loads only if you opt in. No Google Analytics or Tag Manager is installed.",
         alwaysOn: "Always on",
-        privacyPolicyLeadIn: "Details:",
+        privacyPolicyLeadIn: "More information:",
         privacyPolicyLinkLabel: "Privacy Policy",
       },
       dock: {
@@ -1036,25 +1038,27 @@ export const copyByLocale: Record<Locale, Copy> = {
       settings: "Ustawienia",
       lockscreen: {
         title: "Powiadomienie prywatnosci",
-        message: "Używamy minimalnych cookies wymaganych do działania systemu.",
+        message:
+          "Ta witryna używa niezbędnych technologii do podstawowego działania (np. język i zapis preferencji prywatności). Opcjonalna Vercel Web Analytics jest wyłączona, dopóki nie wyrazisz zgody. Możesz odrzucić analitykę i nadal korzystać z witryny. Preferencje zmienisz później w Ustawieniach plików cookie.",
         welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Włodarczyk",
         consentAriaLabel: "Zgody prywatnosci",
         cookiesConsent: "Akceptuję minimalne cookies wymagane do działania systemu.",
         termsConsent: "Akceptuję regulamin.",
-        accept: "Akceptuj",
-        decline: "Odrzuć opcjonalne",
+        accept: "Akceptuj opcjonalną analitykę",
+        decline: "Odrzuć opcjonalną analitykę",
         customize: "Dostosuj",
         savePreferences: "Zapisz preferencje",
         back: "Wstecz",
-        infoDetail: "Ta preferencja jest zapisywana lokalnie na Twoim urządzeniu, aby powiadomienie nie pojawiało się ponownie przy każdej wizycie.",
+        infoDetail:
+          "Niezbędne technologie utrzymują działanie witryny. Opcjonalna analityka pozostaje wyłączona, dopóki nie wybierzesz Akceptuj lub nie włączysz jej w Dostosuj. Odrzucenie analityki nie blokuje dostępu. Twój wybór jest zapisywany lokalnie, aby to powiadomienie nie pojawiało się przy każdej wizycie.",
         essentialTitle: "Niezbędne",
         essentialBody:
           "Wymagane do działania strony i bezpieczeństwa, w tym języka oraz zapisanych preferencji prywatności. Zawsze włączone.",
-        analyticsTitle: "Przyjazny prywatności pomiar",
+        analyticsTitle: "Opcjonalna Vercel Web Analytics",
         analyticsBody:
-          "Vercel Web Analytics nie ustawia klasycznych cookies śledzących. Używa krótkoterminowego hasha żądania do zagregowanych odsłon. Możesz to wyłączyć. Google Analytics ani Tag Manager nie są zainstalowane.",
+          "Vercel Web Analytics nie ustawia klasycznych cookies śledzących. Używa krótkoterminowego hasha żądania do zagregowanych odsłon. Domyślnie jest wyłączona i ładuje się tylko po wyrażeniu zgody. Google Analytics ani Tag Manager nie są zainstalowane.",
         alwaysOn: "Zawsze włączone",
-        privacyPolicyLeadIn: "Szczegóły:",
+        privacyPolicyLeadIn: "Więcej informacji:",
         privacyPolicyLinkLabel: "Polityka prywatności",
       },
       dock: {
@@ -1376,25 +1380,27 @@ export const copyByLocale: Record<Locale, Copy> = {
       settings: "Einstellungen",
       lockscreen: {
         title: "Datenschutzhinweis",
-        message: "Wir verwenden nur minimale Cookies, die für die Systemfunktion erforderlich sind.",
+        message:
+          "Diese Website nutzt essenzielle Technologien für den Grundbetrieb (z. B. Sprache und Speicherung von Datenschutzpräferenzen). Optionale Vercel Web Analytics bleibt aus, bis Sie einwilligen. Sie können Analytics ablehnen und die Website weiter nutzen. Ihre Wahl können Sie später in den Cookie-Einstellungen ändern.",
         welcome: "Willkommen bei pwloOS\n\nEin moderner Web-Entwickler-Arbeitsplatz\n\nEntworfen von\nPaweł Włodarczyk",
         consentAriaLabel: "Datenschutz-Zustimmungen",
         cookiesConsent: "Ich akzeptiere essenzielle Cookies, die für die Systemfunktion erforderlich sind.",
         termsConsent: "Ich akzeptiere die Nutzungsbedingungen.",
-        accept: "Akzeptieren",
-        decline: "Optionale ablehnen",
+        accept: "Optionale Analytics akzeptieren",
+        decline: "Optionale Analytics ablehnen",
         customize: "Anpassen",
         savePreferences: "Einstellungen speichern",
         back: "Zurück",
-        infoDetail: "Diese Einstellung wird lokal auf deinem Gerät gespeichert, damit der Hinweis nicht bei jedem Besuch erneut angezeigt wird.",
+        infoDetail:
+          "Essenzielle Technologien halten die Website funktionsfähig. Optionale Analytics bleibt deaktiviert, bis Sie Akzeptieren wählen oder sie unter Anpassen aktivieren. Ablehnen sperrt den Zugang nicht. Ihre Wahl wird lokal gespeichert, damit dieser Hinweis nicht bei jedem Besuch erneut erscheint.",
         essentialTitle: "Essenziell",
         essentialBody:
           "Erforderlich für Betrieb und Sicherheit der Website, einschließlich Sprache und gespeicherter Datenschutzpräferenzen. Immer aktiv.",
-        analyticsTitle: "Datenschutzfreundliche Messung",
+        analyticsTitle: "Optionale Vercel Web Analytics",
         analyticsBody:
-          "Vercel Web Analytics setzt keine klassischen Tracking-Cookies. Es nutzt einen kurzlebigen Request-Hash für aggregierte Seitenaufrufe. Du kannst es hier deaktivieren. Google Analytics oder Tag Manager sind nicht installiert.",
+          "Vercel Web Analytics setzt keine klassischen Tracking-Cookies. Es nutzt einen kurzlebigen Request-Hash für aggregierte Seitenaufrufe. Standardmäßig deaktiviert und lädt nur nach ausdrücklicher Einwilligung. Google Analytics oder Tag Manager sind nicht installiert.",
         alwaysOn: "Immer aktiv",
-        privacyPolicyLeadIn: "Details:",
+        privacyPolicyLeadIn: "Weitere Informationen:",
         privacyPolicyLinkLabel: "Datenschutzerklärung",
       },
       dock: {

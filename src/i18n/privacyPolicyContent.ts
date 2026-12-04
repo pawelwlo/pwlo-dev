@@ -24,7 +24,20 @@ export type PrivacyPolicyCopy = {
 
 type PrivacyLocale = "en" | "pl" | "de";
 
-const { siteName, websiteUrl, contactEmail, legalName, postalAddress } = legalController;
+const {
+  siteName,
+  websiteUrl,
+  contactEmail,
+  legalName,
+  postalAddress,
+  businessStructureEn,
+  businessStructurePl,
+  businessStructure,
+  businessClassificationEn,
+  businessClassificationPl,
+  businessClassification,
+  countryOfEstablishment,
+} = legalController;
 
 type SectionDef = {
   id: string;
@@ -44,12 +57,16 @@ const privacySections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: `The controller responsible for personal data processed through this website is the operator of ${siteName}, trading as a freelance web development practice.`,
+          text: `The controller responsible for personal data processed through this website is ${legalName}, operating ${siteName} from ${countryOfEstablishment} as a ${businessStructureEn} and ${businessClassificationEn}. German law is the primary domestic legal framework for the controller; EU law — in particular the GDPR — applies alongside German rules including the BDSG where relevant.`,
         },
         {
           type: "ul",
           items: [
-            `Controller name: ${legalName}`,
+            `Controller / owner: ${legalName}`,
+            `Business / brand name: ${siteName}`,
+            `Legal form: ${businessStructureEn}`,
+            `Classification: ${businessClassificationEn}`,
+            `Country of establishment: ${countryOfEstablishment}`,
             `Postal address: ${postalAddress}`,
             `Email: ${contactEmail}`,
             `Website: ${websiteUrl}`,
@@ -57,18 +74,22 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "For privacy requests, use the email address above. Additional Impressum details (for example VAT or commercial register, where applicable) are published on the Impressum page once verified.",
+          text: `For privacy requests, use ${contactEmail}. Provider identification under the German DDG and further Impressum details are published on the Impressum page. This notice does not claim that every Polish or other national consumer-law requirement is governed exclusively by German law.`,
         },
       ],
       pl: [
         {
           type: "p",
-          text: `Administratorem danych osobowych przetwarzanych za pośrednictwem tej witryny jest operator ${siteName}, prowadzący działalność jako niezależna praktyka tworzenia stron internetowych.`,
+          text: `Administratorem danych osobowych przetwarzanych za pośrednictwem tej witryny jest ${legalName}, prowadzący ${siteName} z Niemiec jako ${businessStructurePl} i ${businessClassificationPl}. Pierwotnym krajowym porządkiem prawnym administratora jest prawo niemieckie; prawo UE — w szczególności RODO — stosuje się wraz z przepisami niemieckimi, w tym BDSG, o ile mają zastosowanie.`,
         },
         {
           type: "ul",
           items: [
-            `Nazwa administratora: ${legalName}`,
+            `Administrator / właściciel: ${legalName}`,
+            `Nazwa działalności / marki: ${siteName}`,
+            `Forma prawna: ${businessStructurePl}`,
+            `Klasyfikacja: ${businessClassificationPl}`,
+            `Kraj siedziby: Niemcy`,
             `Adres korespondencyjny: ${postalAddress}`,
             `E-mail: ${contactEmail}`,
             `Witryna: ${websiteUrl}`,
@@ -76,18 +97,22 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "W sprawach dotyczących prywatności korzystaj z powyższego adresu e-mail. Dodatkowe dane Impressum (np. NIP UE / USt-IdNr. lub rejestr handlowy, o ile dotyczy) są publikowane na stronie Impressum po weryfikacji.",
+          text: `W sprawach dotyczących prywatności korzystaj z adresu ${contactEmail}. Identyfikacja dostawcy na podstawie niemieckiego DDG oraz dalsze dane Impressum są publikowane na stronie Impressum. Niniejsza informacja nie twierdzi, że każdy wymóg polskiego lub innego krajowego prawa konsumenckiego podlega wyłącznie prawu niemieckiemu.`,
         },
       ],
       de: [
         {
           type: "p",
-          text: `Verantwortlicher für die über diese Website verarbeiteten personenbezogenen Daten ist der Betreiber von ${siteName}, tätig als freiberufliche Webentwicklungspraxis.`,
+          text: `Verantwortlicher für die über diese Website verarbeiteten personenbezogenen Daten ist ${legalName}, der ${siteName} aus Deutschland als ${businessStructure} und ${businessClassification} betreibt. Primärer innerstaatlicher Rechtsrahmen ist deutsches Recht; Unionsrecht — insbesondere die DSGVO — gilt neben deutschen Vorschriften einschließlich des BDSG, soweit einschlägig.`,
         },
         {
           type: "ul",
           items: [
-            `Name des Verantwortlichen: ${legalName}`,
+            `Verantwortlicher / Inhaber: ${legalName}`,
+            `Geschäfts- / Markenname: ${siteName}`,
+            `Rechtsform: ${businessStructure}`,
+            `Einstufung: ${businessClassification}`,
+            `Niederlassungsland: Deutschland`,
             `Postanschrift: ${postalAddress}`,
             `E-Mail: ${contactEmail}`,
             `Website: ${websiteUrl}`,
@@ -95,7 +120,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Für Datenschutzanfragen nutzen Sie die oben genannte E-Mail-Adresse. Weitere Impressum-Angaben (z. B. USt-IdNr. oder Handelsregister, soweit einschlägig) werden auf der Impressum-Seite veröffentlicht, sobald sie verifiziert sind.",
+          text: `Für Datenschutzanfragen nutzen Sie ${contactEmail}. Die Anbieterkennzeichnung nach dem DDG und weitere Impressum-Angaben sind auf der Impressum-Seite veröffentlicht. Diese Erklärung behauptet nicht, dass jede polnische oder sonstige nationale verbraucherrechtliche Anforderung ausschließlich deutschem Recht unterliegt.`,
         },
       ],
     },
@@ -117,9 +142,10 @@ const privacySections: SectionDef[] = [
           type: "ul",
           items: [
             "Contact and project enquiries: name, email address, project type or selected offer details, message content, optional company/phone fields where you provide them, locale, and the page URL from which the form was sent.",
+            "Website speed-check enquiries: website domain or URL, email address, and an optional message (see section 5).",
             "Technical anti-abuse signals: a honeypot field value (if filled) and approximate form completion time, used only to detect automated spam.",
             "Essential preference data: language preference and privacy / analytics preference flags stored in your browser (cookie and/or local storage).",
-            "Aggregated usage measurement: page views, referrers, coarse device / browser information and approximate location derived by Vercel Web Analytics (see section 7).",
+            "Aggregated usage measurement (only after you opt in): page views, referrers, coarse device / browser information and approximate location derived by Vercel Web Analytics (see section 8).",
           ],
         },
         {
@@ -136,9 +162,10 @@ const privacySections: SectionDef[] = [
           type: "ul",
           items: [
             "Zapytania kontaktowe i projektowe: imię i nazwisko, adres e-mail, rodzaj projektu lub szczegóły wybranej oferty, treść wiadomości, opcjonalnie firma/telefon, jeśli je podasz, ustawienie języka oraz adres URL strony, z której wysłano formularz.",
+            "Zapytania o sprawdzenie szybkości strony: domena lub adres URL witryny, adres e-mail oraz opcjonalna wiadomość (patrz sekcja 5).",
             "Techniczne sygnały anty-nadużyciowe: wartość pola pułapki (honeypot), jeśli zostało wypełnione, oraz przybliżony czas wypełnienia formularza — wyłącznie w celu wykrywania automatycznego spamu.",
             "Niezbędne dane preferencji: preferencja języka oraz ustawienia prywatności / analityki przechowywane w przeglądarce (plik cookie i/lub pamięć lokalna).",
-            "Zagregowany pomiar ruchu: odsłony stron, odsyłające, zgrubne informacje o urządzeniu / przeglądarce oraz przybliżona lokalizacja z Vercel Web Analytics (patrz sekcja 7).",
+            "Zagregowany pomiar ruchu (dopiero po wyrażeniu zgody): odsłony stron, odsyłające, zgrubne informacje o urządzeniu / przeglądarce oraz przybliżona lokalizacja z Vercel Web Analytics (patrz sekcja 8).",
           ],
         },
         {
@@ -155,9 +182,10 @@ const privacySections: SectionDef[] = [
           type: "ul",
           items: [
             "Kontakt- und Projektanfragen: Name, E-Mail-Adresse, Projekttyp oder ausgewählte Angebotsdetails, Nachrichteninhalt, optionale Angaben zu Unternehmen/Telefon, Locale sowie die URL der Seite, von der das Formular gesendet wurde.",
+            "Anfragen zur Website-Geschwindigkeitsprüfung: Website-Domain oder URL, E-Mail-Adresse und optionale Nachricht (siehe Abschnitt 5).",
             "Technische Missbrauchssignale: Wert eines Honeypot-Feldes (falls ausgefüllt) und ungefähre Formularbearbeitungszeit, ausschließlich zur Erkennung automatisierter Spam-Eingaben.",
             "Erforderliche Präferenzdaten: Sprachpräferenz sowie Datenschutz- / Analyse-Präferenzen, gespeichert in Ihrem Browser (Cookie und/oder lokaler Speicher).",
-            "Aggregierte Nutzungsmessung: Seitenaufrufe, Referrer, grobe Geräte- / Browserinformationen und ungefähre Standortdaten über Vercel Web Analytics (siehe Abschnitt 7).",
+            "Aggregierte Nutzungsmessung (erst nach Ihrer Einwilligung): Seitenaufrufe, Referrer, grobe Geräte- / Browserinformationen und ungefähre Standortdaten über Vercel Web Analytics (siehe Abschnitt 8).",
           ],
         },
         {
@@ -185,14 +213,15 @@ const privacySections: SectionDef[] = [
           items: [
             "Responding to general contact messages — Article 6(1)(f) legitimate interests in answering requests about services, or Article 6(1)(b) where the message is clearly aimed at concluding a contract.",
             "Pre-contractual project / offer enquiries — Article 6(1)(b) (steps at the request of the data subject prior to entering into a contract).",
+            "Responding to free website speed-check enquiries — Article 6(1)(b) or Article 6(1)(f) (handling your requested analysis or reply), on the same basis as ordinary contact enquiries; not marketing consent.",
             "Operating the website securely (including spam filtering and essential preferences) — Article 6(1)(f).",
-            "Privacy-friendly analytics — Article 6(1)(f) legitimate interests in understanding aggregated traffic; you may object or disable this measurement via Cookie Settings. This is not treated as cookie storage consent under ePrivacy where no cookies are set for analytics.",
+            "Vercel Web Analytics — Article 6(1)(a) consent only. The script is disabled by default and loads only after you explicitly opt in via Cookie Settings (Accept all or enabling analytics under Customise). Rejecting analytics or withdrawing your choice via Cookie Settings stops future loading for your browser.",
             "Legal obligations (for example accounting or defending legal claims) — Article 6(1)(c) where applicable.",
           ],
         },
         {
           type: "p",
-          text: "We do not claim that all processing relies on consent. Consent (Article 6(1)(a)) is used only where we ask for a voluntary preference that is not otherwise required, such as enabling optional measurement after you customise settings.",
+          text: "We do not claim that all processing relies on consent. Consent (Article 6(1)(a)) applies to optional Vercel Web Analytics as described above. Contact and speed-check enquiries do not require a marketing consent checkbox.",
         },
       ],
       pl: [
@@ -205,14 +234,15 @@ const privacySections: SectionDef[] = [
           items: [
             "Odpowiadanie na ogólne wiadomości kontaktowe — art. 6 ust. 1 lit. f (prawnie uzasadniony interes w udzielaniu odpowiedzi na zapytania o usługi) lub art. 6 ust. 1 lit. b, gdy wiadomość wyraźnie zmierza do zawarcia umowy.",
             "Zapytania przedumowne dotyczące projektu / oferty — art. 6 ust. 1 lit. b (działania na żądanie osoby, której dane dotyczą, przed zawarciem umowy).",
+            "Odpowiadanie na bezpłatne zapytania o sprawdzenie szybkości strony — art. 6 ust. 1 lit. b lub lit. f (obsługa żądanej analizy lub odpowiedzi), na tej samej zasadzie co zwykłe zapytania kontaktowe; to nie jest zgoda marketingowa.",
             "Bezpieczne działanie witryny (w tym filtrowanie spamu i niezbędne preferencje) — art. 6 ust. 1 lit. f.",
-            "Analityka przyjazna prywatności — art. 6 ust. 1 lit. f (prawnie uzasadniony interes w zrozumieniu zagregowanego ruchu); możesz wnieść sprzeciw lub wyłączyć pomiar w Ustawieniach plików cookie. Nie traktujemy tego jako zgody na pliki cookie w rozumieniu ePrivacy, jeśli dla analityki nie są ustawiane pliki cookie.",
+            "Vercel Web Analytics — wyłącznie art. 6 ust. 1 lit. a (zgoda). Skrypt jest domyślnie wyłączony i ładuje się dopiero po wyraźnej zgodzie w Ustawieniach plików cookie (Zaakceptuj wszystkie lub włączenie analityki w Dostosuj). Odrzucenie analityki lub wycofanie wyboru w Ustawieniach plików cookie zatrzymuje dalsze ładowanie w Twojej przeglądarce.",
             "Obowiązki prawne (np. rachunkowość lub obrona roszczeń) — art. 6 ust. 1 lit. c, w stosownych przypadkach.",
           ],
         },
         {
           type: "p",
-          text: "Nie twierdzimy, że całe przetwarzanie opiera się na zgodzie. Zgoda (art. 6 ust. 1 lit. a) jest wykorzystywana wyłącznie tam, gdzie prosimy o dobrowolną preferencję, która nie jest inaczej wymagana, np. włączenie opcjonalnego pomiaru po dostosowaniu ustawień.",
+          text: "Nie twierdzimy, że całe przetwarzanie opiera się na zgodzie. Zgoda (art. 6 ust. 1 lit. a) dotyczy opcjonalnego Vercel Web Analytics, jak opisano powyżej. Zapytania kontaktowe i o sprawdzenie szybkości nie wymagają pola zgody marketingowej.",
         },
       ],
       de: [
@@ -225,14 +255,15 @@ const privacySections: SectionDef[] = [
           items: [
             "Beantwortung allgemeiner Kontaktnachrichten — Art. 6 Abs. 1 lit. f berechtigte Interessen an der Beantwortung von Serviceanfragen, oder Art. 6 Abs. 1 lit. b, wenn die Nachricht eindeutig auf den Abschluss eines Vertrags abzielt.",
             "Vorvertragliche Projekt- / Angebotsanfragen — Art. 6 Abs. 1 lit. b (Maßnahmen auf Anfrage der betroffenen Person vor Vertragsschluss).",
+            "Beantwortung kostenloser Anfragen zur Website-Geschwindigkeitsprüfung — Art. 6 Abs. 1 lit. b oder lit. f (Bearbeitung der angeforderten Analyse oder Antwort), analog zu üblichen Kontaktanfragen; keine Marketing-Einwilligung.",
             "Sicherer Betrieb der Website (einschließlich Spam-Filterung und erforderlicher Präferenzen) — Art. 6 Abs. 1 lit. f.",
-            "Datenschutzfreundliche Analyse — Art. 6 Abs. 1 lit. f berechtigte Interessen am Verständnis aggregierten Traffics; Sie können widersprechen oder die Messung über Cookie-Einstellungen deaktivieren. Dies gilt nicht als Einwilligung in Cookie-Speicherung nach ePrivacy, sofern für Analysen keine Cookies gesetzt werden.",
+            "Vercel Web Analytics — ausschließlich Art. 6 Abs. 1 lit. a (Einwilligung). Das Skript ist standardmäßig deaktiviert und wird erst nach ausdrücklicher Zustimmung über die Cookie-Einstellungen geladen (Alle akzeptieren oder Aktivierung der Analyse unter Anpassen). Ablehnung der Analyse oder Widerruf über die Cookie-Einstellungen beendet künftiges Laden in Ihrem Browser.",
             "Rechtliche Verpflichtungen (z. B. Buchführung oder Rechtsverteidigung) — Art. 6 Abs. 1 lit. c, soweit einschlägig.",
           ],
         },
         {
           type: "p",
-          text: "Wir behaupten nicht, dass die gesamte Verarbeitung auf Einwilligung beruht. Einwilligung (Art. 6 Abs. 1 lit. a) wird nur verwendet, wenn wir eine freiwillige Präferenz abfragen, die sonst nicht erforderlich ist, etwa optionale Messung nach Anpassung der Einstellungen.",
+          text: "Wir behaupten nicht, dass die gesamte Verarbeitung auf Einwilligung beruht. Einwilligung (Art. 6 Abs. 1 lit. a) gilt für optionales Vercel Web Analytics wie oben beschrieben. Kontakt- und Geschwindigkeitsprüfungsanfragen erfordern keine Marketing-Einwilligungs-Checkbox.",
         },
       ],
     },
@@ -290,50 +321,117 @@ const privacySections: SectionDef[] = [
     },
   },
   {
+    id: "speed-check",
+    titles: {
+      en: "5. Website speed-check form",
+      pl: "5. Formularz sprawdzenia szybkości strony",
+      de: "5. Formular zur Website-Geschwindigkeitsprüfung",
+    },
+    blocks: {
+      en: [
+        {
+          type: "p",
+          text: "The website speed-check form collects your website domain or URL, your email address, and an optional message. It uses the same submission path as the contact form: your data is sent to the Supabase Edge Function submit-lead and stored in the contact_submissions table.",
+        },
+        {
+          type: "p",
+          text: 'The submission is labelled with the name field value "Speed Audit Request". Your domain and any notes you provide are embedded in the message text. The controller receives an owner alert by email via Resend, and you receive a transactional confirmation email — the same pattern as for the contact form.',
+        },
+        {
+          type: "p",
+          text: "No external automated speed-testing service (such as PageSpeed Insights or Lighthouse APIs) receives your domain or email. The form is an enquiry requesting a manual speed audit response; processing is not contingent on a marketing consent checkbox.",
+        },
+        {
+          type: "p",
+          text: "Retention follows the same rules as other contact_submissions rows (see section 9): ordinary enquiries are targeted for deletion about 12 months after last activity; spam about 90 days; rows marked converted_to_client or legal_hold are excluded from routine purge.",
+        },
+      ],
+      pl: [
+        {
+          type: "p",
+          text: "Formularz sprawdzenia szybkości strony zbiera domenę lub adres URL witryny, adres e-mail oraz opcjonalną wiadomość. Korzysta z tej samej ścieżki wysyłki co formularz kontaktowy: dane trafiają do funkcji brzegowej Supabase submit-lead i są zapisywane w tabeli contact_submissions.",
+        },
+        {
+          type: "p",
+          text: 'Zgłoszenie jest oznaczone wartością pola nazwy „Speed Audit Request”. Twoja domena i ewentualne uwagi są umieszczone w treści wiadomości. Administrator otrzymuje powiadomienie e-mailem przez Resend, a Ty — transakcyjne potwierdzenie — tak samo jak przy formularzu kontaktowym.',
+        },
+        {
+          type: "p",
+          text: "Żadna zewnętrzna zautomatyzowana usługa testowania szybkości (np. API PageSpeed Insights lub Lighthouse) nie otrzymuje Twojej domeny ani e-maila. Formularz służy jako zapytanie o ręczną odpowiedź z audytem szybkości; przetwarzanie nie zależy od pola zgody marketingowej.",
+        },
+        {
+          type: "p",
+          text: "Przechowywanie podlega tym samym zasadom co inne wiersze contact_submissions (patrz sekcja 9): zwykłe zapytania — planowane usunięcie około 12 miesięcy po ostatniej aktywności; spam — około 90 dni; wiersze oznaczone converted_to_client lub legal_hold są wyłączone z rutynowego czyszczenia.",
+        },
+      ],
+      de: [
+        {
+          type: "p",
+          text: "Das Formular zur Website-Geschwindigkeitsprüfung erfasst Ihre Website-Domain oder URL, Ihre E-Mail-Adresse und eine optionale Nachricht. Es nutzt denselben Übermittlungsweg wie das Kontaktformular: Ihre Daten werden an die Supabase Edge Function submit-lead gesendet und in der Tabelle contact_submissions gespeichert.",
+        },
+        {
+          type: "p",
+          text: 'Die Eingabe wird mit dem Namensfeldwert „Speed Audit Request“ gekennzeichnet. Ihre Domain und etwaige Anmerkungen sind im Nachrichtentext enthalten. Der Verantwortliche erhält eine Betreiber-Benachrichtigung per E-Mail über Resend, und Sie erhalten eine transaktionale Bestätigungs-E-Mail — wie beim Kontaktformular.',
+        },
+        {
+          type: "p",
+          text: "Kein externer automatisierter Geschwindigkeitstest-Dienst (z. B. PageSpeed Insights- oder Lighthouse-APIs) erhält Ihre Domain oder E-Mail. Das Formular ist eine Anfrage auf eine manuelle Geschwindigkeitsaudit-Antwort; die Verarbeitung hängt nicht von einer Marketing-Einwilligungs-Checkbox ab.",
+        },
+        {
+          type: "p",
+          text: "Die Aufbewahrung folgt denselben Regeln wie andere contact_submissions-Zeilen (siehe Abschnitt 9): übliche Anfragen — Löschung etwa 12 Monate nach letzter Aktivität vorgesehen; Spam — etwa 90 Tage; als converted_to_client oder legal_hold markierte Zeilen sind von der Routinelöschung ausgenommen.",
+        },
+      ],
+    },
+  },
+  {
     id: "processors",
     titles: {
-      en: "5. Supabase and Resend",
-      pl: "5. Supabase i Resend",
-      de: "5. Supabase und Resend",
+      en: "6. Supabase, Resend and Vercel",
+      pl: "6. Supabase, Resend i Vercel",
+      de: "6. Supabase, Resend und Vercel",
     },
     blocks: {
       en: [
         {
           type: "ul",
           items: [
-            "Supabase — hosts the database and Edge Functions used to receive and store contact submissions. Access from the public website is limited to the intended Edge Function path; anonymous clients cannot read submission rows directly.",
-            "Resend — sends operational notification emails about new enquiries to the controller’s alert address, and a transactional confirmation email to the submitter. Message content necessary to handle the enquiry is included in the controller notification; the confirmation summarises the enquiry topic and message for the sender.",
+            "Supabase — processor for the database and Edge Functions used to receive and store contact and speed-check submissions. Access from the public website is limited to the intended Edge Function path; anonymous clients cannot read submission rows directly. The primary database region for this project is configured as West EU (Paris), identifier eu-west-3. Primary database storage and in-region backups for that project are in the EU. Operational logs, telemetry, and technical support access may involve processing outside the EEA under Supabase’s published DPA and subprocessor arrangements; not all Supabase processing is confined to the EU.",
+            "Resend — processor for transactional email (owner alerts when a form is submitted and confirmation emails to submitters). Email content and delivery-related processing are handled under Resend’s published data processing terms. Resend’s documentation indicates that primary processing may occur outside the EU (for example in the United States), with Standard Contractual Clauses described as a transfer safeguard in its published DPA. Resend does not process exclusively in the EU.",
+            "Vercel — hosts the public website and, if you opt in, Vercel Web Analytics. Primary facilities for Vercel services are commonly outside the EEA (for example the United States). Vercel publishes a DPA at vercel.com/legal/dpa for Pro and Enterprise customers; applicability to a particular deployment depends on the customer’s plan and contract with Vercel.",
           ],
         },
         {
           type: "p",
-          text: "Processor locations, subprocessors and Data Processing Agreements must be confirmed in the operator’s vendor records. Do not assume EU-only hosting without verifying the live Supabase project region and Resend processing terms.",
+          text: "Where providers transfer personal data outside the EEA, their published materials describe safeguards such as adequacy decisions or Standard Contractual Clauses. Subprocessors are listed in each provider’s published subprocessor documentation.",
         },
       ],
       pl: [
         {
           type: "ul",
           items: [
-            "Supabase — hostuje bazę danych i funkcje brzegowe służące do odbioru i przechowywania zgłoszeń kontaktowych. Dostęp z publicznej witryny jest ograniczony do przewidzianej ścieżki funkcji brzegowej; anonimowi klienci nie mogą bezpośrednio odczytywać wierszy zgłoszeń.",
-            "Resend — wysyła operacyjne e-maile powiadamiające o nowych zapytaniach na adres alertów administratora oraz transakcyjny e-mail potwierdzający do nadawcy. W powiadomieniu dla administratora znajduje się treść niezbędna do obsługi zapytania; potwierdzenie zawiera podsumowanie tematu i wiadomości dla nadawcy.",
+            "Supabase — podmiot przetwarzający dla bazy danych i funkcji brzegowych służących do odbioru i przechowywania zgłoszeń kontaktowych oraz o sprawdzenie szybkości. Dostęp z publicznej witryny jest ograniczony do przewidzianej ścieżki funkcji brzegowej; anonimowi klienci nie mogą bezpośrednio odczytywać wierszy zgłoszeń. Główny region bazy dla tego projektu jest skonfigurowany jako West EU (Paryż), identyfikator eu-west-3. Główne przechowywanie bazy i kopie zapasowe w regionie dla tego projektu znajdują się w UE. Logi operacyjne, telemetria i dostęp wsparcia technicznego mogą obejmować przetwarzanie poza EOG zgodnie z opublikowaną umową powierzenia i listą podprocesorów Supabase; nie całe przetwarzanie Supabase ogranicza się do UE.",
+            "Resend — podmiot przetwarzający dla e-maili transakcyjnych (alerty dla właściciela przy wysłaniu formularza oraz potwierdzenia dla nadawcy). Treść wiadomości i przetwarzanie związane z doręczeniem odbywa się na podstawie opublikowanych warunków powierzenia Resend. Dokumentacja Resend wskazuje, że główne przetwarzanie może następować poza UE (np. w Stanach Zjednoczonych), a w opublikowanej umowie powierzenia opisane są standardowe klauzule umowne jako zabezpieczenie przekazania. Resend nie przetwarza wyłącznie w UE.",
+            "Vercel — hosting publicznej witryny oraz, po Twojej zgodzie, Vercel Web Analytics. Główne obiekty usług Vercel są często poza EOG (np. Stany Zjednoczone). Vercel publikuje umowę powierzenia pod adresem vercel.com/legal/dpa dla klientów Pro i Enterprise; zastosowanie do konkretnego wdrożenia zależy od planu i umowy klienta z Vercel.",
           ],
         },
         {
           type: "p",
-          text: "Lokalizacje podmiotów przetwarzających, podprocesorów oraz umowy powierzenia przetwarzania danych należy potwierdzić w dokumentacji dostawców operatora. Nie należy zakładać hostingu wyłącznie w UE bez weryfikacji regionu projektu Supabase oraz warunków przetwarzania Resend.",
+          text: "Gdy dostawcy przekazują dane osobowe poza EOG, w opublikowanych materiałach opisują zabezpieczenia, takie jak decyzje stwierdzające odpowiedni stopień ochrony lub standardowe klauzule umowne. Podprocesorów wymieniają w opublikowanej dokumentacji każdego dostawcy.",
         },
       ],
       de: [
         {
           type: "ul",
           items: [
-            "Supabase — hostet die Datenbank und Edge Functions zum Empfang und zur Speicherung von Kontakteingaben. Der Zugriff von der öffentlichen Website ist auf den vorgesehenen Edge-Function-Pfad beschränkt; anonyme Clients können Eingabezeilen nicht direkt lesen.",
-            "Resend — versendet betriebliche Benachrichtigungs-E-Mails über neue Anfragen an die Alert-Adresse des Verantwortlichen sowie eine transaktionale Bestätigungs-E-Mail an die absendende Person. Für die Bearbeitung erforderliche Nachrichteninhalte sind in der Betreiber-Benachrichtigung enthalten; die Bestätigung fasst Thema und Nachricht für den Absender zusammen.",
+            "Supabase — Auftragsverarbeiter für Datenbank und Edge Functions zum Empfang und zur Speicherung von Kontakt- und Geschwindigkeitsprüfungs-Eingaben. Der Zugriff von der öffentlichen Website ist auf den vorgesehenen Edge-Function-Pfad beschränkt; anonyme Clients können Eingabezeilen nicht direkt lesen. Die primäre Datenbankregion dieses Projekts ist als West EU (Paris), Kennung eu-west-3, konfiguriert. Primäre Datenspeicherung und regionale Backups für dieses Projekt liegen in der EU. Betriebslogs, Telemetrie und technischer Supportzugriff können Verarbeitung außerhalb des EWR betreffen gemäß Supabase’ veröffentlichtem AV-Vertrag und Unterauftragsverarbeiter-Informationen; nicht die gesamte Supabase-Verarbeitung ist auf die EU beschränkt.",
+            "Resend — Auftragsverarbeiter für Transaktions-E-Mails (Betreiber-Alerts bei Formularabsendung und Bestätigungen an Absender). E-Mail-Inhalte und zustellungsbezogene Verarbeitung erfolgen unter Resends veröffentlichten Auftragsverarbeitungsbedingungen. Resends Dokumentation weist darauf hin, dass die Hauptverarbeitung außerhalb der EU erfolgen kann (z. B. in den USA), wobei Standardvertragsklauseln in der veröffentlichten AV-Vereinbarung als Transfergarantie beschrieben sind. Resend verarbeitet nicht ausschließlich in der EU.",
+            "Vercel — Hosting der öffentlichen Website und, nach Ihrer Einwilligung, Vercel Web Analytics. Primäre Rechenzentren für Vercel-Dienste liegen häufig außerhalb des EWR (z. B. USA). Vercel veröffentlicht einen AV-Vertrag unter vercel.com/legal/dpa für Pro- und Enterprise-Kunden; die Anwendbarkeit auf ein konkretes Deployment hängt vom Tarif und Vertrag des Kunden mit Vercel ab.",
           ],
         },
         {
           type: "p",
-          text: "Standorte der Auftragsverarbeiter, Unterauftragsverarbeiter und Auftragsverarbeitungsverträge müssen in den Anbieterunterlagen des Betreibers bestätigt werden. Nehmen Sie kein ausschließlich EU-basiertes Hosting an, ohne die Supabase-Projektregion und die Resend-Verarbeitungsbedingungen zu prüfen.",
+          text: "Übermitteln Anbieter personenbezogene Daten außerhalb des EWR, beschreiben ihre veröffentlichten Unterlagen Garantien wie Angemessenheitsbeschlüsse oder Standardvertragsklauseln. Unterauftragsverarbeiter sind in der jeweiligen veröffentlichten Dokumentation der Anbieter aufgeführt.",
         },
       ],
     },
@@ -341,39 +439,72 @@ const privacySections: SectionDef[] = [
   {
     id: "transfers",
     titles: {
-      en: "6. International Data Transfers",
-      pl: "6. Międzynarodowe przekazywanie danych",
-      de: "6. Internationale Datenübermittlungen",
+      en: "7. International Data Transfers",
+      pl: "7. Międzynarodowe przekazywanie danych",
+      de: "7. Internationale Datenübermittlungen",
     },
     blocks: {
       en: [
         {
           type: "p",
-          text: "Some providers used by this site (including Vercel and, depending on configuration, Supabase or Resend infrastructure) may process data in countries outside the European Economic Area. Where a transfer of personal data occurs, GDPR Chapter V requires an appropriate safeguard such as an adequacy decision or Standard Contractual Clauses, together with any necessary transfer assessments.",
+          text: "Personal data for this site is processed using a mix of EU-based storage and international service providers. The following reflects the configured project and published provider documentation:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Primary Supabase database storage for contact and speed-check submissions: EU (Paris / eu-west-3).",
+            "Database backups for this project: in the same primary region.",
+            "Supabase operational logs, telemetry, and support-related access: may occur outside the EEA as described in Supabase’s published materials.",
+            "Email via Resend: content and delivery processing may occur outside the EEA; Resend’s published DPA references safeguards such as Standard Contractual Clauses for such transfers.",
+            "Website hosting and optional Vercel Web Analytics: may involve processing outside the EEA.",
+            "Further subprocessors: as listed in each provider’s published subprocessor information.",
+          ],
         },
         {
           type: "p",
-          text: "This policy does not assert that every transfer is already compliant. The controller must verify executed DPAs, SCCs and transfer documentation for each provider before treating transfers as authorised.",
+          text: "Where personal data is transferred to countries outside the EEA without an adequacy decision, GDPR Chapter V requires appropriate safeguards (for example Standard Contractual Clauses or other mechanisms recognised by law). Providers describe such safeguards in their published terms and DPAs; this notice summarises those public descriptions and does not state that any specific contractual instrument has been executed on behalf of the controller.",
         },
       ],
       pl: [
         {
           type: "p",
-          text: "Część dostawców używanych przez tę witrynę (w tym Vercel oraz — w zależności od konfiguracji — infrastruktura Supabase lub Resend) może przetwarzać dane w państwach poza Europejskim Obszarem Gospodarczym. Gdy dochodzi do przekazania danych osobowych, rozdział V RODO wymaga odpowiedniego zabezpieczenia, takiego jak decyzja stwierdzająca odpowiedni stopień ochrony lub standardowe klauzule umowne, wraz z niezbędną oceną przekazania.",
+          text: "Dane osobowe dla tej witryny są przetwarzane z użyciem zarówno przechowywania w UE, jak i międzynarodowych dostawców usług. Poniżej odzwierciedlono skonfigurowany projekt i opublikowaną dokumentację dostawców:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Główne przechowywanie bazy Supabase dla zgłoszeń kontaktowych i o sprawdzenie szybkości: UE (Paryż / eu-west-3).",
+            "Kopie zapasowe bazy dla tego projektu: w tym samym regionie głównym.",
+            "Logi operacyjne, telemetria i dostęp związany ze wsparciem Supabase: mogą następować poza EOG, jak opisano w materiałach Supabase.",
+            "E-mail przez Resend: treść i przetwarzanie doręczenia mogą następować poza EOG; opublikowana umowa powierzenia Resend odnosi się do zabezpieczeń, takich jak standardowe klauzule umowne.",
+            "Hosting witryny i opcjonalne Vercel Web Analytics: mogą obejmować przetwarzanie poza EOG.",
+            "Dalsi podprocesorzy: zgodnie z listami w opublikowanych materiałach każdego dostawcy.",
+          ],
         },
         {
           type: "p",
-          text: "Niniejsza polityka nie stwierdza, że każde przekazanie jest już zgodne z prawem. Administrator musi zweryfikować zawarte umowy powierzenia, SCC oraz dokumentację przekazań dla każdego dostawcy, zanim uzna przekazania za uprawnione.",
+          text: "Gdy dane osobowe są przekazywane do państw poza EOG bez decyzji stwierdzającej odpowiedni stopień ochrony, rozdział V RODO wymaga odpowiednich zabezpieczeń (np. standardowych klauzul umownych lub innych mechanizmów uznanych prawem). Dostawcy opisują takie zabezpieczenia w opublikowanych warunkach i umowach powierzenia; niniejsza informacja podsumowuje te publiczne opisy i nie stwierdza, że konkretny instrument umowny został zawarty w imieniu administratora.",
         },
       ],
       de: [
         {
           type: "p",
-          text: "Einige von dieser Website genutzte Anbieter (einschließlich Vercel und je nach Konfiguration Supabase- oder Resend-Infrastruktur) können Daten in Staaten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Bei einer Übermittlung personenbezogener Daten verlangt DSGVO Kapitel V geeignete Garantien wie einen Angemessenheitsbeschluss oder Standardvertragsklauseln sowie erforderliche Transferbewertungen.",
+          text: "Personenbezogene Daten für diese Website werden mit einer Mischung aus EU-basierter Speicherung und internationalen Dienstleistern verarbeitet. Folgendes entspricht dem konfigurierten Projekt und der veröffentlichten Anbieterdokumentation:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Primäre Supabase-Datenspeicherung für Kontakt- und Geschwindigkeitsprüfungs-Eingaben: EU (Paris / eu-west-3).",
+            "Datenbank-Backups für dieses Projekt: in derselben Primärregion.",
+            "Supabase-Betriebslogs, Telemetrie und supportbezogener Zugriff: können außerhalb des EWR erfolgen, wie in Supabase-Materialien beschrieben.",
+            "E-Mail über Resend: Inhalte und Zustellungsverarbeitung können außerhalb des EWR erfolgen; Resends veröffentlichte AV-Vereinbarung verweist auf Garantien wie Standardvertragsklauseln.",
+            "Website-Hosting und optionales Vercel Web Analytics: können Verarbeitung außerhalb des EWR betreffen.",
+            "Weitere Unterauftragsverarbeiter: wie in den veröffentlichten Unterauftragsverarbeiter-Listen jedes Anbieters aufgeführt.",
+          ],
         },
         {
           type: "p",
-          text: "Diese Richtlinie behauptet nicht, dass jede Übermittlung bereits rechtskonform ist. Der Verantwortliche muss abgeschlossene AV-Verträge, SCCs und Transferdokumentation für jeden Anbieter prüfen, bevor Übermittlungen als zulässig behandelt werden.",
+          text: "Werden personenbezogene Daten in Staaten ohne Angemessenheitsbeschluss außerhalb des EWR übermittelt, verlangt DSGVO Kapitel V geeignete Garantien (z. B. Standardvertragsklauseln oder andere gesetzlich anerkannte Mechanismen). Anbieter beschreiben solche Garantien in veröffentlichten Bedingungen und AV-Verträgen; diese Erklärung fasst diese öffentlichen Beschreibungen zusammen und behauptet nicht, dass ein bestimmtes Vertragsinstrument im Namen des Verantwortlichen abgeschlossen wurde.",
         },
       ],
     },
@@ -381,15 +512,19 @@ const privacySections: SectionDef[] = [
   {
     id: "analytics",
     titles: {
-      en: "7. Vercel Web Analytics",
-      pl: "7. Vercel Web Analytics",
-      de: "7. Vercel Web Analytics",
+      en: "8. Vercel Web Analytics",
+      pl: "8. Vercel Web Analytics",
+      de: "8. Vercel Web Analytics",
     },
     blocks: {
       en: [
         {
           type: "p",
-          text: `${siteName} uses Vercel Web Analytics for aggregated traffic measurement. According to Vercel’s documentation:`,
+          text: `${siteName} may use Vercel Web Analytics for aggregated traffic measurement only after you give consent (GDPR Article 6(1)(a)). The analytics script is disabled by default and loads only when you choose Accept all or enable analytics under Customise in Cookie Settings. Rejecting analytics or withdrawing your choice in Cookie Settings prevents further loading for your browser.`,
+        },
+        {
+          type: "p",
+          text: "According to Vercel’s documentation:",
         },
         {
           type: "ul",
@@ -406,17 +541,21 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "You can disable loading of Vercel Web Analytics for your browser via the Cookie Settings control in this policy.",
+          text: "You can reject or withdraw consent for Vercel Web Analytics at any time via Cookie Settings in this policy, which stops future loading for your browser.",
         },
         {
           type: "p",
-          text: "Inspect events in the Vercel project dashboard under Analytics → Events. Provider retention and transfer details are governed by Vercel’s then-current terms and DPA — confirm those documents rather than relying on summaries alone.",
+          text: "Events can be reviewed in the Vercel project dashboard under Analytics → Events. Retention and international processing for this product are described in Vercel’s then-current terms and published DPA.",
         },
       ],
       pl: [
         {
           type: "p",
-          text: `${siteName} korzysta z Vercel Web Analytics do zagregowanego pomiaru ruchu. Zgodnie z dokumentacją Vercel:`,
+          text: `${siteName} może korzystać z Vercel Web Analytics do zagregowanego pomiaru ruchu wyłącznie po Twojej zgodzie (art. 6 ust. 1 lit. a RODO). Skrypt analityczny jest domyślnie wyłączony i ładuje się dopiero po wyborze Zaakceptuj wszystkie lub włączeniu analityki w Dostosuj w Ustawieniach plików cookie. Odrzucenie analityki lub wycofanie wyboru w Ustawieniach plików cookie zapobiega dalszemu ładowaniu w Twojej przeglądarce.`,
+        },
+        {
+          type: "p",
+          text: "Zgodnie z dokumentacją Vercel:",
         },
         {
           type: "ul",
@@ -433,17 +572,21 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Możesz wyłączyć ładowanie Vercel Web Analytics w swojej przeglądarce za pomocą kontrolki Ustawienia plików cookie w niniejszej polityce.",
+          text: "Możesz w każdej chwili odrzucić lub wycofać zgodę na Vercel Web Analytics w Ustawieniach plików cookie w niniejszej polityce, co zatrzymuje dalsze ładowanie w Twojej przeglądarce.",
         },
         {
           type: "p",
-          text: "Zdarzenia można sprawdzić w panelu projektu Vercel w Analytics → Events. Okres przechowywania i szczegóły przekazań u dostawcy regulują aktualne warunki Vercel i umowa DPA — potwierdź te dokumenty zamiast polegać wyłącznie na skrótach.",
+          text: "Zdarzenia można przeglądać w panelu projektu Vercel w Analytics → Events. Okres przechowywania i międzynarodowe przetwarzanie dla tego produktu są opisane w aktualnych warunkach Vercel i opublikowanej umowie powierzenia.",
         },
       ],
       de: [
         {
           type: "p",
-          text: `${siteName} nutzt Vercel Web Analytics für aggregierte Traffic-Messung. Laut Vercel-Dokumentation:`,
+          text: `${siteName} kann Vercel Web Analytics für aggregierte Traffic-Messung nur nach Ihrer Einwilligung nutzen (DSGVO Art. 6 Abs. 1 lit. a). Das Analyse-Skript ist standardmäßig deaktiviert und wird erst geladen, wenn Sie Alle akzeptieren oder die Analyse unter Anpassen in den Cookie-Einstellungen aktivieren. Ablehnung der Analyse oder Widerruf in den Cookie-Einstellungen verhindert künftiges Laden in Ihrem Browser.`,
+        },
+        {
+          type: "p",
+          text: "Laut Vercel-Dokumentation:",
         },
         {
           type: "ul",
@@ -460,11 +603,11 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Sie können das Laden von Vercel Web Analytics für Ihren Browser über die Cookie-Einstellungen in dieser Richtlinie deaktivieren.",
+          text: "Sie können die Einwilligung in Vercel Web Analytics jederzeit über die Cookie-Einstellungen in dieser Erklärung ablehnen oder widerrufen; dadurch wird künftiges Laden in Ihrem Browser gestoppt.",
         },
         {
           type: "p",
-          text: "Ereignisse können im Vercel-Projektdashboard unter Analytics → Events eingesehen werden. Aufbewahrung und Übermittlungsdetails des Anbieters richten sich nach den jeweils gültigen Vercel-Bedingungen und dem DPA — prüfen Sie diese Dokumente statt allein auf Zusammenfassungen zu vertrauen.",
+          text: "Ereignisse können im Vercel-Projektdashboard unter Analytics → Events eingesehen werden. Aufbewahrung und internationale Verarbeitung für dieses Produkt sind in den jeweils gültigen Vercel-Bedingungen und dem veröffentlichten AV-Vertrag beschrieben.",
         },
       ],
     },
@@ -472,9 +615,9 @@ const privacySections: SectionDef[] = [
   {
     id: "retention",
     titles: {
-      en: "8. Data Retention",
-      pl: "8. Okres przechowywania danych",
-      de: "8. Speicherdauer",
+      en: "9. Data Retention",
+      pl: "9. Okres przechowywania danych",
+      de: "9. Speicherdauer",
     },
     blocks: {
       en: [
@@ -485,16 +628,15 @@ const privacySections: SectionDef[] = [
         {
           type: "ul",
           items: [
-            "Open enquiries that do not become a client relationship: targeted for deletion approximately 12 months after last recorded activity, unless a longer period is required.",
-            "Active clients / ongoing projects: retained as needed to perform the contract and related administration; not deleted by the routine enquiry purge.",
-            "Legal hold / statutory recordkeeping: retained while a legal hold flag is set or while a mandatory retention duty applies (for example commercial correspondence or accounting rules under German law, which can require longer periods). Routine deletion must not override these holds.",
-            "Spam submissions: may be removed on a shorter operational schedule (for example 90 days) after review needs end.",
-            "Browser preferences: until you clear site data or change settings.",
+            "Ordinary contact and speed-check enquiries stored in contact_submissions: targeted for deletion approximately 12 months after last_activity_at, unless a longer period is required for another lawful purpose.",
+            "Rows marked converted_to_client or legal_hold: excluded from the routine enquiry purge; retained while the flag applies or while contract / statutory duties require.",
+            "Spam submissions: targeted for deletion on a shorter schedule (90 days) after review needs end.",
+            "Browser preferences (language and privacy / analytics choices): until you clear site data or change settings.",
           ],
         },
         {
           type: "p",
-          text: "Automatic purge logic only removes rows that are not marked as converted clients and not under legal hold, and whose last activity is older than the configured enquiry window. Operators must mark client or legally retained records appropriately. Exact statutory periods should be confirmed with counsel for the controller’s situation.",
+          text: "Deletion rules are implemented in database logic and an Edge Function purge job. The job removes rows that are not marked converted_to_client, not under legal_hold, and whose last activity exceeds the configured windows. Operators must set client or legal-hold flags where appropriate. These rules apply when the purge job is run; a live daily production schedule is not described here as active unless separately configured.",
         },
       ],
       pl: [
@@ -505,16 +647,15 @@ const privacySections: SectionDef[] = [
         {
           type: "ul",
           items: [
-            "Otwarte zapytania, które nie przerodzą się w relację z klientem: planowane usunięcie około 12 miesięcy po ostatniej zarejestrowanej aktywności, o ile dłuższy okres nie jest wymagany.",
-            "Aktywni klienci / trwające projekty: przechowywane tak długo, jak to konieczne do wykonania umowy i powiązanej administracji; nie są usuwane przez rutynowe czyszczenie zapytań.",
-            "Legal hold / obowiązkowa dokumentacja: przechowywane, dopóki ustawiona jest flaga legal hold lub obowiązuje ustawowy obowiązek przechowywania (np. korespondencja handlowa lub przepisy rachunkowe według prawa niemieckiego, które mogą wymagać dłuższych okresów). Rutynowe usuwanie nie może nadpisywać tych blokad.",
-            "Zgłoszenia spam: mogą być usuwane według krótszego harmonogramu operacyjnego (np. 90 dni) po zakończeniu potrzeb przeglądu.",
-            "Preferencje przeglądarki: do czasu wyczyszczenia danych witryny lub zmiany ustawień.",
+            "Zwykłe zapytania kontaktowe i o sprawdzenie szybkości w contact_submissions: planowane usunięcie około 12 miesięcy po last_activity_at, o ile dłuższy okres nie jest wymagany z innego uzasadnionego powodu.",
+            "Wiersze oznaczone converted_to_client lub legal_hold: wyłączone z rutynowego czyszczenia zapytań; przechowywane, dopóki flaga obowiązuje lub dopóki wymagają tego umowa / obowiązki ustawowe.",
+            "Zgłoszenia spam: planowane usunięcie według krótszego harmonogramu (90 dni) po zakończeniu potrzeb przeglądu.",
+            "Preferencje przeglądarki (język oraz wybory prywatności / analityki): do czasu wyczyszczenia danych witryny lub zmiany ustawień.",
           ],
         },
         {
           type: "p",
-          text: "Automatyczna logika usuwania usuwa wyłącznie wiersze nieoznaczone jako przekonwertowani klienci i nieobjęte legal hold, których ostatnia aktywność jest starsza niż skonfigurowane okno zapytań. Operatorzy muszą odpowiednio oznaczać rekordy klientów lub prawnie przechowywane. Dokładne okresy ustawowe należy potwierdzić z doradcą prawnym w sytuacji administratora.",
+          text: "Zasady usuwania są zaimplementowane w logice bazy danych i zadaniu funkcji brzegowej purge. Zadanie usuwa wiersze nieoznaczone jako converted_to_client, nieobjęte legal_hold, których ostatnia aktywność przekracza skonfigurowane okna. Operatorzy muszą ustawiać flagi klienta lub legal hold, gdy to właściwe. Zasady stosują się, gdy zadanie purge jest uruchamiane; aktywny codzienny harmonogram produkcyjny nie jest tutaj opisywany jako działający, o ile nie został osobno skonfigurowany.",
         },
       ],
       de: [
@@ -525,16 +666,15 @@ const privacySections: SectionDef[] = [
         {
           type: "ul",
           items: [
-            "Offene Anfragen ohne Kundenbeziehung: Löschung etwa 12 Monate nach der zuletzt erfassten Aktivität vorgesehen, sofern kein längerer Zeitraum erforderlich ist.",
-            "Aktive Kunden / laufende Projekte: Aufbewahrung soweit für Vertragserfüllung und zugehörige Administration nötig; nicht durch routinemäßige Anfrage-Bereinigung gelöscht.",
-            "Legal Hold / gesetzliche Aufbewahrung: Aufbewahrung, solange ein Legal-Hold-Flag gesetzt ist oder eine gesetzliche Aufbewahrungspflicht gilt (z. B. Handelskorrespondenz oder buchhalterische Vorschriften nach deutschem Recht, die längere Fristen verlangen können). Routinelöschung darf diese Sperren nicht überschreiben.",
-            "Spam-Eingaben: können nach kürzerem operativen Zeitplan entfernt werden (z. B. 90 Tage), sobald Prüfbedarf endet.",
-            "Browser-Präferenzen: bis Sie Website-Daten löschen oder Einstellungen ändern.",
+            "Übliche Kontakt- und Geschwindigkeitsprüfungsanfragen in contact_submissions: Löschung etwa 12 Monate nach last_activity_at vorgesehen, sofern kein längerer Zeitraum aus einem anderen rechtmäßigen Zweck erforderlich ist.",
+            "Als converted_to_client oder legal_hold markierte Zeilen: von der routinemäßigen Anfrage-Bereinigung ausgenommen; Aufbewahrung, solange die Kennzeichnung gilt oder Vertrag / gesetzliche Pflichten es erfordern.",
+            "Spam-Eingaben: Löschung nach kürzerem Zeitplan (90 Tage) vorgesehen, sobald Prüfbedarf endet.",
+            "Browser-Präferenzen (Sprache sowie Datenschutz- / Analyse-Wahlen): bis Sie Website-Daten löschen oder Einstellungen ändern.",
           ],
         },
         {
           type: "p",
-          text: "Automatische Bereinigungslogik entfernt nur Datensätze, die nicht als konvertierte Kunden markiert sind und nicht unter Legal Hold stehen, und deren letzte Aktivität älter als das konfigurierte Anfragefenster ist. Betreiber müssen Kunden- oder rechtlich aufzubewahrende Einträge entsprechend kennzeichnen. Genaue gesetzliche Fristen sollten mit Beratern für die Situation des Verantwortlichen abgestimmt werden.",
+          text: "Löschregeln sind in Datenbanklogik und einem Edge-Function-Bereinigungsjob implementiert. Der Job entfernt Zeilen, die nicht als converted_to_client markiert sind, nicht unter legal_hold stehen und deren letzte Aktivität die konfigurierten Fenster überschreitet. Betreiber müssen Kunden- oder Legal-Hold-Kennzeichnungen setzen, wo angebracht. Die Regeln gelten, wenn der Bereinigungsjob ausgeführt wird; ein aktiver täglicher Produktionszeitplan wird hier nicht als laufend beschrieben, sofern nicht separat konfiguriert.",
         },
       ],
     },
@@ -542,9 +682,9 @@ const privacySections: SectionDef[] = [
   {
     id: "rights",
     titles: {
-      en: "9. Your GDPR Rights",
-      pl: "9. Twoje prawa na mocy RODO",
-      de: "9. Ihre Rechte nach der DSGVO",
+      en: "10. Your GDPR Rights",
+      pl: "10. Twoje prawa na mocy RODO",
+      de: "10. Ihre Rechte nach der DSGVO",
     },
     blocks: {
       en: [
@@ -566,7 +706,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `To exercise these rights, email ${contactEmail}. You also have the right to lodge a complaint with a supervisory authority (Art. 77). Because the site is operated from Germany, you may contact the authority of the German Land where the controller is established, or your local authority if you live elsewhere in the EU/EEA (including Poland). For Germany, see the Federal Commissioner for Data Protection and Freedom of Information (BfDI) and the competent state data protection authority (Landesbeauftragte). A directory is published at https://www.bfdi.bund.de/.`,
+          text: `To exercise these rights, email ${contactEmail}. Under Article 77 GDPR you have the right to lodge a complaint with a competent supervisory authority, typically in the EU/EEA member state of your habitual residence, place of work, or place of the alleged infringement. Because the controller is established in Garmisch-Partenkirchen, Bavaria, Germany, the competent German supervisory authority for this establishment is the Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), https://www.lda.bayern.de/. Individuals in Poland may also lodge a complaint with the Urząd Ochrony Danych Osobowych (UODO), https://uodo.gov.pl/, where Polish law affords them that right; UODO does not replace BayLDA as the competent authority for the controller’s German establishment. A federal directory of German authorities is published at https://www.bfdi.bund.de/.`,
         },
       ],
       pl: [
@@ -588,7 +728,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Aby skorzystać z tych praw, napisz na adres ${contactEmail}. Masz również prawo wnieść skargę do organu nadzorczego (art. 77). Ponieważ witryna jest obsługiwana z Niemiec, możesz zwrócić się do organu landu, w którym ma siedzibę administrator, lub do lokalnego organu, jeśli mieszkasz gdzie indziej w UE/EOG (w tym w Polsce). W Niemczech patrz Federalny Pełnomocnik ds. Ochrony Danych i Wolności Informacji (BfDI) oraz właściwy landowy organ ochrony danych (Landesbeauftragte). Katalog jest dostępny pod adresem https://www.bfdi.bund.de/.`,
+          text: `Aby skorzystać z tych praw, napisz na adres ${contactEmail}. Na podstawie art. 77 RODO masz prawo wnieść skargę do właściwego organu nadzorczego, zwykle w państwie członkowskim UE/EOG Twojego miejsca zamieszkania, pracy lub miejsca domniemanego naruszenia. Ponieważ administrator ma siedzibę w Garmisch-Partenkirchen w Bawarii (Niemcy), właściwym niemieckim organem nadzorczym dla tej siedziby jest Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), https://www.lda.bayern.de/. Osoby w Polsce mogą również złożyć skargę do Urzędu Ochrony Danych Osobowych (UODO), https://uodo.gov.pl/, jeśli prawo polskie przyznaje im takie prawo; UODO nie zastępuje BayLDA jako organu właściwego dla niemieckiej siedzidy administratora. Federalny katalog niemieckich organów jest dostępny pod adresem https://www.bfdi.bund.de/.`,
         },
       ],
       de: [
@@ -610,7 +750,7 @@ const privacySections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Zur Ausübung dieser Rechte schreiben Sie an ${contactEmail}. Sie haben außerdem das Recht, bei einer Aufsichtsbehörde Beschwerde einzulegen (Art. 77). Da die Website aus Deutschland betrieben wird, können Sie die Behörde des Bundeslandes kontaktieren, in dem der Verantwortliche ansässig ist, oder Ihre örtliche Behörde, wenn Sie anderswo in der EU/EWR leben (einschließlich Polen). Für Deutschland siehe den Bundesbeauftragten für den Datenschutz und die Informationsfreiheit (BfDI) und die zuständige Landesdatenschutzbehörde. Ein Verzeichnis finden Sie unter https://www.bfdi.bund.de/.`,
+          text: `Zur Ausübung dieser Rechte schreiben Sie an ${contactEmail}. Nach Art. 77 DSGVO haben Sie das Recht, bei einer zuständigen Aufsichtsbehörde Beschwerde einzulegen, in der Regel in dem EU-/EWR-Mitgliedstaat Ihres gewöhnlichen Aufenthalts, Arbeitsplatzes oder des Ortes des mutmaßlichen Verstoßes. Da der Verantwortliche in Garmisch-Partenkirchen, Bayern, niedergelassen ist, ist die zuständige deutsche Aufsichtsbehörde für diese Niederlassung das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), https://www.lda.bayern.de/. Personen in Polen können unter polnischem Recht auch beim Urząd Ochrony Danych Osobowych (UODO), https://uodo.gov.pl/, Beschwerde einlegen; das UODO ersetzt nicht das BayLDA als zuständige Behörde für die deutsche Niederlassung des Verantwortlichen. Ein bundesweites Verzeichnis deutscher Behörden finden Sie unter https://www.bfdi.bund.de/.`,
         },
       ],
     },
@@ -618,51 +758,63 @@ const privacySections: SectionDef[] = [
   {
     id: "cookies",
     titles: {
-      en: "10. Cookies and Similar Technologies",
-      pl: "10. Pliki cookie i podobne technologie",
-      de: "10. Cookies und ähnliche Technologien",
+      en: "11. Cookies and Similar Technologies",
+      pl: "11. Pliki cookie i podobne technologie",
+      de: "11. Cookies und ähnliche Technologien",
     },
     blocks: {
       en: [
+        {
+          type: "p",
+          text: "Storage of and access to information on end-user devices is assessed under the GDPR and, where German telecommunications/telemedia privacy rules apply, the TDDDG (Telecommunications-Telemedia Data Protection Act), alongside the BDSG where relevant. Essential storage required to provide a service expressly requested by you is treated accordingly. Vercel Web Analytics loads only after explicit opt-in via Cookie Settings and is disabled by default.",
+        },
         {
           type: "ul",
           items: [
             "Essential: language preference and privacy-preference storage required to operate the site as you configured it. These are necessary and are not offered as optional.",
             "Optional cookie-based analytics: not used. There is no Google Analytics or Google Tag Manager installation.",
-            "Vercel Web Analytics: cookieless measurement as described in section 7; controllable via Cookie Settings as a privacy preference.",
+            "Vercel Web Analytics: optional, consent-based measurement as described in section 8; not loaded until you opt in; you can reject or withdraw via Cookie Settings.",
           ],
         },
         {
           type: "p",
-          text: 'A conventional "analytics cookies" toggle is therefore not modelling third-party cookie consent for GA-style trackers. The Customise panel explains categories that actually exist on this site.',
+          text: 'The Customise panel explains categories that actually exist on this site. Privacy and analytics behaviour is as described in sections 8 and 11.',
         },
       ],
       pl: [
+        {
+          type: "p",
+          text: "Przechowywanie informacji i dostęp do nich na urządzeniach użytkowników końcowych oceniane są na podstawie RODO oraz — o ile mają zastosowanie niemieckie przepisy o ochronie prywatności w telekomunikacji/telemediach — TDDDG (ustawa o ochronie danych w telekomunikacji i telemediach), a także BDSG, gdy jest to istotne. Niezbędne przechowywanie wymagane do świadczenia usługi wyraźnie żądanej przez Ciebie jest odpowiednio traktowane. Vercel Web Analytics ładuje się dopiero po wyraźnej zgodzie w Ustawieniach plików cookie i jest domyślnie wyłączone.",
+        },
         {
           type: "ul",
           items: [
             "Niezbędne: preferencja języka oraz przechowywanie ustawień prywatności wymagane do działania witryny zgodnie z Twoją konfiguracją. Są konieczne i nie są opcjonalne.",
             "Opcjonalna analityka oparta na plikach cookie: nie jest używana. Nie ma instalacji Google Analytics ani Google Tag Manager.",
-            "Vercel Web Analytics: pomiar bez plików cookie, jak opisano w sekcji 7; można go kontrolować w Ustawieniach plików cookie jako preferencję prywatności.",
+            "Vercel Web Analytics: opcjonalny pomiar wymagający zgody, jak opisano w sekcji 8; nie ładuje się do momentu opt-in; możesz odrzucić lub wycofać w Ustawieniach plików cookie.",
           ],
         },
         {
           type: "p",
-          text: "Przełącznik „pliki cookie analityczne” nie odwzorowuje więc zgody na pliki cookie stron trzecich dla trackerów w stylu GA. Panel Dostosuj wyjaśnia kategorie faktycznie występujące w tej witrynie.",
+          text: "Panel Dostosuj wyjaśnia kategorie faktycznie występujące w tej witrynie. Zachowanie dotyczące prywatności i analityki opisano w sekcjach 8 i 11.",
         },
       ],
       de: [
+        {
+          type: "p",
+          text: "Speicherung von und Zugriff auf Informationen auf Endgeräten werden anhand der DSGVO und — soweit deutsche telekommunikations-/telemedienrechtliche Datenschutzvorschriften gelten — des TDDDG (Telekommunikation-Telemedien-Datenschutz-Gesetz) sowie des BDSG, soweit einschlägig, bewertet. Erforderliche Speicherung zur Bereitstellung eines von Ihnen ausdrücklich gewünschten Dienstes wird entsprechend behandelt. Vercel Web Analytics wird erst nach ausdrücklicher Einwilligung über die Cookie-Einstellungen geladen und ist standardmäßig deaktiviert.",
+        },
         {
           type: "ul",
           items: [
             "Erforderlich: Sprachpräferenz und Speicherung von Datenschutzeinstellungen, die für den Betrieb der Website nach Ihrer Konfiguration nötig sind. Diese sind notwendig und nicht optional.",
             "Optionale cookiebasierte Analyse: wird nicht verwendet. Es gibt keine Installation von Google Analytics oder Google Tag Manager.",
-            "Vercel Web Analytics: cookielose Messung wie in Abschnitt 7 beschrieben; steuerbar über Cookie-Einstellungen als Datenschutzpräferenz.",
+            "Vercel Web Analytics: optionale, einwilligungsbasierte Messung wie in Abschnitt 8 beschrieben; kein Laden bis zur Einwilligung; Ablehnung oder Widerruf über Cookie-Einstellungen.",
           ],
         },
         {
           type: "p",
-          text: "Ein herkömmlicher Schalter „Analyse-Cookies“ modelliert daher keine Drittanbieter-Cookie-Einwilligung für GA-ähnliche Tracker. Das Anpassen-Panel erläutert die Kategorien, die auf dieser Website tatsächlich vorkommen.",
+          text: "Das Anpassen-Panel erläutert die Kategorien, die auf dieser Website tatsächlich vorkommen. Datenschutz- und Analyseverhalten ist wie in den Abschnitten 8 und 11 beschrieben.",
         },
       ],
     },
@@ -670,9 +822,9 @@ const privacySections: SectionDef[] = [
   {
     id: "security",
     titles: {
-      en: "11. Data Security",
-      pl: "11. Bezpieczeństwo danych",
-      de: "11. Datensicherheit",
+      en: "12. Data Security",
+      pl: "12. Bezpieczeństwo danych",
+      de: "12. Datensicherheit",
     },
     blocks: {
       en: [
@@ -698,9 +850,9 @@ const privacySections: SectionDef[] = [
   {
     id: "third-parties",
     titles: {
-      en: "12. Third-Party Websites",
-      pl: "12. Witryny stron trzecich",
-      de: "12. Websites Dritter",
+      en: "13. Third-Party Websites",
+      pl: "13. Witryny stron trzecich",
+      de: "13. Websites Dritter",
     },
     blocks: {
       en: [
@@ -726,27 +878,27 @@ const privacySections: SectionDef[] = [
   {
     id: "international",
     titles: {
-      en: "13. International Visitors",
-      pl: "13. Odwiedzający z zagranicy",
-      de: "13. Internationale Besucher",
+      en: "14. International Visitors",
+      pl: "14. Odwiedzający z zagranicy",
+      de: "14. Internationale Besucher",
     },
     blocks: {
       en: [
         {
           type: "p",
-          text: "The site serves visitors and clients in Germany, Poland and other countries. GDPR rights apply to individuals in the EU/EEA regardless of nationality when the controller offers services to them. Non-EU visitors should be aware that processing described here still occurs on EU-operated systems and potentially via international providers as noted above.",
+          text: "The site serves visitors and clients in Germany, Poland and other countries. The controller is established in Germany; German law is the primary domestic framework, and EU legislation (especially the GDPR) applies. GDPR rights apply to individuals in the EU/EEA regardless of nationality when the controller offers services to them. This does not mean that every Polish or other national consumer-protection rule is replaced by German law alone. Processing uses the primary Supabase database in the EU (Paris) as described in sections 6 and 7, and also international providers such as Resend and Vercel; Supabase operational logs, telemetry, or support access may occur outside the EEA. Visitors outside the EU should read those sections when assessing where their data may be processed.",
         },
       ],
       pl: [
         {
           type: "p",
-          text: "Witryna obsługuje odwiedzających i klientów w Niemczech, Polsce i innych państwach. Prawa RODO przysługują osobom w UE/EOG niezależnie od obywatelstwa, gdy administrator świadczy im usługi. Odwiedzający spoza UE powinni wiedzieć, że opisane tutaj przetwarzanie nadal odbywa się na systemach prowadzonych w UE i potencjalnie za pośrednictwem międzynarodowych dostawców, jak wskazano powyżej.",
+          text: "Witryna obsługuje odwiedzających i klientów w Niemczech, Polsce i innych państwach. Administrator ma siedzibę w Niemczech; pierwotnym krajowym porządkiem prawnym jest prawo niemieckie, a prawo UE (w szczególności RODO) ma zastosowanie. Prawa RODO przysługują osobom w UE/EOG niezależnie od obywatelstwa, gdy administrator świadczy im usługi. Nie oznacza to, że każdy polski lub inny krajowy przepis konsumencki zostaje zastąpiony wyłącznie prawem niemieckim. Przetwarzanie korzysta z głównej bazy Supabase w UE (Paryż), jak opisano w sekcjach 6 i 7, oraz z międzynarodowych dostawców takich jak Resend i Vercel; logi operacyjne, telemetria lub dostęp wsparcia Supabase mogą następować poza EOG. Odwiedzający spoza UE powinni zapoznać się z tymi sekcjami, oceniając, gdzie ich dane mogą być przetwarzane.",
         },
       ],
       de: [
         {
           type: "p",
-          text: "Die Website richtet sich an Besucher und Kunden in Deutschland, Polen und anderen Ländern. DSGVO-Rechte gelten für Personen in der EU/EWR unabhängig von der Staatsangehörigkeit, wenn der Verantwortliche ihnen Dienste anbietet. Besucher außerhalb der EU sollten wissen, dass die hier beschriebene Verarbeitung weiterhin auf in der EU betriebenen Systemen und ggf. über internationale Anbieter wie oben genannt erfolgt.",
+          text: "Die Website richtet sich an Besucher und Kunden in Deutschland, Polen und anderen Ländern. Der Verantwortliche ist in Deutschland niedergelassen; primärer innerstaatlicher Rahmen ist deutsches Recht, und Unionsrecht (insbesondere die DSGVO) gilt. DSGVO-Rechte gelten für Personen in der EU/EWR unabhängig von der Staatsangehörigkeit, wenn der Verantwortliche ihnen Dienste anbietet. Das bedeutet nicht, dass jede polnische oder sonstige nationale Verbraucherschutzregel allein durch deutsches Recht ersetzt wird. Die Verarbeitung nutzt die primäre Supabase-Datenbank in der EU (Paris) wie in den Abschnitten 6 und 7 beschrieben sowie internationale Anbieter wie Resend und Vercel; Supabase-Betriebslogs, Telemetrie oder Supportzugriff können außerhalb des EWR erfolgen. Besucher außerhalb der EU sollten diese Abschnitte lesen, wenn sie einschätzen, wo ihre Daten verarbeitet werden können.",
         },
       ],
     },
@@ -754,9 +906,9 @@ const privacySections: SectionDef[] = [
   {
     id: "changes",
     titles: {
-      en: "14. Changes to This Privacy Policy",
-      pl: "14. Zmiany niniejszej polityki prywatności",
-      de: "14. Änderungen dieser Datenschutzerklärung",
+      en: "15. Changes to This Privacy Policy",
+      pl: "15. Zmiany niniejszej polityki prywatności",
+      de: "15. Änderungen dieser Datenschutzerklärung",
     },
     blocks: {
       en: [
@@ -782,9 +934,9 @@ const privacySections: SectionDef[] = [
   {
     id: "contact",
     titles: {
-      en: "15. Contact Information",
-      pl: "15. Informacje kontaktowe",
-      de: "15. Kontaktinformationen",
+      en: "16. Contact Information",
+      pl: "16. Informacje kontaktowe",
+      de: "16. Kontaktinformationen",
     },
     blocks: {
       en: [
@@ -829,7 +981,7 @@ const privacyShell: Record<
     eyebrow: "Legal",
     title: "Privacy Policy",
     lede:
-      "This Privacy Policy explains how personal data is processed when you use pwlo.dev, including contact enquiries, essential site preferences, and privacy-friendly traffic measurement. It is written to meet transparency duties under the GDPR (in particular Articles 5, 6, 12 and 13).",
+      "This Privacy Policy explains how personal data is processed when you use pwlo.dev, including contact enquiries, essential site preferences, and privacy-friendly traffic measurement. It is written for transparency under the GDPR (in particular Articles 5, 6, 12 and 13), with German BDSG and — where device storage/access rules apply — TDDDG also considered. The controller is established in Germany.",
     tocTitle: "On this page",
     backLabel: "← Back to pwlo.dev",
     cookieSettingsInline: "Cookie Settings",
@@ -839,7 +991,7 @@ const privacyShell: Record<
     eyebrow: "Informacje prawne",
     title: "Polityka prywatności",
     lede:
-      "Niniejsza polityka prywatności wyjaśnia, jak przetwarzane są dane osobowe podczas korzystania z pwlo.dev, w tym zapytań kontaktowych, niezbędnych preferencji witryny oraz pomiaru ruchu przyjaznego prywatności. Została sporządzona w celu spełnienia obowiązków informacyjnych na mocy RODO (w szczególności art. 5, 6, 12 i 13).",
+      "Niniejsza polityka prywatności wyjaśnia, jak przetwarzane są dane osobowe podczas korzystania z pwlo.dev, w tym zapytań kontaktowych, niezbędnych preferencji witryny oraz pomiaru ruchu przyjaznego prywatności. Została sporządzona z myślą o przejrzystości na mocy RODO (w szczególności art. 5, 6, 12 i 13), z uwzględnieniem niemieckiego BDSG oraz — gdy mają zastosowanie reguły przechowywania/dostępu na urządzeniach — TDDDG. Administrator ma siedzibę w Niemczech.",
     tocTitle: "Na tej stronie",
     backLabel: "← Powrót do pwlo.dev",
     cookieSettingsInline: "Ustawienia plików cookie",
@@ -849,7 +1001,7 @@ const privacyShell: Record<
     eyebrow: "Rechtliches",
     title: "Datenschutzerklärung",
     lede:
-      "Diese Datenschutzerklärung erläutert, wie personenbezogene Daten verarbeitet werden, wenn Sie pwlo.dev nutzen — einschließlich Kontaktanfragen, erforderlicher Website-Präferenzen und datenschutzfreundlicher Traffic-Messung. Sie dient der Erfüllung von Transparenzpflichten nach der DSGVO (insbesondere Art. 5, 6, 12 und 13).",
+      "Diese Datenschutzerklärung erläutert, wie personenbezogene Daten verarbeitet werden, wenn Sie pwlo.dev nutzen — einschließlich Kontaktanfragen, erforderlicher Website-Präferenzen und datenschutzfreundlicher Traffic-Messung. Sie dient der Transparenz nach der DSGVO (insbesondere Art. 5, 6, 12 und 13); ergänzend werden das BDSG und — soweit Speicherung/Zugriff auf Endgeräten betroffen ist — das TDDDG berücksichtigt. Der Verantwortliche ist in Deutschland niedergelassen.",
     tocTitle: "Auf dieser Seite",
     backLabel: "← Zurück zu pwlo.dev",
     cookieSettingsInline: "Cookie-Einstellungen",

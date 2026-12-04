@@ -338,6 +338,13 @@ export function SpeedTestForm({ locale, copy }: CopyProps) {
         </p>
       ) : null}
 
+      <ContactPrivacyNotice
+        locale={locale}
+        beforeLink={copy.contact.privacyNoticeBeforeLink}
+        linkLabel={copy.contact.privacyNoticeLinkLabel}
+        afterLink={copy.contact.privacyNoticeAfterLink}
+      />
+
       <button
         type="submit"
         className="primary-button"

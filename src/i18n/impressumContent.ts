@@ -28,8 +28,14 @@ const {
   legalName,
   postalAddress,
   vatId,
-  commercialRegister,
   responsibleForContent,
+  countryOfEstablishment,
+  businessStructure,
+  businessStructureEn,
+  businessStructurePl,
+  businessClassification,
+  businessClassificationEn,
+  businessClassificationPl,
 } = legalController;
 
 type SectionDef = {
@@ -50,43 +56,67 @@ const impressumSections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: `Information pursuant to § 5 German Telemedia Act (TMG) and § 18 German State Media Treaty (MStV) for ${websiteUrl} (${siteName}).`,
+          text: `Information pursuant to § 5 of the German Digital Services Act (Digitale-Dienste-Gesetz — DDG) and, where editorial content is concerned, § 18 of the German Interstate Media Treaty (MStV) for ${websiteUrl}.`,
         },
         {
           type: "ul",
           items: [
-            `Legal name: ${legalName}`,
+            `Owner / legal name: ${legalName}`,
+            `Business / brand name: ${siteName}`,
+            `Legal form: ${businessStructureEn}`,
+            `Classification: ${businessClassificationEn}`,
+            `Country of establishment: ${countryOfEstablishment}`,
             `Address: ${postalAddress}`,
             `Website: ${websiteUrl}`,
           ],
+        },
+        {
+          type: "p",
+          text: `${siteName} is operated by ${legalName} as a German sole proprietorship. It is not a GmbH, UG, or other registered company form.`,
         },
       ],
       pl: [
         {
           type: "p",
-          text: `Informacja zgodnie z § 5 niemieckiej ustawy o telemediach (TMG) oraz § 18 niemieckiej umowy państwowej o mediach (MStV) dla ${websiteUrl} (${siteName}).`,
+          text: `Informacja zgodnie z § 5 niemieckiej ustawy o usługach cyfrowych (Digitale-Dienste-Gesetz — DDG) oraz — w zakresie treści redakcyjnych — § 18 niemieckiej umowy państwowej o mediach (MStV) dla ${websiteUrl}.`,
         },
         {
           type: "ul",
           items: [
-            `Nazwa prawna: ${legalName}`,
+            `Właściciel / nazwa prawna: ${legalName}`,
+            `Nazwa działalności / marki: ${siteName}`,
+            `Forma prawna: ${businessStructurePl}`,
+            `Klasyfikacja: ${businessClassificationPl}`,
+            `Kraj siedziby: Niemcy`,
             `Adres: ${postalAddress}`,
             `Witryna: ${websiteUrl}`,
           ],
+        },
+        {
+          type: "p",
+          text: `${siteName} jest prowadzone przez ${legalName} jako niemiecka jednoosobowa działalność gospodarcza. Nie jest to GmbH, UG ani inna forma spółki wpisanej do rejestru.`,
         },
       ],
       de: [
         {
           type: "p",
-          text: `Angaben gemäß § 5 TMG und § 18 MStV für ${websiteUrl} (${siteName}).`,
+          text: `Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) sowie — soweit journalistisch-redaktionelle Inhalte betroffen sind — § 18 MStV für ${websiteUrl}.`,
         },
         {
           type: "ul",
           items: [
-            `Rechtlicher Name: ${legalName}`,
+            `Inhaber / rechtlicher Name: ${legalName}`,
+            `Geschäfts- / Markenname: ${siteName}`,
+            `Rechtsform: ${businessStructure}`,
+            `Einstufung: ${businessClassification}`,
+            `Niederlassungsland: Deutschland`,
             `Anschrift: ${postalAddress}`,
             `Website: ${websiteUrl}`,
           ],
+        },
+        {
+          type: "p",
+          text: `${siteName} wird von ${legalName} als deutsches Einzelunternehmen betrieben. Es handelt sich nicht um eine GmbH, UG oder eine sonstige im Handelsregister eingetragene Gesellschaft.`,
         },
       ],
     },
@@ -106,7 +136,7 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Please use email for initial contact. A verified postal address for formal correspondence is listed under Service provider once confirmed.",
+          text: `Please use email for initial contact. Postal address for formal correspondence: ${postalAddress}.`,
         },
       ],
       pl: [
@@ -116,7 +146,7 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Prosimy o pierwszy kontakt e-mailem. Zweryfikowany adres pocztowy do korespondencji formalnej jest podany w sekcji Dostawca usługi po potwierdzeniu.",
+          text: `Prosimy o pierwszy kontakt e-mailem. Adres pocztowy do korespondencji formalnej: ${postalAddress}.`,
         },
       ],
       de: [
@@ -126,7 +156,7 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: "Bitte kontaktieren Sie uns zunächst per E-Mail. Eine verifizierte Postanschrift für formelle Korrespondenz ist unter Diensteanbieter aufgeführt, sobald bestätigt.",
+          text: `Bitte kontaktieren Sie uns zunächst per E-Mail. Postanschrift für formelle Korrespondenz: ${postalAddress}.`,
         },
       ],
     },
@@ -142,75 +172,56 @@ const impressumSections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: commercialRegister,
-        },
-        {
-          type: "p",
-          text: "If the controller is not entered in a commercial register, this placeholder should state that fact once verified. Do not publish fictitious register numbers.",
+          text: `As a ${businessStructureEn}, the provider is not entered in the commercial register (Handelsregister). No Handelsregister number is published.`,
         },
       ],
       pl: [
         {
           type: "p",
-          text: commercialRegister,
-        },
-        {
-          type: "p",
-          text: "Jeśli administrator nie jest wpisany do rejestru handlowego, po weryfikacji należy to tutaj wskazać. Nie publikuj fikcyjnych numerów rejestrowych.",
+          text: `Jako ${businessStructurePl} dostawca nie jest wpisany do niemieckiego rejestru handlowego (Handelsregister). Numer rejestrowy nie jest publikowany.`,
         },
       ],
       de: [
         {
           type: "p",
-          text: commercialRegister,
-        },
-        {
-          type: "p",
-          text: "Ist der Verantwortliche nicht im Handelsregister eingetragen, soll dies nach Verifizierung hier angegeben werden. Keine fiktiven Registernummern veröffentlichen.",
+          text: `Als ${businessStructure} ist der Anbieter nicht im Handelsregister eingetragen. Es wird keine Handelsregisternummer veröffentlicht.`,
         },
       ],
     },
   },
-  {
-    id: "vat",
-    titles: {
-      en: "VAT identification",
-      pl: "Identyfikacja VAT",
-      de: "Umsatzsteuer-ID",
-    },
-    blocks: {
-      en: [
+  ...(vatId
+    ? [
         {
-          type: "p",
-          text: `VAT identification number pursuant to § 27a German VAT Act (UStG), where applicable: ${vatId}`,
-        },
-        {
-          type: "p",
-          text: "If no VAT ID has been assigned, replace the placeholder with a verified statement (for example that no VAT ID is shown because none applies).",
-        },
-      ],
-      pl: [
-        {
-          type: "p",
-          text: `Numer identyfikacji VAT zgodnie z § 27a niemieckiej ustawy o VAT (UStG), jeśli ma zastosowanie: ${vatId}`,
-        },
-        {
-          type: "p",
-          text: "Jeśli nie nadano numeru VAT, zastąp symbol zastępczy zweryfikowanym oświadczeniem (np. że numer VAT nie jest podawany, ponieważ nie ma zastosowania).",
-        },
-      ],
-      de: [
-        {
-          type: "p",
-          text: `Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG, soweit vorhanden: ${vatId}`,
-        },
-        {
-          type: "p",
-          text: "Wurde keine USt-IdNr. erteilt, ersetzen Sie den Platzhalter durch eine verifizierte Angabe (z. B. dass keine USt-IdNr. ausgewiesen wird, weil keine anfällt).",
-        },
-      ],
-    },
-  },
+          id: "vat",
+          titles: {
+            en: "VAT identification",
+            pl: "Identyfikacja VAT",
+            de: "Umsatzsteuer-ID",
+          },
+          blocks: {
+            en: [
+              {
+                type: "p" as const,
+                text: `VAT identification number pursuant to § 27a German VAT Act (UStG): ${vatId}`,
+              },
+            ],
+            pl: [
+              {
+                type: "p" as const,
+                text: `Numer identyfikacji VAT zgodnie z § 27a niemieckiej ustawy o VAT (UStG): ${vatId}`,
+              },
+            ],
+            de: [
+              {
+                type: "p" as const,
+                text: `Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${vatId}`,
+              },
+            ],
+          },
+        } satisfies SectionDef,
+      ]
+    : []),
+
   {
     id: "content-responsibility",
     titles: {
@@ -222,21 +233,21 @@ const impressumSections: SectionDef[] = [
       en: [
         {
           type: "p",
-          text: `Responsible for editorial content pursuant to § 18 (2) MStV: ${responsibleForContent}`,
+          text: `Responsible for content pursuant to § 18 (2) MStV: ${responsibleForContent}`,
         },
         {
           type: "p",
-          text: `Postal address for service of process may match the provider address above once confirmed: ${postalAddress}`,
+          text: `Service address: ${postalAddress}`,
         },
       ],
       pl: [
         {
           type: "p",
-          text: `Osoba odpowiedzialna za treści redakcyjne na podstawie § 18 ust. 2 MStV: ${responsibleForContent}`,
+          text: `Osoba odpowiedzialna za treść na podstawie § 18 ust. 2 MStV: ${responsibleForContent}`,
         },
         {
           type: "p",
-          text: `Adres pocztowy do doręczeń może odpowiadać adresowi dostawcy powyżej po potwierdzeniu: ${postalAddress}`,
+          text: `Adres do doręczeń: ${postalAddress}`,
         },
       ],
       de: [
@@ -246,7 +257,7 @@ const impressumSections: SectionDef[] = [
         },
         {
           type: "p",
-          text: `Zustellungsfähige Postanschrift kann nach Bestätigung der Anbieteranschrift oben entsprechen: ${postalAddress}`,
+          text: `Zustellungsfähige Anschrift: ${postalAddress}`,
         },
       ],
     },
@@ -405,21 +416,21 @@ const impressumShell: Record<
     eyebrow: "Legal",
     title: "Impressum",
     lede:
-      "Legal notice and provider identification for pwlo.dev, operated from Germany. Optional fields such as VAT ID or commercial register remain marked until verified or confirmed as not applicable.",
+      "Provider identification for pwlo.dev under German DDG. Operated from Germany by Paweł Włodarczyk as an Einzelunternehmen (Gewerbetreibender).",
     backLabel: "← Back to pwlo.dev",
   },
   pl: {
     eyebrow: "Informacje prawne",
     title: "Impressum",
     lede:
-      "Informacja prawna i identyfikacja dostawcy dla pwlo.dev, obsługiwanego z Niemiec. Opcjonalne pola (np. NIP UE / USt-IdNr. lub rejestr handlowy) pozostają oznaczone do weryfikacji lub potwierdzenia, że nie mają zastosowania.",
+      "Identyfikacja dostawcy pwlo.dev na podstawie niemieckiego DDG. Działalność prowadzona z Niemiec przez Pawła Włodarczyka jako Einzelunternehmen (Gewerbetreibender).",
     backLabel: "← Powrót do pwlo.dev",
   },
   de: {
     eyebrow: "Rechtliches",
     title: "Impressum",
     lede:
-      "Rechtliche Anbieterkennzeichnung für pwlo.dev, betrieben aus Deutschland. Optionale Angaben wie USt-IdNr. oder Handelsregister bleiben markiert, bis sie verifiziert oder als nicht einschlägig bestätigt sind.",
+      "Anbieterkennzeichnung für pwlo.dev nach dem DDG. Betrieben aus Deutschland von Paweł Włodarczyk als Einzelunternehmen (Gewerbetreibender).",
     backLabel: "← Zurück zu pwlo.dev",
   },
 };

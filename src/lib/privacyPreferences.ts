@@ -6,40 +6,74 @@ export const LEGACY_PRIVACY_ACCEPTED_KEYS = [
 
 export const OPEN_COOKIE_SETTINGS_EVENT = "pwlo:open-cookie-settings";
 
+/** Current schema version — analytics is never treated as opted-in by default. */
+export const PRIVACY_PREFERENCES_VERSION = 2 as const;
+
 export type PrivacyPreferences = {
-  version: 1;
+  version: typeof PRIVACY_PREFERENCES_VERSION;
   /** True once the visitor has saved a preference (Accept / Reject / Customize). */
   decided: boolean;
   /**
-   * Privacy preference for Vercel Web Analytics.
-   * Vercel Web Analytics does not set cookies; this opt-in gates the script as a
-   * privacy control, not as ePrivacy storage consent for cookies.
+   * Explicit opt-in for Vercel Web Analytics.
+   * Disabled until the visitor affirmatively enables it.
    */
   analyticsEnabled: boolean;
   decidedAt: string | null;
 };
 
 export const defaultPrivacyPreferences: PrivacyPreferences = {
-  version: 1,
+  version: PRIVACY_PREFERENCES_VERSION,
   decided: false,
   analyticsEnabled: false,
   decidedAt: null,
 };
 
-function isPrivacyPreferences(value: unknown): value is PrivacyPreferences {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
-
-  const record = value as Record<string, unknown>;
-  return (
-    record.version === 1 &&
-    typeof record.decided === "boolean" &&
-    typeof record.analyticsEnabled === "boolean" &&
-    (record.decidedAt === null || typeof record.decidedAt === "string")
-  );
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object";
 }
 
+function normalizePreferences(record: Record<string, unknown>): PrivacyPreferences | null {
+  if (typeof record.decided !== "boolean" || typeof record.analyticsEnabled !== "boolean") {
+    return null;
+  }
+
+  let decidedAt: string | null;
+  if (record.decidedAt === null) {
+    decidedAt = null;
+  } else if (typeof record.decidedAt === "string") {
+    decidedAt = record.decidedAt;
+  } else {
+    return null;
+  }
+
+  // Version 2: trust stored values (written only by explicit Accept / Reject / Customize).
+  if (record.version === PRIVACY_PREFERENCES_VERSION) {
+    return {
+      version: PRIVACY_PREFERENCES_VERSION,
+      decided: record.decided,
+      analyticsEnabled: record.decided ? record.analyticsEnabled : false,
+      decidedAt,
+    };
+  }
+
+  // Version 1: keep the visitor's saved decision, but never invent consent from defaults.
+  // Explicit Accept/Reject/Customize already wrote decided + analyticsEnabled.
+  if (record.version === 1) {
+    return {
+      version: PRIVACY_PREFERENCES_VERSION,
+      decided: record.decided,
+      analyticsEnabled: record.decided ? record.analyticsEnabled : false,
+      decidedAt,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Legacy “accepted” flags only recorded that the notice was dismissed.
+ * They must not be treated as analytics opt-in.
+ */
 function migrateLegacyAcceptance(): PrivacyPreferences | null {
   if (typeof window === "undefined") {
     return null;
@@ -55,9 +89,9 @@ function migrateLegacyAcceptance(): PrivacyPreferences | null {
     }
 
     return {
-      version: 1,
+      version: PRIVACY_PREFERENCES_VERSION,
       decided: true,
-      analyticsEnabled: true,
+      analyticsEnabled: false,
       decidedAt: new Date().toISOString(),
     };
   } catch {
@@ -74,8 +108,14 @@ export function readPrivacyPreferences(): PrivacyPreferences {
     const raw = window.localStorage.getItem(PRIVACY_PREFERENCES_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as unknown;
-      if (isPrivacyPreferences(parsed)) {
-        return parsed;
+      if (isRecord(parsed)) {
+        const normalized = normalizePreferences(parsed);
+        if (normalized) {
+          if (parsed.version !== PRIVACY_PREFERENCES_VERSION) {
+            writePrivacyPreferences(normalized);
+          }
+          return normalized;
+        }
       }
     }
   } catch {
@@ -97,12 +137,17 @@ export function writePrivacyPreferences(preferences: PrivacyPreferences) {
   }
 
   try {
-    window.localStorage.setItem(PRIVACY_PREFERENCES_STORAGE_KEY, JSON.stringify(preferences));
+    const payload: PrivacyPreferences = {
+      ...preferences,
+      version: PRIVACY_PREFERENCES_VERSION,
+      analyticsEnabled: preferences.decided ? preferences.analyticsEnabled : false,
+    };
+    window.localStorage.setItem(PRIVACY_PREFERENCES_STORAGE_KEY, JSON.stringify(payload));
     for (const key of LEGACY_PRIVACY_ACCEPTED_KEYS) {
-      window.localStorage.setItem(key, preferences.decided ? "true" : "false");
+      window.localStorage.setItem(key, payload.decided ? "true" : "false");
     }
     window.dispatchEvent(
-      new CustomEvent("pwlo:privacy-preferences-changed", { detail: preferences }),
+      new CustomEvent("pwlo:privacy-preferences-changed", { detail: payload }),
     );
   } catch {
     // Ignore quota / private-mode failures; UI still unlocks for the session.
@@ -111,7 +156,7 @@ export function writePrivacyPreferences(preferences: PrivacyPreferences) {
 
 export function acceptAllPrivacyPreferences(): PrivacyPreferences {
   const preferences: PrivacyPreferences = {
-    version: 1,
+    version: PRIVACY_PREFERENCES_VERSION,
     decided: true,
     analyticsEnabled: true,
     decidedAt: new Date().toISOString(),
@@ -122,7 +167,7 @@ export function acceptAllPrivacyPreferences(): PrivacyPreferences {
 
 export function rejectOptionalPrivacyPreferences(): PrivacyPreferences {
   const preferences: PrivacyPreferences = {
-    version: 1,
+    version: PRIVACY_PREFERENCES_VERSION,
     decided: true,
     analyticsEnabled: false,
     decidedAt: new Date().toISOString(),
@@ -133,7 +178,7 @@ export function rejectOptionalPrivacyPreferences(): PrivacyPreferences {
 
 export function saveCustomPrivacyPreferences(analyticsEnabled: boolean): PrivacyPreferences {
   const preferences: PrivacyPreferences = {
-    version: 1,
+    version: PRIVACY_PREFERENCES_VERSION,
     decided: true,
     analyticsEnabled,
     decidedAt: new Date().toISOString(),
