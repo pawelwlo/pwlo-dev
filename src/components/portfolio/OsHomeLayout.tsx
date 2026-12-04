@@ -16,6 +16,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 
 import { BootSequence } from "@/components/BootSequence";
 import { NeonHero } from "@/components/portfolio/NeonHero";
@@ -37,6 +38,7 @@ import { CookieSettingsModal } from "@/components/privacy/CookieSettingsModal";
 import { SiteFooter } from "@/components/privacy/SiteFooter";
 import { projects } from "@/data/portfolioData";
 import { getProjectTranslation, localeOptions, type Copy, type Locale } from "@/i18n/translations";
+import { getLocalePath } from "@/lib/localeRouting";
 import {
   clearLocaleBootSession,
   hasPendingLocaleBoot,
@@ -432,13 +434,24 @@ export function OsHomeLayout({
 
       <header className="os-topbar mobile-status-bar" aria-hidden={isLockscreenVisible}>
         <div className="os-topbar-left">
-          <span className="os-topbar-brand" aria-label="pwlo.dev">
+          <Link
+            to={getLocalePath(locale)}
+            className="os-topbar-brand"
+            aria-label="pwlo.dev"
+            onClick={(event) => {
+              if (isLockscreenVisible) {
+                event.preventDefault();
+                return;
+              }
+              openApp("home");
+            }}
+          >
             <span className="os-topbar-brand-name">pwlo</span>
             <span className="os-topbar-brand-tld">.dev</span>
             <span className="os-topbar-brand-icon" aria-hidden="true">
               &lt;/&gt;
             </span>
-          </span>
+          </Link>
         </div>
         <div className="os-topbar-title" aria-hidden="true" />
         <div className="os-topbar-right os-topbar-actions">

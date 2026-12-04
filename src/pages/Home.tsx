@@ -6,6 +6,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   FolderKanban,
@@ -777,13 +778,22 @@ export default function Home() {
 
       <div className="system-menu-bar">
         <div className="system-menu-bar-section system-menu-bar-left">
-          <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
+          <Link
+            to={getLocalePath(locale)}
+            className="system-status-item system-status-app system-status-brand"
+            aria-label="pwlo.dev"
+            onClick={() => {
+              appStackRef.current = [];
+              useDesktopStore.getState().openWindows.forEach((id) => closeWindow(id));
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
             <span className="system-status-brand-name">pwlo</span>
             <span className="system-status-brand-tld">.dev</span>
             <span className="system-status-brand-icon" aria-hidden="true">
               &lt;/&gt;
             </span>
-          </span>
+          </Link>
         </div>
         <div className="system-menu-bar-section system-menu-bar-center" aria-hidden="true" />
 
