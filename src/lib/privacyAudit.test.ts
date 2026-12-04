@@ -356,6 +356,9 @@ describe("privacy production-readiness audit", () => {
     expect(template).toContain('subject: "We received your message — pwlo.dev"');
     expect(template).toContain('subject: "Otrzymaliśmy Twoją wiadomość — pwlo.dev"');
     expect(template).toContain('subject: "Wir haben Ihre Nachricht erhalten — pwlo.dev"');
+    expect(template).toContain("I read your message and any project details you shared.");
+    expect(readRepo("src/pages/Home.tsx")).toContain("await submitLead({");
+    expect(readRepo("src/pages/Home.tsx")).toMatch(/handleContactSubmit[\s\S]*await submitLead\(/);
   });
 
   it("footer links Impressum on desktop and mobile shells", () => {

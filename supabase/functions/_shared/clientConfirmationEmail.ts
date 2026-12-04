@@ -73,7 +73,7 @@ const copyByLocale: Record<
     messageLabel: "Message",
     nextStepsTitle: "What happens next",
     nextSteps: [
-      "I read your note and check any package or project details you shared.",
+      "I read your message and any project details you shared.",
       "You receive a personal reply with next steps or clarifying questions.",
       "If useful, we can schedule a short call to align on scope and timing.",
     ],
@@ -93,7 +93,7 @@ const copyByLocale: Record<
     messageLabel: "Wiadomość",
     nextStepsTitle: "Co dalej",
     nextSteps: [
-      "Czytam Twoją wiadomość i sprawdzam szczegóły pakietu lub projektu.",
+      "Czytam Twoją wiadomość i sprawdzam podane szczegóły projektu.",
       "Otrzymasz osobistą odpowiedź z kolejnymi krokami lub pytaniami doprecyzowującymi.",
       "Jeśli to pomoże, możemy umówić krótką rozmowę o zakresie i terminie.",
     ],
@@ -113,7 +113,7 @@ const copyByLocale: Record<
     messageLabel: "Nachricht",
     nextStepsTitle: "Nächste Schritte",
     nextSteps: [
-      "Ich lese Ihre Nachricht und prüfe Paket- oder Projektdetails.",
+      "Ich lese Ihre Nachricht und prüfe die von Ihnen geteilten Projektdetails.",
       "Sie erhalten eine persönliche Antwort mit nächsten Schritten oder Rückfragen.",
       "Wenn sinnvoll, können wir ein kurzes Gespräch zu Umfang und Timing vereinbaren.",
     ],
