@@ -62,6 +62,9 @@ export type Copy = {
   };
   footer: {
     builtWith: string;
+    privacyPolicy: string;
+    impressum: string;
+    cookieSettings: string;
   };
   compactLayout: {
     menu: string;
@@ -94,8 +97,18 @@ export type Copy = {
       cookiesConsent: string;
       termsConsent: string;
       accept: string;
-      moreInfo: string;
+      decline: string;
+      customize: string;
+      savePreferences: string;
+      back: string;
       infoDetail: string;
+      essentialTitle: string;
+      essentialBody: string;
+      analyticsTitle: string;
+      analyticsBody: string;
+      alwaysOn: string;
+      privacyPolicyLeadIn: string;
+      privacyPolicyLinkLabel: string;
     };
     dock: {
       projects: string;
@@ -213,6 +226,9 @@ export type Copy = {
     submitError: string;
     missingConfig: string;
     inquirySubjectSuffix: string;
+    privacyNoticeBeforeLink: string;
+    privacyNoticeLinkLabel: string;
+    privacyNoticeAfterLink: string;
     mailLabels: {
       name: string;
       email: string;
@@ -651,6 +667,9 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     footer: {
       builtWith: "Built with love and performance",
+      privacyPolicy: "Privacy Policy",
+      impressum: "Impressum",
+      cookieSettings: "Cookie Settings",
     },
     compactLayout: {
       menu: "Menu",
@@ -676,15 +695,26 @@ export const copyByLocale: Record<Locale, Copy> = {
       back: "Back",
       settings: "Settings",
       lockscreen: {
-        title: "pwloOS Privacy Notice",
+        title: "Privacy Notice",
         message: "We use minimal cookies required for system functionality.",
         welcome: "Welcome to pwloOS\n\nA modern web developer workspace\n\nDesigned by\nPaweł Włodarczyk",
         consentAriaLabel: "Privacy consents",
         cookiesConsent: "I accept essential cookies required for system functionality.",
         termsConsent: "I accept the terms of use.",
         accept: "Accept",
-        moreInfo: "More info",
+        decline: "Reject optional",
+        customize: "Customize",
+        savePreferences: "Save preferences",
+        back: "Back",
         infoDetail: "This preference is stored locally on your device so the privacy notice does not reappear on every visit.",
+        essentialTitle: "Essential",
+        essentialBody: "Required for basic site operation and security, including language and privacy preference storage. Always on.",
+        analyticsTitle: "Privacy-friendly measurement",
+        analyticsBody:
+          "Vercel Web Analytics does not set conventional tracking cookies. It uses a short-lived request hash for aggregated page views. You can disable it here. No Google Analytics or Tag Manager is installed.",
+        alwaysOn: "Always on",
+        privacyPolicyLeadIn: "Details:",
+        privacyPolicyLinkLabel: "Privacy Policy",
       },
       dock: {
         projects: "Projects",
@@ -912,6 +942,10 @@ export const copyByLocale: Record<Locale, Copy> = {
       submitError: "Something went wrong. Please try again.",
       missingConfig: "Supabase is not configured yet.",
       inquirySubjectSuffix: "enquiry",
+      privacyNoticeBeforeLink:
+        "By submitting this form, you acknowledge that your information will be processed to respond to your enquiry, as explained in our ",
+      privacyNoticeLinkLabel: "Privacy Policy",
+      privacyNoticeAfterLink: ".",
       mailLabels: {
         name: "Name",
         email: "Email",
@@ -973,6 +1007,9 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     footer: {
       builtWith: "Zbudowane z myślą o jakości i wydajności",
+      privacyPolicy: "Polityka prywatności",
+      impressum: "Impressum",
+      cookieSettings: "Ustawienia cookies",
     },
     compactLayout: {
       menu: "Menu",
@@ -998,15 +1035,27 @@ export const copyByLocale: Record<Locale, Copy> = {
       back: "Wstecz",
       settings: "Ustawienia",
       lockscreen: {
-        title: "Powiadomienie prywatnosci pwloOS",
+        title: "Powiadomienie prywatnosci",
         message: "Używamy minimalnych cookies wymaganych do działania systemu.",
         welcome: "Witaj w pwloOS\n\nNowoczesne środowisko pracy programisty webowego\n\nZaprojektowane przez\nPaweł Włodarczyk",
         consentAriaLabel: "Zgody prywatnosci",
         cookiesConsent: "Akceptuję minimalne cookies wymagane do działania systemu.",
         termsConsent: "Akceptuję regulamin.",
         accept: "Akceptuj",
-        moreInfo: "Więcej informacji",
+        decline: "Odrzuć opcjonalne",
+        customize: "Dostosuj",
+        savePreferences: "Zapisz preferencje",
+        back: "Wstecz",
         infoDetail: "Ta preferencja jest zapisywana lokalnie na Twoim urządzeniu, aby powiadomienie nie pojawiało się ponownie przy każdej wizycie.",
+        essentialTitle: "Niezbędne",
+        essentialBody:
+          "Wymagane do działania strony i bezpieczeństwa, w tym języka oraz zapisanych preferencji prywatności. Zawsze włączone.",
+        analyticsTitle: "Przyjazny prywatności pomiar",
+        analyticsBody:
+          "Vercel Web Analytics nie ustawia klasycznych cookies śledzących. Używa krótkoterminowego hasha żądania do zagregowanych odsłon. Możesz to wyłączyć. Google Analytics ani Tag Manager nie są zainstalowane.",
+        alwaysOn: "Zawsze włączone",
+        privacyPolicyLeadIn: "Szczegóły:",
+        privacyPolicyLinkLabel: "Polityka prywatności",
       },
       dock: {
         projects: "Projekty",
@@ -1233,6 +1282,10 @@ export const copyByLocale: Record<Locale, Copy> = {
       submitError: "Coś poszło nie tak. Spróbuj ponownie.",
       missingConfig: "Supabase nie jest jeszcze skonfigurowany.",
       inquirySubjectSuffix: "zapytanie",
+      privacyNoticeBeforeLink:
+        "Wysyłając formularz, potwierdzasz, że Twoje dane zostaną przetworzone w celu odpowiedzi na zapytanie, zgodnie z naszą ",
+      privacyNoticeLinkLabel: "Polityką prywatności",
+      privacyNoticeAfterLink: ".",
       mailLabels: {
         name: "Imię",
         email: "Email",
@@ -1294,6 +1347,9 @@ export const copyByLocale: Record<Locale, Copy> = {
     },
     footer: {
       builtWith: "Gebaut mit Fokus auf Qualität und Performance",
+      privacyPolicy: "Datenschutzerklärung",
+      impressum: "Impressum",
+      cookieSettings: "Cookie-Einstellungen",
     },
     compactLayout: {
       menu: "Menü",
@@ -1319,15 +1375,27 @@ export const copyByLocale: Record<Locale, Copy> = {
       back: "Zurück",
       settings: "Einstellungen",
       lockscreen: {
-        title: "pwloOS Datenschutzhinweis",
+        title: "Datenschutzhinweis",
         message: "Wir verwenden nur minimale Cookies, die für die Systemfunktion erforderlich sind.",
         welcome: "Willkommen bei pwloOS\n\nEin moderner Web-Entwickler-Arbeitsplatz\n\nEntworfen von\nPaweł Włodarczyk",
         consentAriaLabel: "Datenschutz-Zustimmungen",
         cookiesConsent: "Ich akzeptiere essenzielle Cookies, die für die Systemfunktion erforderlich sind.",
         termsConsent: "Ich akzeptiere die Nutzungsbedingungen.",
         accept: "Akzeptieren",
-        moreInfo: "Mehr Infos",
+        decline: "Optionale ablehnen",
+        customize: "Anpassen",
+        savePreferences: "Einstellungen speichern",
+        back: "Zurück",
         infoDetail: "Diese Einstellung wird lokal auf deinem Gerät gespeichert, damit der Hinweis nicht bei jedem Besuch erneut angezeigt wird.",
+        essentialTitle: "Essenziell",
+        essentialBody:
+          "Erforderlich für Betrieb und Sicherheit der Website, einschließlich Sprache und gespeicherter Datenschutzpräferenzen. Immer aktiv.",
+        analyticsTitle: "Datenschutzfreundliche Messung",
+        analyticsBody:
+          "Vercel Web Analytics setzt keine klassischen Tracking-Cookies. Es nutzt einen kurzlebigen Request-Hash für aggregierte Seitenaufrufe. Du kannst es hier deaktivieren. Google Analytics oder Tag Manager sind nicht installiert.",
+        alwaysOn: "Immer aktiv",
+        privacyPolicyLeadIn: "Details:",
+        privacyPolicyLinkLabel: "Datenschutzerklärung",
       },
       dock: {
         projects: "Projekte",
@@ -1555,6 +1623,10 @@ export const copyByLocale: Record<Locale, Copy> = {
       submitError: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
       missingConfig: "Supabase ist noch nicht konfiguriert.",
       inquirySubjectSuffix: "Anfrage",
+      privacyNoticeBeforeLink:
+        "Mit dem Absenden dieses Formulars bestätigst du, dass deine Angaben zur Beantwortung deiner Anfrage verarbeitet werden, wie in unserer ",
+      privacyNoticeLinkLabel: "Datenschutzerklärung",
+      privacyNoticeAfterLink: " beschrieben.",
       mailLabels: {
         name: "Name",
         email: "E-Mail",

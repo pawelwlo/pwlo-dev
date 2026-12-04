@@ -41,8 +41,12 @@ import {
   SpeedWindow,
   TechStackWindow,
 } from "@/components/portfolio/UtilityWindows";
+import { CookiePreferencesPanel } from "@/components/privacy/CookiePreferencesPanel";
+import { CookieSettingsModal } from "@/components/privacy/CookieSettingsModal";
+import { SiteFooter } from "@/components/privacy/SiteFooter";
 import { desktopIcons, type WindowId } from "@/data/portfolioData";
-import { copyByLocale, localeOptions, type Locale } from "@/i18n/translations";
+import { copyByLocale, localeOptions, type Copy, type Locale } from "@/i18n/translations";
+import { trackContactFormError, trackContactFormSubmit } from "@/lib/analytics";
 import { getLocalePath } from "@/lib/localeRouting";
 import { persistLocalePreference } from "@/lib/geoLocale";
 import {
@@ -52,6 +56,7 @@ import {
   markLocaleBootPending,
 } from "@/lib/localeBoot";
 import { submitLead } from "@/lib/leadsApi";
+import { readPrivacyPreferences } from "@/lib/privacyPreferences";
 import { useDesktopStore } from "@/store/desktopStore";
 
 const iconMap: Record<WindowId, LucideIcon> = {
@@ -63,7 +68,8 @@ const iconMap: Record<WindowId, LucideIcon> = {
   offers: BadgePercent,
 };
 
-const compactLayoutBreakpoint = 1280;
+/** Phones only — iPad/tablet use the desktop home shell. */
+const compactLayoutBreakpoint = 767;
 
 function getIsCompactLayout() {
   if (typeof window === "undefined") {
@@ -79,7 +85,26 @@ function getIsCompactLayout() {
 const isSupabaseConfigured = Boolean(
   import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY,
 );
-const desktopPrivacyConsentStorageKey = "pwlo-desktop-privacy-consent";
+
+function getCookiePreferencesCopy(copy: Copy) {
+  return {
+    title: copy.osLayout.lockscreen.title,
+    message: copy.osLayout.lockscreen.message,
+    infoDetail: copy.osLayout.lockscreen.infoDetail,
+    accept: copy.osLayout.lockscreen.accept,
+    decline: copy.osLayout.lockscreen.decline,
+    customize: copy.osLayout.lockscreen.customize,
+    save: copy.osLayout.lockscreen.savePreferences,
+    back: copy.osLayout.lockscreen.back,
+    essentialTitle: copy.osLayout.lockscreen.essentialTitle,
+    essentialBody: copy.osLayout.lockscreen.essentialBody,
+    analyticsTitle: copy.osLayout.lockscreen.analyticsTitle,
+    analyticsBody: copy.osLayout.lockscreen.analyticsBody,
+    alwaysOn: copy.osLayout.lockscreen.alwaysOn,
+    privacyPolicy: copy.osLayout.lockscreen.privacyPolicyLeadIn,
+    privacyPolicyLinkLabel: copy.osLayout.lockscreen.privacyPolicyLinkLabel,
+  };
+}
 
 type ContactStatus = {
   tone: "success" | "error";
@@ -128,11 +153,12 @@ export default function Home() {
       if (hasPendingLocaleBoot()) {
         return "booting";
       }
-      return window.localStorage.getItem(desktopPrivacyConsentStorageKey) === "true" ? "unlocked" : "locked";
+      return readPrivacyPreferences().decided ? "unlocked" : "locked";
     } catch {
       return "unlocked";
     }
   });
+  const [privacyPreferences] = useState(() => readPrivacyPreferences());
   const [bootMessage, setBootMessage] = useState<string>(() => {
     if (typeof window === "undefined") {
       return copy.bootMessages.system;
@@ -144,7 +170,6 @@ export default function Home() {
     }
   });
   const [isBootExiting, setIsBootExiting] = useState(false);
-  const [isDesktopPrivacyInfoExpanded, setIsDesktopPrivacyInfoExpanded] = useState(false);
   const [isLocaleMenuOpen, setIsLocaleMenuOpen] = useState(false);
   const portfolioShellRef = useRef<HTMLElement | null>(null);
   const scrollAnimationRef = useRef<ScrollAnimationHandle | null>(null);
@@ -362,6 +387,7 @@ export default function Home() {
       });
     } catch (error) {
       console.error("Failed to submit lead", error);
+      trackContactFormError();
       setContactStatus({
         tone: "error",
         message: error instanceof Error ? error.message : copy.contact.submitError,
@@ -370,6 +396,7 @@ export default function Home() {
       return;
     }
 
+    trackContactFormSubmit();
     form.reset();
     setContactStatus({
       tone: "success",
@@ -485,6 +512,7 @@ export default function Home() {
         });
       } catch (error) {
         console.error("Failed to submit project enquiry", error);
+        trackContactFormError();
         setContactStatus({
           tone: "error",
           message: error instanceof Error ? error.message : offerCopy.enquiry.errorBody,
@@ -493,6 +521,7 @@ export default function Home() {
         return;
       }
 
+      trackContactFormSubmit();
       setContactStatus({
         tone: "success",
         message: offerCopy.enquiry.successBody,
@@ -626,13 +655,7 @@ export default function Home() {
   ],
   );
 
-  const acceptDesktopPrivacyNotice = () => {
-    try {
-      window.localStorage.setItem(desktopPrivacyConsentStorageKey, "true");
-    } catch {
-      // Ignore storage write errors and continue unlocking the workspace.
-    }
-
+  const completeDesktopPrivacyUnlock = () => {
     if (desktopUnlockTimerRef.current) {
       window.clearTimeout(desktopUnlockTimerRef.current);
     }
@@ -642,6 +665,8 @@ export default function Home() {
       setDesktopLockscreenState("booting");
     }, 320);
   };
+
+  const cookiePreferencesCopy = useMemo(() => getCookiePreferencesCopy(copy), [copy]);
 
   useEffect(() => {
     if (isCompactLayout || desktopLockscreenState !== "unlocked") {
@@ -668,7 +693,6 @@ export default function Home() {
       <OsHomeLayout
         locale={locale}
         copy={copy}
-        localTime={localTime}
         selectedProjectId={selectedProjectId}
         onSelectProject={selectProject}
         onSubmitContact={handleContactSubmit}
@@ -731,60 +755,35 @@ export default function Home() {
 
       {isDesktopLockscreenVisible && desktopLockscreenState !== "booting" ? (
         <section
-          className={`desktop-lockscreen${desktopLockscreenState === "unlocking" ? " desktop-lockscreen-unlocking" : ""}`}
-          aria-label={copy.osLayout.lockscreen.title}
+          className={`desktop-lockscreen desktop-lockscreen--cookies-only${desktopLockscreenState === "unlocking" ? " desktop-lockscreen-unlocking" : ""}`}
+          aria-label={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
         >
-          <div className="desktop-lockscreen-clock" aria-live="polite">
-            <div className="desktop-lockscreen-time">{localTime}</div>
-            <div className="desktop-lockscreen-date">{desktopDate}</div>
-            <div className="desktop-lockscreen-welcome">
-              {copy.osLayout.lockscreen.welcome.split('\n\n').map((line, i, arr) => (
-                <div key={i} className={i === arr.length - 1 ? "desktop-lockscreen-credit" : "desktop-lockscreen-welcome-line"}>
-                  {line}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <section className="desktop-lockscreen-panel" aria-label={copy.osLayout.lockscreen.title}>
-            <div className="desktop-lockscreen-panel-body">
-              <div className="desktop-lockscreen-panel-copy">
-                <h2>{copy.osLayout.lockscreen.title}</h2>
-                <p>{copy.osLayout.lockscreen.message}</p>
-                {isDesktopPrivacyInfoExpanded ? (
-                  <p className="desktop-lockscreen-detail">{copy.osLayout.lockscreen.infoDetail}</p>
-                ) : null}
-              </div>
-
-              <div className="desktop-lockscreen-actions">
-                <button
-                  className="desktop-lockscreen-button desktop-lockscreen-button-primary"
-                  type="button"
-                  onClick={acceptDesktopPrivacyNotice}
-                >
-                  {copy.osLayout.lockscreen.accept}
-                </button>
-                <button
-                  className="desktop-lockscreen-button desktop-lockscreen-button-secondary"
-                  type="button"
-                  onClick={() => setIsDesktopPrivacyInfoExpanded((current) => !current)}
-                >
-                  {copy.osLayout.lockscreen.moreInfo}
-                </button>
-              </div>
-            </div>
-          </section>
+          <CookiePreferencesPanel
+            locale={locale}
+            copy={cookiePreferencesCopy}
+            brandTitle={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
+            initialPreferences={privacyPreferences}
+            classNamePrefix="desktop"
+            onResolved={completeDesktopPrivacyUnlock}
+          />
         </section>
       ) : null}
 
-      <div className="system-menu-bar" aria-label="macOS style menu bar">
+      <CookieSettingsModal
+        locale={locale}
+        copy={cookiePreferencesCopy}
+        brandTitle={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
+      />
+
+      <div className="system-menu-bar">
         <div className="system-menu-bar-section system-menu-bar-left">
-          {activeWindow ? (
-            <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
-              <span className="system-status-brand-name">pwlo</span><span className="system-status-brand-tld">.dev</span>
-              <span className="system-status-brand-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span className="system-status-item system-status-app system-status-brand" aria-label="pwlo.dev">
+            <span className="system-status-brand-name">pwlo</span>
+            <span className="system-status-brand-tld">.dev</span>
+            <span className="system-status-brand-icon" aria-hidden="true">
+              &lt;/&gt;
             </span>
-          ) : null}
+          </span>
         </div>
         <div className="system-menu-bar-section system-menu-bar-center" aria-hidden="true" />
 
@@ -836,11 +835,11 @@ export default function Home() {
 
       <ScrollAnimation
         ref={scrollAnimationRef}
-        workspaceUnlocked={desktopLockscreenState === "unlocked"}
+        workspaceUnlocked={desktopLockscreenState !== "booting"}
         hero={<Hero time={localTime} date={desktopDate} welcome={copy.osLayout.lockscreen.welcome} />}
         desktop={
           <Desktop surfaceRef={desktopSurfaceRef}>
-            {desktopLockscreenState === "unlocked" ? (
+            {desktopLockscreenState !== "booting" ? (
               <NeonHero
                 variant="desktop"
                 brandSubtitle={copy.neonHero.brandSubtitle}
@@ -900,11 +899,16 @@ export default function Home() {
         </div>
       ) : null}
 
-      <footer className="site-footer">
-        <span>© 2026 Pawel Wlodarczyk</span>
-        <span>{copy.footer.builtWith}</span>
-        <span>pwlo.dev</span>
-      </footer>
+      {desktopLockscreenState !== "booting" && !activeWindow ? (
+        <SiteFooter
+          locale={locale}
+          builtWith={copy.footer.builtWith}
+          privacyLabel={copy.footer.privacyPolicy}
+          impressumLabel={copy.footer.impressum}
+          cookieSettingsLabel={copy.footer.cookieSettings}
+          variant="desktop"
+        />
+      ) : null}
     </main>
   );
 }

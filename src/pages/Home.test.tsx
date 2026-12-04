@@ -14,6 +14,14 @@ vi.mock("@/lib/leadsApi", () => ({
   submitLead: submitLeadMock,
 }));
 
+vi.mock("@vercel/analytics", () => ({
+  track: vi.fn(),
+}));
+
+vi.mock("@vercel/analytics/react", () => ({
+  Analytics: () => null,
+}));
+
 vi.mock("@/lib/sequenceLoader", () => {
   const frame = { naturalWidth: 1920, naturalHeight: 1080 } as HTMLImageElement;
 
@@ -25,13 +33,23 @@ vi.mock("@/lib/sequenceLoader", () => {
   };
 });
 
+import { MemoryRouter } from "react-router-dom";
+
 import { projects } from "@/data/portfolioData";
 import Home from "@/pages/Home";
 import { getScrollVisualState } from "@/lib/scrollProgress";
 import { useDesktopStore } from "@/store/desktopStore";
 
+function renderHome() {
+  return render(
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>,
+  );
+}
+
 const storage = new Map<string, string>();
-const desktopPrivacyConsentStorageKey = "pwlo-desktop-privacy-consent";
+const privacyPreferencesStorageKey = "pwlo-privacy-prefs-v1";
 
 function revealDesktopForTests() {
   const sticky = document.querySelector(".scroll-animation-sticky") as HTMLElement | null;
@@ -56,8 +74,16 @@ function revealDesktopForTests() {
 }
 
 async function renderDesktopHome() {
-  window.localStorage.setItem(desktopPrivacyConsentStorageKey, "true");
-  const view = render(<Home />);
+  window.localStorage.setItem(
+    privacyPreferencesStorageKey,
+    JSON.stringify({
+      version: 1,
+      decided: true,
+      analyticsEnabled: false,
+      decidedAt: new Date().toISOString(),
+    }),
+  );
+  const view = renderHome();
 
   await waitFor(() => {
     expect(document.querySelector(".scroll-animation-sticky")).toBeInTheDocument();
@@ -143,10 +169,10 @@ describe("Home", () => {
     Object.defineProperty(window, "innerWidth", {
       writable: true,
       configurable: true,
-      value: 768,
+      value: 430,
     });
 
-    render(<Home />);
+    renderHome();
 
     await waitFor(() => {
       expect(document.querySelector(".os-shell")).toBeInTheDocument();
@@ -161,7 +187,9 @@ describe("Home", () => {
 
     expect(screen.getAllByText(/Welcome to pwloOS/i).length).toBeGreaterThan(0);
     expect(document.querySelector(".system-status-brand")?.getAttribute("aria-label")).toBe("pwlo.dev");
-    expect(screen.getByLabelText(/macOS style menu bar/i)).toBeInTheDocument();
+    expect(document.querySelector(".system-menu-bar")).toBeInTheDocument();
+    expect(document.querySelector(".system-status-control")).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/Language/i).length).toBeGreaterThan(0);
     expect(document.querySelector(".portfolio-app-overlay")).toBeInTheDocument();
     expect(document.querySelector(".os-app-nav")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Back/i })).toBeInTheDocument();
@@ -281,7 +309,7 @@ describe("Home", () => {
     expect(screen.getByText("My profile site")).toBeInTheDocument();
     expect(screen.getByText("My online practice")).toBeInTheDocument();
     expect(screen.getByText(/450 – 600 EUR/i)).toBeInTheDocument();
-    expect(screen.getByText(/2,800 – 4,200 EUR/i)).toBeInTheDocument();
+    expect(screen.getByText(/2\.250 – 3\.250 EUR/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: /For local business/i }));
     expect(await screen.findByText(/More clients\. Less daily admin\./i)).toBeInTheDocument();

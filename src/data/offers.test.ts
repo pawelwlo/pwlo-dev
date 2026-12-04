@@ -41,6 +41,13 @@ describe("offer amount formatter", () => {
     expect(formatOfferPriceRange("pl", 8300, 12000)).toBe("8 300 – 12 000 zł");
     expect(formatOfferPriceRange("pl", 4500, 6500)).toBe("4 500 – 6 500 zł");
   });
+
+  it("converts PLN ranges to EUR for English and German", () => {
+    expect(formatOfferPriceRange("en", 2000, 2500)).toBe("450 – 600 EUR");
+    expect(formatOfferPriceRange("en", 9700, 14000)).toBe("2.250 – 3.250 EUR");
+    expect(formatOfferPriceRange("de", 2000, 2500)).toBe("450 – 600 EUR");
+    expect(formatOfferPriceRange("de", 9700, 14000)).toBe("2.250 – 3.250 EUR");
+  });
 });
 
 describe("offer package pricing integrity", () => {

@@ -56,6 +56,9 @@ export type LeadRecord = {
   alert_sent_at: string | null;
   alert_error: string | null;
   submission_duration_ms: number | null;
+  last_activity_at?: string | null;
+  converted_to_client?: boolean;
+  legal_hold?: boolean;
 };
 
 async function parseError(response: Response, fallbackMessage: string) {

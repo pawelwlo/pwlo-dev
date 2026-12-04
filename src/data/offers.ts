@@ -1020,6 +1020,18 @@ export function formatAddonCountPl(count: number): string {
   return `${count} dodatków`;
 }
 
+/** Indicative PLN→EUR rate for EN/DE offer displays (amounts stay stored in PLN). */
+export const OFFER_PLN_PER_EUR = 4.3;
+
+export function usesEuroDisplay(locale: string): boolean {
+  return locale === "en" || locale === "de";
+}
+
+/** Convert a PLN amount to a display EUR amount, rounded to the nearest 50. */
+export function convertPlnToEurDisplay(amountPln: number): number {
+  return Math.round(amountPln / OFFER_PLN_PER_EUR / 50) * 50;
+}
+
 /** Single amount formatter: spaced thousands, no currency suffix. */
 export function formatOfferAmount(amount: number): string {
   const rounded = Math.round(amount);
@@ -1028,17 +1040,45 @@ export function formatOfferAmount(amount: number): string {
   return `${sign}${digits.replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
 }
 
-/** Always PLN ranges with spaced thousands, en dash, and trailing zł on the same line. */
+function formatOfferDisplayAmount(_locale: string, amount: number, currency: "PLN" | "EUR"): string {
+  if (currency === "EUR") {
+    // European thousands separator for EUR in every locale (1.050, not 1,050).
+    return new Intl.NumberFormat("de-DE").format(Math.round(amount));
+  }
+  return formatOfferAmount(amount);
+}
+
+function resolveOfferDisplayAmount(
+  locale: string,
+  amount: number,
+  currency: "PLN" | "EUR",
+): { amount: number; currency: "PLN" | "EUR" } {
+  if (usesEuroDisplay(locale) && currency === "PLN") {
+    return { amount: convertPlnToEurDisplay(amount), currency: "EUR" };
+  }
+  return { amount, currency };
+}
+
+function currencySuffix(currency: "PLN" | "EUR"): string {
+  return currency === "EUR" ? "EUR" : "zł";
+}
+
+/** Locale-aware price range: PLN for PL, converted EUR for EN/DE. */
 export function formatOfferPriceRange(
-  _locale: string,
+  locale: string,
   minPrice: number,
   maxPrice: number,
-  _currency: "PLN" | "EUR" = "PLN",
+  currency: "PLN" | "EUR" = "PLN",
 ) {
-  if (minPrice === maxPrice) {
-    return `${formatOfferAmount(minPrice)} zł`;
+  const min = resolveOfferDisplayAmount(locale, minPrice, currency);
+  const max = resolveOfferDisplayAmount(locale, maxPrice, currency);
+  const suffix = currencySuffix(min.currency);
+
+  if (min.amount === max.amount) {
+    return `${formatOfferDisplayAmount(locale, min.amount, min.currency)} ${suffix}`;
   }
-  return `${formatOfferAmount(minPrice)} – ${formatOfferAmount(maxPrice)} zł`;
+
+  return `${formatOfferDisplayAmount(locale, min.amount, min.currency)} – ${formatOfferDisplayAmount(locale, max.amount, max.currency)} ${suffix}`;
 }
 
 export function formatModulePriceRange(
@@ -1056,7 +1096,8 @@ export function formatEstimateRange(
   max: number,
   currency: "PLN" | "EUR" = "PLN",
 ) {
-  return `${formatOfferPriceRange(locale, min, max, currency)} netto`;
+  const netLabel = locale === "en" ? "net" : "netto";
+  return `${formatOfferPriceRange(locale, min, max, currency)} ${netLabel}`;
 }
 
 /** @deprecated Use formatModulePriceRange — no more “od” minimums in the offer UI. */

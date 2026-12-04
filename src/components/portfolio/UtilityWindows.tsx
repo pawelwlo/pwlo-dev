@@ -6,11 +6,12 @@ import {
 } from "@/components/offers/ProjectEnquiryForm";
 import type { ProjectConfigPayload } from "@/components/offers/projectConfig";
 import { getOfferCopy } from "@/i18n/offersCopy";
+import { ContactPrivacyNotice } from "@/components/privacy/ContactPrivacyNotice";
+import { ANALYTICS_EVENTS, trackAnalyticsEvent } from "@/lib/analytics";
 import { submitLead } from "@/lib/leadsApi";
+import type { Locale } from "@/i18n/translations";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { TechIcon, type TechIconId } from "@/components/portfolio/TechIcons";
-
-import type { Locale } from "@/i18n/translations";
 import "@/styles/offers.css";
 
 type CopyProps = {
@@ -81,6 +82,9 @@ type CopyProps = {
       missingConfig: string;
       submitSuccess: string;
       submitError: string;
+      privacyNoticeBeforeLink: string;
+      privacyNoticeLinkLabel: string;
+      privacyNoticeAfterLink: string;
     };
   };
 };
@@ -441,13 +445,23 @@ export function ContactWindow({
   return (
     <div className="contact-layout">
       <div className="contact-intro">
-        <a className="contact-email" href="mailto:contact@pwlo.dev">contact@pwlo.dev</a>
+        <a
+          className="contact-email"
+          href="mailto:contact@pwlo.dev"
+          onClick={() => trackAnalyticsEvent(ANALYTICS_EVENTS.contactEmailClick)}
+        >
+          contact@pwlo.dev
+        </a>
 
         <div className="social-row">
           <a href="https://github.com/pawelwlo" target="_blank" rel="noreferrer" aria-label="GitHub">
             <Github size={18} />
           </a>
-          <a href="mailto:pawel@pwlo.dev" aria-label="Email">
+          <a
+            href="mailto:pawel@pwlo.dev"
+            aria-label="Email"
+            onClick={() => trackAnalyticsEvent(ANALYTICS_EVENTS.contactEmailClick)}
+          >
             <Mail size={18} />
           </a>
         </div>
@@ -495,6 +509,12 @@ export function ContactWindow({
             {statusMessage}
           </p>
         ) : null}
+        <ContactPrivacyNotice
+          locale={(locale ?? "en") as Locale}
+          beforeLink={copy.contact.privacyNoticeBeforeLink}
+          linkLabel={copy.contact.privacyNoticeLinkLabel}
+          afterLink={copy.contact.privacyNoticeAfterLink}
+        />
         <button className="primary-button" type="submit" disabled={isSubmitting}>
           {isSubmitting ? copy.contact.sendingInquiry : copy.contact.sendInquiry}
           <ArrowRight size={16} />

@@ -2,7 +2,9 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
 import type { ProjectConfigPayload } from "@/components/offers/projectConfig";
+import { ContactPrivacyNotice } from "@/components/privacy/ContactPrivacyNotice";
 import { getOfferCopy } from "@/i18n/offersCopy";
+import { copyByLocale, type Locale } from "@/i18n/translations";
 import type { DomainStatus, ProjectEnquiry, ProjectIntent } from "@/lib/projectConfigurator";
 
 export type ProjectEnquiryFormValues = ProjectEnquiry;
@@ -48,6 +50,8 @@ export function ProjectEnquiryForm({
   draft,
 }: ProjectEnquiryFormProps) {
   const copy = getOfferCopy(locale);
+  const resolvedLocale: Locale = locale === "pl" || locale === "de" || locale === "en" ? locale : "en";
+  const contactCopy = copyByLocale[resolvedLocale].contact;
   const enquiry = copy.enquiry;
   const [startedAt] = useState(() => Date.now());
   const [form, setForm] = useState<ProjectEnquiryFormValues>({
@@ -323,6 +327,13 @@ export function ProjectEnquiryForm({
             {statusMessage}
           </p>
         ) : null}
+
+        <ContactPrivacyNotice
+          locale={resolvedLocale}
+          beforeLink={contactCopy.privacyNoticeBeforeLink}
+          linkLabel={contactCopy.privacyNoticeLinkLabel}
+          afterLink={contactCopy.privacyNoticeAfterLink}
+        />
 
         <button className="primary-button" type="submit" disabled={isSubmitting}>
           {isSubmitting ? enquiry.sending : enquiry.submit}
