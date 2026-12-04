@@ -99,9 +99,22 @@ button {
 .portfolio-shell-locked .desktop-sequence,
 .portfolio-shell-locked .scroll-animation,
 .portfolio-shell-locked .site-footer,
+.portfolio-shell-locked .home-footer,
+.portfolio-shell-locked .system-menu-bar,
+.portfolio-shell-locked .desktop-sequence *,
+.portfolio-shell-locked .scroll-animation *,
+.portfolio-shell-locked .home-footer *,
+.portfolio-shell-locked .system-menu-bar * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.portfolio-shell-locked .scroll-animation,
+.portfolio-shell-locked .home-footer--desktop,
 .portfolio-shell-locked .system-menu-bar {
-  opacity: 0;
-  pointer-events: none;
+  filter: blur(5px);
+  transform: scale(1.01);
+  transform-origin: center center;
 }
 
 .portfolio-shell-locked .shell-noise,
@@ -343,6 +356,11 @@ html.locale-boot-pending body {
   color: var(--text);
 }
 
+.desktop-lockscreen--cookies-only {
+  justify-content: flex-end;
+  background: rgba(8, 14, 22, 0.28);
+}
+
 .desktop-lockscreen::before {
   content: "";
   position: absolute;
@@ -461,6 +479,11 @@ html.locale-boot-pending body {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.desktop-lockscreen-panel-copy .lockscreen-brand {
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .desktop-lockscreen-panel-copy p,
@@ -1116,15 +1139,22 @@ html.locale-boot-pending body {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 42px;
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 16px 32px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(40px) saturate(1.2);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.system-menu-bar .system-status-brand,
+.system-menu-bar .system-menu-bar-locale,
+.system-menu-bar .system-status-control,
+.system-menu-bar .system-menu-bar-locale-menu {
+  pointer-events: auto;
 }
 
 .system-menu-bar-section {
@@ -1521,11 +1551,11 @@ html.locale-boot-pending body {
 
 
 :root[data-theme="dark"] .system-menu-bar {
-  border-color: var(--border);
-  background: rgba(30, 35, 45, 0.4);
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 :root[data-theme="dark"] .system-status-date,
@@ -3606,12 +3636,31 @@ html.locale-boot-pending body {
   overflow: hidden;
 }
 
-.os-shell-locked .os-home-grid,
-.os-shell-locked .mobile-dock,
-.os-shell-locked .os-topbar {
+.os-shell-locked .mobile-dock {
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
+}
+
+.os-shell-locked .os-topbar,
+.os-shell-locked .os-topbar * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.os-shell-locked .os-home-surface,
+.os-shell-locked .os-home-surface *,
+.os-shell-locked .home-footer,
+.os-shell-locked .home-footer * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.os-shell-locked .os-home-surface,
+.os-shell-locked .os-topbar {
+  filter: blur(5px);
+  transform: scale(1.01);
+  transform-origin: center center;
 }
 
 .os-lockscreen {
@@ -3625,6 +3674,12 @@ html.locale-boot-pending body {
   padding: calc(44px + env(safe-area-inset-top)) var(--os-padding-x) calc(20px + env(safe-area-inset-bottom));
   color: #f8fafc;
   overflow: hidden;
+}
+
+.os-lockscreen--cookies-only {
+  justify-content: flex-end;
+  align-items: center;
+  background: rgba(8, 14, 22, 0.28);
 }
 
 .os-lockscreen::before,
@@ -3743,6 +3798,19 @@ html.locale-boot-pending body {
   letter-spacing: -0.02em;
 }
 
+.lockscreen-brand {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.lockscreen-brand-name {
+  color: #b8bfc1;
+}
+
+.lockscreen-brand-tld {
+  color: #f3e308;
+}
+
 .os-lockscreen-panel-copy p,
 .os-lockscreen-detail {
   margin: 0;
@@ -3757,7 +3825,6 @@ html.locale-boot-pending body {
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid var(--border);
-  animation: ios-slide-up 220ms var(--os-ease-out) both;
 }
 
 .os-lockscreen-actions {
@@ -4091,9 +4158,193 @@ html.locale-boot-pending body {
 .os-home-surface {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 72px - env(safe-area-inset-bottom));
   transition:
     opacity 220ms var(--os-ease-standard),
     transform 220ms var(--os-ease-standard);
+}
+
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  color: rgba(213, 225, 229, 0.72);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.home-footer-copy,
+.home-footer-meta {
+  color: inherit;
+}
+
+.home-footer-brand {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.home-footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.home-footer-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(213, 225, 229, 0.88);
+  font: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.home-footer-link:hover,
+.home-footer-link:focus-visible {
+  color: #f3e308;
+}
+
+.contact-privacy-notice {
+  margin: 0 0 12px;
+  color: rgba(213, 225, 229, 0.78);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.contact-privacy-notice a {
+  color: #f3e308;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.os-cookie-categories,
+.desktop-cookie-categories {
+  display: grid;
+  gap: 12px;
+}
+
+.os-cookie-category,
+.desktop-cookie-category {
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.os-cookie-category-head,
+.desktop-cookie-category-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.os-cookie-category p,
+.desktop-cookie-category p,
+.os-cookie-policy-line,
+.desktop-cookie-policy-line {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.os-cookie-category-badge,
+.desktop-cookie-category-badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(243, 227, 8, 0.16);
+  color: #f3e308;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.os-cookie-switch input,
+.desktop-cookie-switch input {
+  width: 18px;
+  height: 18px;
+}
+
+.os-cookie-policy-line a,
+.desktop-cookie-policy-line a {
+  color: #f3e308;
+}
+
+.cookie-settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: end center;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.cookie-settings-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(8, 14, 22, 0.45);
+  cursor: pointer;
+}
+
+.cookie-settings-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+}
+
+.desktop-cookie-modal-panel,
+.os-cookie-modal-panel {
+  width: 100%;
+}
+
+.home-footer-brand-name {
+  color: rgba(244, 247, 251, 0.88);
+}
+
+.home-footer-brand-tld {
+  color: var(--offer-accent, #f5e000);
+}
+
+.home-footer--desktop {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  margin-top: 0;
+  padding: 14px 24px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 14, 22, 0.55) 42%, rgba(8, 14, 22, 0.78) 100%);
+  pointer-events: none;
+}
+
+.home-footer--desktop > * {
+  pointer-events: auto;
 }
 
 .os-home-surface::before {
@@ -5725,12 +5976,12 @@ html.locale-boot-pending body {
   }
 
   .os-lockscreen-actions {
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, auto));
     align-items: center;
   }
 
   .os-lockscreen-button-secondary {
-    min-width: 180px;
+    min-width: 140px;
   }
 
   .os-topbar-title {
@@ -5848,7 +6099,6 @@ html.locale-boot-pending body {
   .system-menu-bar {
     left: 16px;
     right: 16px;
-    border-radius: 20px;
   }
 
   .hero-window,

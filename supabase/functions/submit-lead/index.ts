@@ -1,3 +1,4 @@
+import { buildClientConfirmationEmail } from "../_shared/clientConfirmationEmail.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 
 declare const Deno: {
@@ -223,15 +224,59 @@ function buildProjectEmailBody(
   return lines.join("\n");
 }
 
-async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
+function getResendConfig() {
   const resendApiKey = Deno.env.get("RESEND_API_KEY");
-
   if (!resendApiKey) {
+    return null;
+  }
+
+  return {
+    apiKey: resendApiKey,
+    to: Deno.env.get("LEAD_ALERT_TO_EMAIL") ?? "hi@pwlo.dev",
+    from: Deno.env.get("LEAD_ALERT_FROM_EMAIL") ?? "onboarding@resend.dev",
+    siteUrl: (Deno.env.get("PUBLIC_SITE_URL") ?? "https://pwlo.dev").replace(/\/$/, ""),
+  };
+}
+
+async function sendResendEmail(input: {
+  apiKey: string;
+  from: string;
+  to: string[];
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+}) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${input.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: input.from,
+      to: input.to,
+      reply_to: input.replyTo,
+      subject: input.subject,
+      text: input.text,
+      html: input.html,
+    }),
+  });
+
+  if (!response.ok) {
+    return { sent: false as const, error: await response.text() };
+  }
+
+  return { sent: true as const, error: null };
+}
+
+async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
+  const config = getResendConfig();
+
+  if (!config) {
     return { sent: false, error: "email_alert_not_configured" };
   }
 
-  const to = Deno.env.get("LEAD_ALERT_TO_EMAIL") ?? "hi@pwlo.dev";
-  const from = Deno.env.get("LEAD_ALERT_FROM_EMAIL") ?? "onboarding@resend.dev";
   const projectConfig = sanitizeProjectConfig(payload.projectConfig);
   const isProject = projectConfig?.enquiryType === "project-configurator";
   const packageName =
@@ -240,7 +285,7 @@ async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
 
   const subject = isProject
     ? `Nowe zapytanie projektowe — ${packageName} — ${payload.name}`
-  : `New lead: ${payload.projectType}`;
+    : `New lead: ${payload.projectType}`;
 
   const text = isProject && projectConfig
     ? buildProjectEmailBody(payload, projectConfig)
@@ -254,38 +299,55 @@ async function sendLeadAlert(payload: ReturnType<typeof normalize>) {
         payload.message,
       ].join("\n");
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${resendApiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: isProject ? payload.email : undefined,
-      subject,
-      text,
-    }),
+  return sendResendEmail({
+    apiKey: config.apiKey,
+    from: config.from,
+    to: [config.to],
+    replyTo: payload.email,
+    subject,
+    text,
   });
+}
 
-  if (!response.ok) {
-    return { sent: false, error: await response.text() };
+async function sendClientConfirmation(payload: ReturnType<typeof normalize>) {
+  const config = getResendConfig();
+
+  if (!config) {
+    return { sent: false, error: "email_alert_not_configured" };
   }
 
-  return { sent: true, error: null };
+  const email = buildClientConfirmationEmail({
+    name: payload.name,
+    projectType: payload.projectType,
+    message: payload.message,
+    locale: payload.locale,
+    siteUrl: config.siteUrl,
+    logoUrl: `${config.siteUrl}/email-logo.png`,
+    replyToEmail: config.to,
+  });
+
+  return sendResendEmail({
+    apiKey: config.apiKey,
+    from: config.from,
+    to: [payload.email],
+    replyTo: config.to,
+    subject: email.subject,
+    text: email.text,
+    html: email.html,
+  });
 }
 
 function getAlertFailureMessage(alertError: string | null) {
   if (!alertError) {
-    return "Lead alert failed.";
+    return "Lead saved, but email delivery failed.";
   }
 
   if (alertError === "email_alert_not_configured") {
-    return "Lead saved, but email delivery is not configured. Set the RESEND_API_KEY secret in Supabase.";
+    return "Lead saved, but email delivery is not configured.";
   }
 
-  return `Lead saved, but email delivery failed: ${alertError}`;
+  // Do not forward provider response bodies (may contain internal details).
+  return "Lead saved, but email delivery failed.";
 }
 
 async function createLead(record: Record<string, unknown>) {
@@ -377,17 +439,35 @@ Deno.serve(async (request) => {
 
   const alertResult = await sendLeadAlert(payload);
 
-  await updateLead(data.id, {
-    alert_sent_at: alertResult.sent ? new Date().toISOString() : null,
-    alert_error: alertResult.error,
-  });
-
   if (!alertResult.sent) {
+    await updateLead(data.id, {
+      alert_sent_at: null,
+      alert_error: alertResult.error,
+    });
+
     return json({
       error: getAlertFailureMessage(alertResult.error),
       id: data.id,
     }, 502);
   }
 
-  return json({ ok: true, id: data.id });
+  const confirmationResult = await sendClientConfirmation(payload);
+
+  await updateLead(data.id, {
+    alert_sent_at: new Date().toISOString(),
+    alert_error: confirmationResult.sent
+      ? null
+      : `client_confirmation_failed:${confirmationResult.error === "email_alert_not_configured" ? confirmationResult.error : "provider_error"}`,
+  });
+
+  // Lead + owner alert succeeded. Confirmation failure must not surface as a false form error.
+  if (!confirmationResult.sent) {
+    console.error("client confirmation email failed");
+  }
+
+  return json({
+    ok: true,
+    id: data.id,
+    confirmationSent: confirmationResult.sent,
+  });
 });

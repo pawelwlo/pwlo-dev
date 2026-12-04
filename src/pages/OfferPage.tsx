@@ -20,6 +20,7 @@ import {
   getOfferPagePath,
   parseOfferCategoryFromPath,
 } from "@/lib/localeRouting";
+import { trackContactFormError, trackContactFormSubmit } from "@/lib/analytics";
 import { submitLead } from "@/lib/leadsApi";
 import "@/styles/offers.css";
 import "@/styles/tokens.css";
@@ -138,6 +139,7 @@ export default function OfferPage() {
             phone: values.phone || undefined,
           },
         });
+        trackContactFormSubmit();
         setStatusTone("success");
         setStatusMessage(offerCopy.enquiry.successBody);
         setProjectEnquiryDraft(null);
@@ -145,6 +147,7 @@ export default function OfferPage() {
         setContactMode("standard");
         setContactFormKey((value) => value + 1);
       } catch {
+        trackContactFormError();
         setStatusTone("error");
         setStatusMessage(offerCopy.enquiry.errorBody);
       } finally {
@@ -173,10 +176,12 @@ export default function OfferPage() {
         website: String(formData.get("website") ?? ""),
         submissionDurationMs: Date.now() - Number(formData.get("startedAt") ?? Date.now()),
       });
+      trackContactFormSubmit();
       setStatusTone("success");
       setStatusMessage(copy.contact.submitSuccess);
       form.reset();
     } catch {
+      trackContactFormError();
       setStatusTone("error");
       setStatusMessage(copy.contact.submitError);
     } finally {

@@ -32,6 +32,9 @@ import {
 import { TechIcon } from "@/components/portfolio/TechIcons";
 import { MobileBackground } from "@/components/MobileBackground";
 import { MobileAppIcon } from "@/components/MobileIcons";
+import { CookiePreferencesPanel } from "@/components/privacy/CookiePreferencesPanel";
+import { CookieSettingsModal } from "@/components/privacy/CookieSettingsModal";
+import { SiteFooter } from "@/components/privacy/SiteFooter";
 import { projects } from "@/data/portfolioData";
 import { getProjectTranslation, localeOptions, type Copy, type Locale } from "@/i18n/translations";
 import {
@@ -39,6 +42,7 @@ import {
   hasPendingLocaleBoot,
   localeBootMessageStorageKey,
 } from "@/lib/localeBoot";
+import { readPrivacyPreferences } from "@/lib/privacyPreferences";
 
 type OsAppId =
   | "home"
@@ -54,7 +58,6 @@ type OsAppId =
 type OsHomeLayoutProps = {
   locale: Locale;
   copy: Copy;
-  localTime: string;
   selectedProjectId: string;
   onSelectProject: (projectId: string) => void;
   onSubmitContact: (event: FormEvent<HTMLFormElement>) => void;
@@ -84,16 +87,33 @@ type OsIconConfig = {
   tintClass: string;
 };
 
-const privacyConsentStorageKey = "pwlo-privacy-accepted-v2";
-
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getCookiePreferencesCopy(copy: Copy) {
+  return {
+    title: copy.osLayout.lockscreen.title,
+    message: copy.osLayout.lockscreen.message,
+    infoDetail: copy.osLayout.lockscreen.infoDetail,
+    accept: copy.osLayout.lockscreen.accept,
+    decline: copy.osLayout.lockscreen.decline,
+    customize: copy.osLayout.lockscreen.customize,
+    save: copy.osLayout.lockscreen.savePreferences,
+    back: copy.osLayout.lockscreen.back,
+    essentialTitle: copy.osLayout.lockscreen.essentialTitle,
+    essentialBody: copy.osLayout.lockscreen.essentialBody,
+    analyticsTitle: copy.osLayout.lockscreen.analyticsTitle,
+    analyticsBody: copy.osLayout.lockscreen.analyticsBody,
+    alwaysOn: copy.osLayout.lockscreen.alwaysOn,
+    privacyPolicy: copy.osLayout.lockscreen.privacyPolicyLeadIn,
+    privacyPolicyLinkLabel: copy.osLayout.lockscreen.privacyPolicyLinkLabel,
+  };
 }
 
 export function OsHomeLayout({
   locale,
   copy,
-  localTime,
   selectedProjectId,
   onSelectProject,
   onSubmitContact,
@@ -128,11 +148,13 @@ export function OsHomeLayout({
       if (hasPendingLocaleBoot()) {
         return "booting";
       }
-      return window.localStorage.getItem(privacyConsentStorageKey) === "true" ? "unlocked" : "locked";
+      return readPrivacyPreferences().decided ? "unlocked" : "locked";
     } catch {
       return "locked";
     }
   });
+  const [privacyPreferences] = useState(() => readPrivacyPreferences());
+  const cookiePreferencesCopy = useMemo(() => getCookiePreferencesCopy(copy), [copy]);
   const [bootMessage, setBootMessage] = useState<string>(() => {
     if (typeof window === "undefined") {
       return copy.bootMessages.system;
@@ -145,7 +167,6 @@ export function OsHomeLayout({
     }
   });
   const [isBootExiting, setIsBootExiting] = useState(false);
-  const [isPrivacyInfoExpanded, setIsPrivacyInfoExpanded] = useState(false);
   const [isTablet, setIsTablet] = useState(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return false;
@@ -183,12 +204,6 @@ export function OsHomeLayout({
     () => projects.find((project) => project.id === selectedProjectId) ?? projects[0],
     [selectedProjectId],
   );
-  const lockscreenNow = new Date();
-  const lockscreenDate = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  }).format(lockscreenNow);
 
   const icons: OsIconConfig[] = [
     {
@@ -350,18 +365,11 @@ export function OsHomeLayout({
     }, 240);
   };
 
-  const acceptPrivacyNotice = () => {
+  const completePrivacyUnlock = () => {
     if (unlockTimerRef.current) {
       window.clearTimeout(unlockTimerRef.current);
     }
 
-    try {
-      window.localStorage.setItem(privacyConsentStorageKey, "true");
-    } catch {
-      // Ignore storage errors and continue to unlock the UI.
-    }
-
-    setIsPrivacyInfoExpanded(false);
     setLockscreenState("unlocking");
     unlockTimerRef.current = window.setTimeout(() => {
       setLockscreenState("booting");
@@ -402,54 +410,25 @@ export function OsHomeLayout({
 
       {isLockscreenVisible && lockscreenState !== "booting" ? (
         <div
-          className={`os-lockscreen ${lockscreenState === "unlocking" ? "os-lockscreen-unlocking" : ""}`}
-          aria-label={copy.osLayout.lockscreen.title}
+          className={`os-lockscreen os-lockscreen--cookies-only ${lockscreenState === "unlocking" ? "os-lockscreen-unlocking" : ""}`}
+          aria-label={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
         >
-          <div className="os-lockscreen-header">
-            <div className="os-lockscreen-clock" aria-live="polite">
-              <div className="os-lockscreen-time">{localTime}</div>
-              <div className="os-lockscreen-date">{lockscreenDate}</div>
-              <div className="os-lockscreen-welcome">
-                {copy.osLayout.lockscreen.welcome.split("\n\n").map((line, i, arr) => (
-                  <div
-                    key={i}
-                    className={i === arr.length - 1 ? "os-lockscreen-credit" : "os-lockscreen-welcome-line"}
-                  >
-                    {line}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <section className="os-lockscreen-panel" aria-label={copy.osLayout.lockscreen.title}>
-            <div className="os-lockscreen-panel-body">
-              <div className="os-lockscreen-panel-copy">
-                <h2>{copy.osLayout.lockscreen.title}</h2>
-                <p>{copy.osLayout.lockscreen.message}</p>
-              </div>
-
-              {isPrivacyInfoExpanded ? (
-                <p className="os-lockscreen-detail">{copy.osLayout.lockscreen.infoDetail}</p>
-              ) : null}
-
-              <div className="os-lockscreen-actions">
-                <button className="os-lockscreen-button os-lockscreen-button-primary" type="button" onClick={acceptPrivacyNotice}>
-                  {copy.osLayout.lockscreen.accept}
-                </button>
-                <button
-                  className="os-lockscreen-button os-lockscreen-button-secondary"
-                  type="button"
-                  onClick={() => setIsPrivacyInfoExpanded((current) => !current)}
-                  aria-expanded={isPrivacyInfoExpanded}
-                >
-                  {copy.osLayout.lockscreen.moreInfo}
-                </button>
-              </div>
-            </div>
-          </section>
+          <CookiePreferencesPanel
+            locale={locale}
+            copy={cookiePreferencesCopy}
+            brandTitle={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
+            initialPreferences={privacyPreferences}
+            classNamePrefix="os"
+            onResolved={completePrivacyUnlock}
+          />
         </div>
       ) : null}
+
+      <CookieSettingsModal
+        locale={locale}
+        copy={cookiePreferencesCopy}
+        brandTitle={`pwlo.dev ${copy.osLayout.lockscreen.title}`}
+      />
 
       <header className="os-topbar mobile-status-bar" aria-label={homeTitle} aria-hidden={isLockscreenVisible}>
         <div className="os-topbar-left">
@@ -488,7 +467,7 @@ export function OsHomeLayout({
         aria-hidden={!isHomeActive || isLockscreenVisible}
       >
         <div className="os-home-layout os-home-layout--hero">
-          {lockscreenState === "unlocked" ? (
+          {lockscreenState !== "booting" ? (
             <div className="os-home-brand-slot">
               <NeonHero
                 variant="mobile"
@@ -507,6 +486,15 @@ export function OsHomeLayout({
             </div>
           ) : null}
         </div>
+        {lockscreenState !== "booting" ? (
+          <SiteFooter
+            locale={locale}
+            builtWith={copy.footer.builtWith}
+            privacyLabel={copy.footer.privacyPolicy}
+            impressumLabel={copy.footer.impressum}
+            cookieSettingsLabel={copy.footer.cookieSettings}
+          />
+        ) : null}
       </div>
 
       {!isHomeActive && lockscreenState === "unlocked" ? (
