@@ -30,6 +30,7 @@ const {
   postalAddress,
   postalCountry,
   vatId,
+  economicId,
   responsibleForContent,
   countryOfEstablishment,
   businessStructure,
@@ -248,7 +249,50 @@ const impressumSections: SectionDef[] = [
           },
         } satisfies SectionDef,
       ]
-    : []),
+    : economicId
+      ? [
+          {
+            id: "economic-id",
+            titles: {
+              en: "Business identification number",
+              pl: "Numer identyfikacji gospodarczej",
+              de: "Wirtschafts-Identifikationsnummer",
+            },
+            blocks: {
+              en: [
+                {
+                  type: "p" as const,
+                  text: `Wirtschafts-Identifikationsnummer (W-IdNr.) pursuant to § 139c German Fiscal Code (AO), as required where applicable under § 5(1) no. 6 DDG: ${economicId}`,
+                },
+                {
+                  type: "p" as const,
+                  text: "This is not a VAT identification number (USt-IdNr.). No separate USt-IdNr. pursuant to § 27a UStG is published here.",
+                },
+              ],
+              pl: [
+                {
+                  type: "p" as const,
+                  text: `Wirtschafts-Identifikationsnummer (W-IdNr.) zgodnie z § 139c niemieckiej Ordynacji podatkowej (AO), o ile wymagane na podstawie § 5 ust. 1 nr 6 DDG: ${economicId}`,
+                },
+                {
+                  type: "p" as const,
+                  text: "To nie jest numer identyfikacji VAT (USt-IdNr.). Osobny USt-IdNr. zgodnie z § 27a UStG nie jest tutaj publikowany.",
+                },
+              ],
+              de: [
+                {
+                  type: "p" as const,
+                  text: `Wirtschafts-Identifikationsnummer (W-IdNr.) gemäß § 139c AO, soweit nach § 5 Abs. 1 Nr. 6 DDG anzugeben: ${economicId}`,
+                },
+                {
+                  type: "p" as const,
+                  text: "Dies ist keine Umsatzsteuer-Identifikationsnummer (USt-IdNr.). Eine gesonderte USt-IdNr. gemäß § 27a UStG wird hier nicht veröffentlicht.",
+                },
+              ],
+            },
+          } satisfies SectionDef,
+        ]
+      : []),
 
   {
     id: "content-responsibility",
