@@ -323,14 +323,14 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live preview available at hotelworker.app.",
       },
     },
-    "task-tracker": {
-      title: "Task Tracker",
+    "poznaj-trojmiasto": {
+      title: "Poznaj Trójmiasto",
       description:
-        "A team task board: plans, deadlines, and work division in one place.",
-      labels: "Team · tasks",
-      linkLabel: "View app",
+        "A Tricity guide and trip planner: places, a map, and routes in one site.",
+      labels: "Tricity · planner",
+      linkLabel: "View site",
       performanceBadge: "Live preview",
-      screenshotDetails: ["Team", "tasks"],
+      screenshotDetails: ["Tricity", "planner"],
       caseStudy: {
         before: "Project background available on request",
         after: "Live site preview available now",
@@ -340,7 +340,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Portfolio entry supports direct preview",
         ],
         deployment: ["Live production domain", "External preview link", "Portfolio case study entry"],
-        testimonial: "Live preview available at tasktracker.pl.",
+        testimonial: "Live preview available at poznajtrojmiasto.pl.",
       },
     },
     "instant-jobs": {
@@ -445,14 +445,14 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Podgląd na żywo jest dostępny pod adresem hotelworker.app.",
       },
     },
-    "task-tracker": {
-      title: "Task Tracker",
+    "poznaj-trojmiasto": {
+      title: "Poznaj Trójmiasto",
       description:
-        "Tablica zadań dla zespołu: plany, terminy i podział pracy w jednym miejscu.",
-      labels: "Zespół · zadania",
-      linkLabel: "Zobacz aplikację",
+        "Przewodnik i planer wycieczek po Trójmieście: miejsca, mapa i trasy w jednym serwisie.",
+      labels: "Trójmiasto · planer",
+      linkLabel: "Zobacz stronę",
       performanceBadge: "Podgląd na żywo",
-      screenshotDetails: ["Zespół", "zadania"],
+      screenshotDetails: ["Trójmiasto", "planer"],
       caseStudy: {
         before: "Tło projektu dostępne na życzenie",
         after: "Podgląd strony jest już dostępny",
@@ -462,7 +462,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Wpis w portfolio wspiera bezpośredni podgląd",
         ],
         deployment: ["Domena produkcyjna", "Zewnętrzny link podglądu", "Wpis case study w portfolio"],
-        testimonial: "Podgląd na żywo jest dostępny pod adresem tasktracker.pl.",
+        testimonial: "Podgląd na żywo jest dostępny pod adresem poznajtrojmiasto.pl.",
       },
     },
     "instant-jobs": {
@@ -567,14 +567,14 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
         testimonial: "Live-Vorschau verfügbar unter hotelworker.app.",
       },
     },
-    "task-tracker": {
-      title: "Task Tracker",
+    "poznaj-trojmiasto": {
+      title: "Poznaj Trójmiasto",
       description:
-        "Aufgabenboard für Teams: Pläne, Fristen und Arbeitsteilung an einem Ort.",
-      labels: "Team · Aufgaben",
-      linkLabel: "App ansehen",
+        "Reiseführer und Tourenplaner für die Dreistadt: Orte, Karte und Routen in einem Service.",
+      labels: "Dreistadt · Planer",
+      linkLabel: "Seite ansehen",
       performanceBadge: "Live-Vorschau",
-      screenshotDetails: ["Team", "Aufgaben"],
+      screenshotDetails: ["Dreistadt", "Planer"],
       caseStudy: {
         before: "Projektkontext auf Anfrage verfügbar",
         after: "Die Seitenvorschau ist jetzt verfügbar",
@@ -584,7 +584,7 @@ const projectTranslations: Record<Locale, Record<string, ProjectTranslation>> = 
           "Portfolio-Eintrag unterstützt direkte Vorschau",
         ],
         deployment: ["Produktive Live-Domain", "Externer Vorschau-Link", "Portfolio-Case-Study-Eintrag"],
-        testimonial: "Live-Vorschau verfügbar unter tasktracker.pl.",
+        testimonial: "Live-Vorschau verfügbar unter poznajtrojmiasto.pl.",
       },
     },
     "instant-jobs": {
